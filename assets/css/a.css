@@ -312,9 +312,11 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .rodape__col a:hover { color: var(--castanho); text-decoration: underline; }
 .rodape__col--enc li { display: flex; align-items: center; gap: 10px; min-height: 32px; color: var(--texto); }
 .rodape__col--enc .icone { width: 30px; height: 30px; padding: 6px; border-radius: 999px; background: var(--cartao); color: var(--laranja); flex: none; }
-.rodape__base { max-width: var(--max); margin: 0 auto; padding: 16px var(--lado) 26px; border-top: 1px dashed var(--contorno); display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font-size: .9rem; color: var(--suave); }
+/* a linha de baixo: o «©» à esquerda e as legais à direita, sempre (também no telemóvel) */
+.rodape__base { max-width: var(--max); margin: 0 auto; padding: 16px var(--lado) 26px; border-top: 1px dashed var(--contorno); display: flex; justify-content: space-between; align-items: flex-start; gap: 6px 22px; font-size: .9rem; color: var(--suave); }
+.rodape__copy { display: inline-flex; align-items: center; min-height: 32px; }
+.rodape__legais { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 22px; text-align: right; }
 .rodape__base a { color: var(--suave); min-height: 32px; display: inline-flex; align-items: center; }
-.rodape__base > span:first-child { margin-right: auto; }
 @media (max-width: 1000px) { .rodape__dentro { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rodape__marca { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 22px; } .rodape__marca .rodape__redes { grid-column: 2; } .rodape__logo { grid-row: 1 / 3; width: 140px; } }
 @media (max-width: 640px) {
   .rodape__dentro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; padding-top: 36px; }
@@ -322,6 +324,5 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .rodape__marca .rodape__redes { grid-column: auto; }
   .rodape__logo { grid-row: auto; width: 132px; }
   .rodape__col--enc { grid-column: 1 / -1; }
-  .rodape__base { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rodape__base > span:first-child { grid-column: 1 / -1; }
+  .rodape__legais { gap: 0 16px; }
 }

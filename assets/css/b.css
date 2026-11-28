@@ -281,18 +281,20 @@ p { margin: 0; }
 .rodape__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .rodape__cols a { display: inline-flex; align-items: center; min-height: 32px; color: var(--texto); text-decoration: none; }
 .rodape__cols a:hover { text-decoration: underline; }
-.rodape__enc li { color: var(--suave); padding: 4px 0; line-height: 1.5; }
-.rodape__enc a { display: inline !important; min-height: 0 !important; color: var(--castanho) !important; text-decoration: underline !important; }
-.rodape__base { max-width: var(--max); margin: 0 auto; padding: 18px var(--lado) 26px; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; font-size: .88rem; color: var(--suave); }
-.rodape__legais { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-right: auto; }
+.rodape__enc li { display: flex; align-items: center; gap: 10px; min-height: 32px; color: var(--texto); }
+.rodape__enc a { gap: 10px; }
+.rodape__enc .icone { width: 18px; height: 18px; flex: none; color: var(--laranja-texto); }
+/* a linha de baixo: o «©» à esquerda e as legais à direita, sempre (também no telemóvel) */
+.rodape__base { max-width: var(--max); margin: 0 auto; padding: 18px var(--lado) 26px; border-top: 1px solid var(--linha); display: flex; justify-content: space-between; align-items: flex-start; gap: 6px 24px; font-size: .88rem; color: var(--suave); }
+.rodape__copy { display: inline-flex; align-items: center; min-height: 32px; }
+.rodape__legais { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 22px; text-align: right; }
 .rodape__legais a, .rodape__base a { color: var(--suave); min-height: 32px; display: inline-flex; align-items: center; }
-.rodape__redes { display: flex; gap: 6px; }
+.rodape__redes { display: flex; gap: 6px; margin-top: 4px; }
 .rodape__redes a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--contorno); border-radius: 4px; color: var(--castanho); }
 @media (max-width: 900px) { .rodape__dentro { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
 @media (max-width: 640px) {
   .rodape__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
   .rodape__cols > div:last-child { grid-column: 1 / -1; }
-  .rodape__base { display: grid; gap: 10px; }
-  .rodape__legais { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rodape__legais { gap: 0 16px; }
 }
 @media (max-width: 520px) { .botao { letter-spacing: .07em; padding: 12px 18px; } .comprar__botao { font-size: .8rem; } }

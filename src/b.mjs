@@ -42,6 +42,7 @@ function rodape() {
     <div class="rodape__marca">
       ${logotipo('logo', { classe: 'rodape__logo' })}
       <p>${esc(MARCA.lema)}</p>
+      <div class="rodape__redes"><a href="${instagramUrl()}" rel="noopener" target="_blank" aria-label="Instagram">${icone('instagram')}</a><a href="${esc(MARCA.facebook)}" rel="noopener" target="_blank" aria-label="Facebook">${icone('facebook')}</a></div>
     </div>
     <nav class="rodape__cols" aria-label="Rodapé">
       <div><h2>Peças</h2><ul>${categorias.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul></div>
@@ -52,17 +53,15 @@ function rodape() {
         <li><a href="${url('/contactos/')}">Contactos</a></li>
       </ul></div>
       <div><h2>Encomendas</h2><ul class="rodape__enc">
-        <li>Pedidos pelo <a href="${waUrl(WA_GERAL)}" rel="noopener" target="_blank">WhatsApp</a> ou pelo <a href="${instagramUrl()}" rel="noopener" target="_blank">Instagram</a></li>
-        <li>Desenho para aprovares antes</li>
-        <li>Envio pelos CTT ou em mãos</li>
-        <li>Ateliê em ${esc(MARCA.local)}</li>
+        <li><a href="${waUrl(WA_GERAL)}" rel="noopener" target="_blank">${icone('whatsapp')}<span>Pedidos pelo WhatsApp</span></a></li>
+        <li>${icone('carrinha')}<span>Envio CTT ou em mãos</span></li>
+        <li>${icone('local')}<span>Ateliê em ${esc(MARCA.local)}</span></li>
       </ul></div>
     </nav>
   </div>
   <div class="rodape__base">
-    <span>© ${ANO} ${esc(MARCA.nomeLongo)}</span>
+    <span class="rodape__copy">© ${ANO} ${esc(MARCA.nomeLongo)}</span>
     <span class="rodape__legais"><a href="${url('/termos/')}">Termos</a><a href="${url('/privacidade/')}">Privacidade</a>${livro()}</span>
-    <span class="rodape__redes"><a href="${instagramUrl()}" rel="noopener" target="_blank" aria-label="Instagram">${icone('instagram')}</a><a href="${esc(MARCA.facebook)}" rel="noopener" target="_blank" aria-label="Facebook">${icone('facebook')}</a></span>
   </div>
 </footer>`;
 }

@@ -63,10 +63,8 @@ function rodape() {
     </ul></div>
   </div>
   <div class="rodape__base">
-    <span>© ${ANO} ${esc(MARCA.nomeLongo)}</span>
-    <a href="${url('/termos/')}">Termos</a>
-    <a href="${url('/privacidade/')}">Privacidade</a>
-    ${livro()}
+    <span class="rodape__copy">© ${ANO} ${esc(MARCA.nomeLongo)}</span>
+    <span class="rodape__legais"><a href="${url('/termos/')}">Termos</a><a href="${url('/privacidade/')}">Privacidade</a>${livro()}</span>
   </div>
 </footer>`;
 }

@@ -289,13 +289,14 @@ p { margin: 0; }
 .rodape__redes .icone { width: 20px; height: 20px; color: var(--laranja-botao); }
 .rodape__onde { margin-top: 14px; display: flex; gap: 10px; align-items: center; color: var(--suave); font-size: .94rem; }
 .rodape__onde .icone { color: var(--laranja-botao); width: 20px; height: 20px; }
-.rodape__base { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 18px 6px 26px; font-size: .9rem; color: var(--suave); }
-.rodape__base > span:first-child { margin-right: auto; }
+/* a linha de baixo: o «©» à esquerda e as legais à direita, sempre (também no telemóvel) */
+.rodape__base { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px 22px; padding: 18px 6px 26px; font-size: .9rem; color: var(--suave); }
+.rodape__copy { display: inline-flex; align-items: center; min-height: 32px; }
+.rodape__legais { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 22px; text-align: right; }
 .rodape__base a { color: var(--suave); min-height: 32px; display: inline-flex; align-items: center; }
 @media (max-width: 1000px) { .rodape__cartao { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rodape__marca { grid-column: 1 / -1; } }
 @media (max-width: 640px) {
   .rodape__cartao { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .rodape__col:last-child { grid-column: 1 / -1; }
-  .rodape__base { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rodape__base > span:first-child { grid-column: 1 / -1; }
+  .rodape__legais { gap: 0 16px; }
 }
