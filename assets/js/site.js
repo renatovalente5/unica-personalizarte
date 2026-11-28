@@ -1,0 +1,276 @@
+// O site da ÚNICA (as três propostas usam este ficheiro): o pedido guardado no browser e o envio pelo WhatsApp,
+// as escolhas da ficha, a galeria, o menu, as filas que deslizam, os separadores que trocam no sítio e a barrinha
+// das propostas a sair no fim da página. Sem dependências.
+(() => {
+  const H = document.documentElement;
+  const BASE = H.dataset.base || '';
+  const WA = H.dataset.wa || '';
+  const CHAVE = 'unica:pedido';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const euros = (n) => (Number.isInteger(n) ? `${n} €` : `${n.toFixed(2).replace('.', ',')} €`);
+
+  // ——— as peças (pecas.json desta proposta, pedido uma vez) ———
+  let pedidoPecas = null;
+  const lerPecas = () => (pedidoPecas ||= fetch(BASE + '/pecas.json').then((r) => r.json()).catch(() => []));
+
+  // ——— o pedido: [{ id, ops: [[rótulo, valor], …], n }] ———
+  const ler = () => { try { const l = JSON.parse(localStorage.getItem(CHAVE) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
+  const gravar = (l) => { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch { /* sem armazenamento */ } contar(); };
+  const total = (l = ler()) => l.reduce((s, x) => s + (x.n || 0), 0);
+  function contar() {
+    const n = total();
+    for (const el of $$('[data-pedido-n]')) { el.textContent = n; el.hidden = n === 0; }
+    for (const a of $$('[data-pedido-link]')) a.setAttribute('aria-label', n ? `O teu pedido, ${n} ${n === 1 ? 'peça' : 'peças'}` : 'O teu pedido, vazio');
+  }
+  const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function juntar(id, ops, n) {
+    const l = ler();
+    const x = l.find((i) => i.id === id && igual(i.ops, ops));
+    if (x) x.n = Math.min(50, x.n + n); else l.push({ id, ops, n });
+    gravar(l);
+  }
+  window.addEventListener('storage', (e) => { if (e.key === CHAVE) { contar(); desenharPedido(); } });
+
+  // ——— aviso de «juntaste ao pedido» ———
+  let tempo;
+  function avisar(html) {
+    let a = $('.aviso-pedido');
+    if (!a) {
+      a = document.createElement('div');
+      a.className = 'aviso-pedido';
+      a.setAttribute('role', 'status');
+      document.body.appendChild(a);
+    }
+    a.innerHTML = html;
+    a.classList.add('aviso-pedido--ver');
+    clearTimeout(tempo);
+    tempo = setTimeout(() => a.classList.remove('aviso-pedido--ver'), 5000);
+  }
+
+  // ——— a ficha: as escolhas, a quantidade e juntar ao pedido ———
+  for (const f of $$('form[data-peca]')) {
+    const qtd = $('[data-qtd-valor]', f);
+    let n = 1;
+    f.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-qtd]');
+      if (!b) return;
+      n = Math.max(1, Math.min(50, n + Number(b.dataset.qtd)));
+      if (qtd) qtd.textContent = n;
+    });
+    f.addEventListener('change', (e) => {
+      const r = e.target;
+      if (r.type !== 'radio') return;
+      const g = r.closest('[data-grupo]');
+      const s = g && $('[data-escolha]', g);
+      if (s) s.textContent = r.value;
+    });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ops = [];
+      const vistos = new Set();
+      for (const el of $$('input, select, textarea', f)) {
+        if (!el.name || !el.name.startsWith('o-') || vistos.has(el.name)) continue;
+        let v = '';
+        if (el.type === 'radio') {
+          vistos.add(el.name);
+          const c = $(`input[name="${CSS.escape(el.name)}"]:checked`, f);
+          v = c ? c.value : '';
+        } else v = (el.value || '').trim().replace(/\s+/g, ' ');
+        if (v) ops.push([el.dataset.rotulo || '', v]);
+      }
+      juntar(f.dataset.peca, ops, n);
+      avisar(`<svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Juntaste ao pedido: <strong>${esc(f.dataset.nome)}</strong>${n > 1 ? ` × ${n}` : ''}</span><a href="${BASE}/pedido/">Ver o pedido</a>`);
+      // a ficha volta ao início para a próxima peça
+      f.reset();
+      $$('[data-escolha]', f).forEach((s) => { s.textContent = ''; });
+      n = 1;
+      if (qtd) qtd.textContent = '1';
+    });
+  }
+
+  // ——— a página do pedido ———
+  const caixa = $('[data-pedido]');
+  let estado = null;
+  async function desenharPedido() {
+    if (!caixa) return;
+    const pecas = await lerPecas();
+    const porId = Object.fromEntries(pecas.map((p) => [p.id, p]));
+    const l = ler().filter((x) => porId[x.id]);
+    caixa.dataset.estado = l.length ? 'cheio' : 'vazio';
+    $('[data-pedido-vazio]', caixa).hidden = l.length > 0;
+    $('[data-pedido-cheio]', caixa).hidden = l.length === 0;
+    const lista = $('[data-pedido-lista]', caixa);
+    lista.innerHTML = l.map((x, i) => {
+      const p = porId[x.id];
+      const precoTxt = typeof p.preco === 'number' ? `${p.desde ? 'desde ' : ''}${euros(p.preco)}` : 'preço no orçamento';
+      return `<li class="linha-pedido">
+  <a class="linha-pedido__foto" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.foto)}" alt="" width="84" height="105" loading="lazy"></a>
+  <div class="linha-pedido__texto">
+    <a class="linha-pedido__nome" href="${esc(p.url)}">${esc(p.nome)}</a>
+    <ul class="linha-pedido__ops">${x.ops.map(([r, v]) => `<li>${r ? `${esc(r)}: ` : ''}${esc(v)}</li>`).join('')}<li>${esc(precoTxt)}</li></ul>
+  </div>
+  <div class="linha-pedido__acoes">
+    <div class="linha-pedido__qtd" role="group" aria-label="Quantidade de ${esc(p.nome)}">
+      <button type="button" data-menos="${i}" aria-label="Menos uma">−</button>
+      <output aria-live="polite">${x.n}</output>
+      <button type="button" data-mais="${i}" aria-label="Mais uma">+</button>
+    </div>
+    <button type="button" class="linha-pedido__tirar" data-tirar="${i}">Tirar</button>
+  </div>
+</li>`;
+    }).join('');
+    estado = { l, porId };
+    atualizarEnvio();
+  }
+  // a mensagem do WhatsApp (sem redesenhar a lista: um redesenho ao sair do campo do nome comia o toque seguinte)
+  function atualizarEnvio() {
+    const a = $('[data-enviar]', caixa);
+    if (!a || !estado) return;
+    const { l, porId } = estado;
+    const entrega = $('input[name="entrega"]:checked', caixa)?.value || '';
+    const nome = ($('#p-nome', caixa)?.value || '').trim();
+    const linhas = [];
+    l.forEach((x, i) => {
+      const p = porId[x.id];
+      linhas.push(`${i + 1}) ${p.nome} × ${x.n}`);
+      for (const [r, v] of x.ops) linhas.push(`   – ${r ? `${r}: ` : ''}${v}`);
+    });
+    const texto = [
+      'Olá! Quero fazer este pedido:',
+      '',
+      ...linhas,
+      '',
+      entrega ? `Entrega: ${entrega}` : '',
+      nome ? `Nome: ${nome}` : '',
+      '',
+      'Vou enviar a fotografia aqui na conversa. Podem dizer-me o preço e o prazo?',
+    ].filter((x, i, arr) => !(x === '' && (i === 0 || arr[i - 1] === ''))).join('\n');
+    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
+  }
+  if (caixa) {
+    caixa.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const l = ler();
+      if (b.dataset.mais != null) { const x = l[+b.dataset.mais]; if (x) x.n = Math.min(50, x.n + 1); }
+      else if (b.dataset.menos != null) { const i = +b.dataset.menos; if (l[i]) { l[i].n -= 1; if (l[i].n <= 0) l.splice(i, 1); } }
+      else if (b.dataset.tirar != null) l.splice(+b.dataset.tirar, 1);
+      else return;
+      gravar(l);
+      desenharPedido();
+    });
+    caixa.addEventListener('change', (e) => { if (e.target.name === 'entrega' || e.target.id === 'p-nome') atualizarEnvio(); });
+    caixa.addEventListener('input', (e) => { if (e.target.id === 'p-nome') atualizarEnvio(); });
+    desenharPedido();
+  }
+
+  // ——— galeria: miniaturas que trocam a fotografia grande ———
+  for (const g of $$('[data-galeria]')) {
+    const principal = $('[data-principal]', g);
+    g.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-foto]');
+      if (!b || !principal) return;
+      principal.src = b.dataset.src;
+      principal.srcset = b.dataset.srcset || '';
+      principal.alt = b.dataset.alt || '';
+      $$('[data-foto]', g).forEach((x) => x.setAttribute('aria-current', String(x === b)));
+    });
+  }
+  // carrossel com pontos (fotografias da ficha nas propostas B e C, no telemóvel)
+  for (const c of $$('[data-carrossel]')) {
+    const itens = $$(':scope > *', c);
+    const pontos = $$('[data-ponto]', c.parentElement);
+    if (!pontos.length) continue;
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (e.intersectionRatio < 0.6) continue;
+        const i = itens.indexOf(e.target);
+        pontos.forEach((p, k) => p.setAttribute('aria-current', String(k === i)));
+      }
+    }, { root: c, threshold: [0.6] });
+    itens.forEach((i) => io.observe(i));
+  }
+
+  // ——— filas que deslizam, com setas no computador ———
+  for (const f of $$('[data-fila]')) {
+    const cx = f.closest('[data-fila-caixa]');
+    if (!cx) continue;
+    const ant = $('[data-fila-ant]', cx);
+    const seg = $('[data-fila-seg]', cx);
+    const passo = () => Math.max(240, f.clientWidth * 0.8);
+    const ver = () => {
+      if (ant) ant.disabled = f.scrollLeft < 8;
+      if (seg) seg.disabled = f.scrollLeft + f.clientWidth >= f.scrollWidth - 8;
+    };
+    ant?.addEventListener('click', () => f.scrollBy({ left: -passo(), behavior: 'smooth' }));
+    seg?.addEventListener('click', () => f.scrollBy({ left: passo(), behavior: 'smooth' }));
+    f.addEventListener('scroll', ver, { passive: true });
+    addEventListener('resize', ver);
+    ver();
+  }
+
+  // ——— o menu (gaveta) ———
+  const gaveta = $('[data-gaveta]');
+  const abrir = $('[data-menu-abrir]');
+  if (gaveta && abrir) {
+    abrir.addEventListener('click', () => { gaveta.showModal(); abrir.setAttribute('aria-expanded', 'true'); });
+    gaveta.addEventListener('close', () => abrir.setAttribute('aria-expanded', 'false'));
+    $('[data-menu-fechar]', gaveta)?.addEventListener('click', () => gaveta.close());
+    gaveta.addEventListener('click', (e) => { if (e.target === gaveta) gaveta.close(); });
+  }
+
+  // ——— separadores das peças: trocam só o painel, sem subir a página ———
+  const sep = $('[data-separadores]');
+  const painel = $('[data-painel]');
+  if (sep && painel && window.fetch && history.pushState) {
+    const trocar = async (href, empurrar) => {
+      try {
+        const r = await fetch(href);
+        if (!r.ok) throw new Error(r.status);
+        const html = await r.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const novo = $('[data-painel]', doc);
+        if (!novo) throw new Error('sem painel');
+        painel.innerHTML = novo.innerHTML;
+        for (const t of ['.pagina__topo', '.loja__topo']) { const a = $(t), b = $(t, doc); if (a && b) a.innerHTML = b.innerHTML; }
+        const alvo = new URL(href, location.href).pathname;
+        for (const a of $$('a', sep)) {
+          if (new URL(a.href, location.href).pathname === alvo) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        }
+        document.title = doc.title;
+        if (empurrar) history.pushState({ painel: true }, '', href);
+      } catch { location.href = href; }
+    };
+    sep.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      trocar(a.href, true);
+    });
+    addEventListener('popstate', () => trocar(location.href, false));
+  }
+
+  // ——— os fixos (barrinha das propostas e o aviso) saem quando o fim do rodapé lhes chega ———
+  const fixos = $$('.propostas');
+  const ultima = () => $('.rodape__base') || $('footer');
+  function noFim() {
+    const u = ultima();
+    if (!u) return;
+    const r = u.getBoundingClientRect();
+    for (const f of fixos) {
+      const topoDescanso = innerHeight - f.offsetHeight - 14;
+      f.classList.toggle('no-fim', r.bottom > topoDescanso - 4 && r.top < innerHeight);
+    }
+  }
+  if (fixos.length) {
+    addEventListener('scroll', noFim, { passive: true });
+    addEventListener('resize', noFim);
+    if (window.ResizeObserver) new ResizeObserver(noFim).observe(document.body);
+    noFim();
+  }
+
+  contar();
+})();

@@ -1,0 +1,606 @@
+{
+  "nota": "As peças da ÚNICA, tiradas das publicações, dos destaques e dos reels (fonte em cada uma). preco: o valor que a marca disse (desde: true quando é «desde»); null = por confirmar. As opções são as que a marca mostra; o resto vai nas notas do pedido.",
+  "opcoes": {
+    "motivo": {
+      "rotulo": "O que queres",
+      "valores": [
+        "Retrato de um animal",
+        "Retrato de pessoas",
+        "Nome ou frase",
+        "Um desenho ou ideia tua"
+      ]
+    },
+    "bordado": {
+      "rotulo": "Bordado",
+      "valores": [
+        "Em traço (line art)",
+        "Preenchido",
+        "Ainda não sei"
+      ],
+      "ajuda": "Se não souberes, mostramos-te as duas versões para escolheres."
+    },
+    "tamanho": {
+      "rotulo": "Tamanho",
+      "valores": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    "cor": {
+      "rotulo": "Cor da peça",
+      "tipo": "texto",
+      "exemplo": "ex.: cinzento, rosa, preto"
+    },
+    "texto": {
+      "rotulo": "Nome ou frase",
+      "tipo": "texto",
+      "exemplo": "ex.: Luna"
+    },
+    "nome": {
+      "rotulo": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    },
+    "nomeBebe": {
+      "rotulo": "Nome do bebé",
+      "tipo": "texto",
+      "exemplo": "ex.: Leonor"
+    },
+    "ideia": {
+      "rotulo": "A tua ideia",
+      "tipo": "texto",
+      "exemplo": "ex.: a minha banda preferida"
+    }
+  },
+  "categorias": [
+    {
+      "id": "bordados",
+      "nome": "Bordados",
+      "frase": "Retratos, nomes e frases bordados em sweatshirts, hoodies, t-shirts, toalhas, mantas e peças de bebé.",
+      "foto": "bastidor-cao"
+    },
+    {
+      "id": "estampados",
+      "nome": "Estampados",
+      "frase": "Estampagem DTF: cores sem limites para fotografias e ilustrações, a alternativa mais económica ao bordado.",
+      "foto": "bandana-charlie"
+    },
+    {
+      "id": "utilidades",
+      "nome": "Utilidades",
+      "frase": "A fotografia de quem mais gostas impressa em UV, em canecas, garrafas, velas, cadernos e mais.",
+      "foto": "caneca-nico"
+    },
+    {
+      "id": "retrato-3d",
+      "nome": "Retrato 3D",
+      "frase": "Mini estatuetas impressas em 3D a partir das tuas fotografias e pintadas à mão.",
+      "foto": "estatueta-patudo"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "sweatshirt-bordada",
+      "nome": "Sweatshirt bordada",
+      "categoria": "bordados",
+      "frase": "O retrato do teu patudo, da tua família ou uma frase tua, bordado no peito.",
+      "preco": null,
+      "fotos": [
+        "sweat-eternity",
+        "sweat-mae",
+        "sweat-bailarina",
+        "sweat-rosas",
+        "sweat-amigas"
+      ],
+      "opcoes": [
+        "motivo",
+        "bordado",
+        "tamanho",
+        "cor",
+        "texto"
+      ],
+      "fonte": "DTwT79dCN2Z, DTwUyN-CG7q, DXKrMXtiEBE, DSLfEjJDKrS, DSx613rDP6o; destaques «Retrato bordado» e «Pet bordado»",
+      "destaque": 1
+    },
+    {
+      "id": "hoodie-bordado",
+      "nome": "Hoodie bordado",
+      "categoria": "bordados",
+      "frase": "Com capuz, para o bordado que quiseres: um retrato, um emblema ou uma frase.",
+      "preco": null,
+      "fotos": [
+        "hoodie-cao",
+        "hoodie-sporting",
+        "hoodie-frase",
+        "hoodie-ironman"
+      ],
+      "opcoes": [
+        "motivo",
+        "bordado",
+        "tamanho",
+        "cor",
+        "texto"
+      ],
+      "fonte": "DdmULhmIccQ, DTwTioriNjV, DVyS8_FjD9x, DVHeFEsDGBh",
+      "destaque": 3
+    },
+    {
+      "id": "tshirt-bordada",
+      "nome": "T-shirt bordada",
+      "categoria": "bordados",
+      "frase": "Um retrato em traço ou um pequeno bordado, numa t-shirt para todos os dias.",
+      "preco": 25,
+      "desde": true,
+      "fotos": [
+        "tshirt-retrato",
+        "tshirt-maquina"
+      ],
+      "opcoes": [
+        "motivo",
+        "bordado",
+        "tamanho",
+        "cor",
+        "texto"
+      ],
+      "fonte": "Dc4NQwmszLZ, DgMInBcovI7; preço: reel DfFiZiYo4Z4 («as t-shirts por norma têm um valor de vinte e cinco euros»)",
+      "destaque": 5
+    },
+    {
+      "id": "toalhas-bordadas",
+      "nome": "Toalhas bordadas",
+      "categoria": "bordados",
+      "frase": "Com o nome, a inicial ou um desenho, em quatro tamanhos.",
+      "preco": null,
+      "fotos": [
+        "toalha-marlene",
+        "toalha-faisca",
+        "toalha-s",
+        "toalha-sporting"
+      ],
+      "opcoes": [
+        {
+          "id": "medida",
+          "rotulo": "Tamanho",
+          "valores": [
+            "30 × 50 cm",
+            "50 × 100 cm",
+            "70 × 140 cm",
+            "100 × 150 cm"
+          ]
+        },
+        "cor",
+        "texto"
+      ],
+      "fonte": "DUF5LbBDIAm, DXKrV2wCH2L, DUF3sN4DM3I, DS0rNfwjAc7; tamanhos: DXWnENsDLUn («Disponíveis em quatro tamanhos: 30x50, 50x100, 70x140, 100x150»)",
+      "destaque": 6
+    },
+    {
+      "id": "manta-bordada",
+      "nome": "Manta bordada",
+      "categoria": "bordados",
+      "frase": "Para o conforto do sofá, com nomes, desenhos ou a família inteira bordada.",
+      "preco": null,
+      "fotos": [
+        "manta-avo"
+      ],
+      "opcoes": [
+        "motivo",
+        "texto"
+      ],
+      "fonte": "DTwU4gDCDHg («Manta da Avó São»), DfnfVoQBncN («Manta bordada personalizada para o conforto do lar»)"
+    },
+    {
+      "id": "conjuntos-bebe",
+      "nome": "Babygrow e conjuntos de bebé",
+      "categoria": "bordados",
+      "frase": "Para o nascimento ou as primeiras semanas, com o nome do bebé bordado.",
+      "preco": null,
+      "fotos": [
+        "bebe-babygrow",
+        "bebe-babygrow-rosa",
+        "bebe-aura",
+        "bebe-lazaro"
+      ],
+      "opcoes": [
+        {
+          "id": "pecaBebe",
+          "rotulo": "Peça",
+          "valores": [
+            "Babygrow",
+            "Body e calças",
+            "Conjunto com manta",
+            "Kit maternidade"
+          ]
+        },
+        {
+          "id": "corBebe",
+          "rotulo": "Cor",
+          "valores": [
+            "Bege",
+            "Rosa claro",
+            "Rosa velho",
+            "Azul claro",
+            "Azul escuro",
+            "Verde menta",
+            "Cinzento"
+          ]
+        },
+        "nomeBebe"
+      ],
+      "fonte": "DUbmcwGjL2-, DTwTJwFiBO4, DUpAl9eCJGx, DTwTIF1iPVJ; cores e peças: «Kit Maternidade Personalizável» (DfFSUEGIYgj) e o reel Df2bLqPIcS-",
+      "destaque": 2
+    },
+    {
+      "id": "manta-bebe",
+      "nome": "Manta de bebé",
+      "categoria": "bordados",
+      "frase": "Macia, com o nome do bebé e um desenho delicado. Chega embalada para oferecer.",
+      "preco": null,
+      "fotos": [
+        "bebe-manta-leonor",
+        "bebe-manta-gabriel",
+        "bebe-mantas"
+      ],
+      "opcoes": [
+        {
+          "id": "corManta",
+          "rotulo": "Cor",
+          "valores": [
+            "Azul",
+            "Rosa",
+            "Bege",
+            "Branco"
+          ]
+        },
+        "nomeBebe"
+      ],
+      "fonte": "DTwTQ_wiFvA, DXKtKa1iAin, DUbl5RIjGKC; cores e embalagem: «Mantas» (DfFVH1SoIa1)",
+      "destaque": 8
+    },
+    {
+      "id": "babetes",
+      "nome": "Babetes e fraldas",
+      "categoria": "bordados",
+      "frase": "Em algodão, com o nome do bebé bordado. Para usar ou para oferecer.",
+      "preco": null,
+      "fotos": [
+        "bebe-babetes",
+        "bebe-amor",
+        "bebe-babetes-2"
+      ],
+      "opcoes": [
+        {
+          "id": "pecaBabete",
+          "rotulo": "Peça",
+          "valores": [
+            "Babete",
+            "Fralda",
+            "Babete e fralda"
+          ]
+        },
+        "nomeBebe"
+      ],
+      "fonte": "DXfYwJAjCgl, DTwTcMPiMED; «Kit de Babete e Fraldinha Personalizada — 100% Algodão» (DfFVLSVoFxV)"
+    },
+    {
+      "id": "clubes-emblemas",
+      "nome": "Clubes e emblemas",
+      "categoria": "bordados",
+      "frase": "O emblema do teu clube, da tua turma ou da tua equipa, numa peça ou para coser.",
+      "preco": null,
+      "fotos": [
+        "emblema",
+        "clube-porto",
+        "clube-sporting"
+      ],
+      "opcoes": [
+        {
+          "id": "pecaEmblema",
+          "rotulo": "Peça",
+          "valores": [
+            "Sweatshirt",
+            "Hoodie",
+            "T-shirt",
+            "Toalha",
+            "Emblema para coser"
+          ]
+        },
+        "tamanho",
+        {
+          "id": "qualEmblema",
+          "rotulo": "Clube ou emblema",
+          "tipo": "texto",
+          "exemplo": "ex.: finalistas 2026"
+        }
+      ],
+      "fonte": "DXKtDKXCARh («Também fazemos emblemas com significado especial»), DYz_sjhsqOa, DWJdJYrjKbF («Queremos mais clubes»)"
+    },
+    {
+      "id": "empresas",
+      "nome": "Para empresas e alojamentos",
+      "categoria": "bordados",
+      "frase": "Toalhas, fardas e t-shirts com o logótipo do teu negócio. Já bordamos para casas de turismo rural.",
+      "preco": null,
+      "orcamento": true,
+      "fotos": [
+        "toalha-eira",
+        "toalha-casa-eira"
+      ],
+      "opcoes": [
+        {
+          "id": "pecasEmpresa",
+          "rotulo": "Peças",
+          "valores": [
+            "Toalhas",
+            "Fardas e t-shirts",
+            "Sweatshirts e hoodies",
+            "Outras"
+          ]
+        },
+        {
+          "id": "negocio",
+          "rotulo": "O teu negócio",
+          "tipo": "texto",
+          "exemplo": "ex.: casa de turismo rural"
+        }
+      ],
+      "fonte": "DZqRk0ksYit, DYkm3IVsDSL (Casa da Eira, Cabeceiras de Basto); reel DXM8-bsDNrB («toalhas, coisas para pequenos negócios, fardas»)"
+    },
+    {
+      "id": "tshirt-estampada",
+      "nome": "T-shirt estampada",
+      "categoria": "estampados",
+      "frase": "A tua banda, série, filme ou ideia, estampada a cores. Também para grupos e despedidas.",
+      "preco": 18,
+      "desde": true,
+      "fotos": [
+        "noiva",
+        "tshirt-burtons"
+      ],
+      "opcoes": [
+        "tamanho",
+        "cor",
+        "ideia"
+      ],
+      "fonte": "DepTI0RIVKw, DcmHPe5MFES; preço: flyer «Estampagem DTF» (DcJM2ynszHT): «T-shirts desde 18€»",
+      "destaque": 4
+    },
+    {
+      "id": "sweatshirt-estampada",
+      "nome": "Sweatshirt estampada",
+      "categoria": "estampados",
+      "frase": "A sweatshirt que imaginaste, exatamente ao teu gosto. Ou uma da coleção de Natal.",
+      "preco": 28,
+      "desde": true,
+      "fotos": [
+        "natal-familias-q",
+        "natal-engracados-q",
+        "natal-gravidas-q"
+      ],
+      "opcoes": [
+        {
+          "id": "colecao",
+          "rotulo": "Estampado",
+          "valores": [
+            "A minha ideia",
+            "Natal — Famílias",
+            "Natal — Engraçados",
+            "Natal — Grávidas"
+          ]
+        },
+        "tamanho",
+        "cor",
+        "texto"
+      ],
+      "fonte": "Ddq1GgPCLOb («A sweatshirt que imaginaste, exatamente ao teu gosto»), coleção de Natal DfSmUm1uhK3, DfSmz4Ehz4u, DfSmkGrvKuY; preço: «Sweats desde 28€» (DcJM2ynszHT)",
+      "destaque": 7
+    },
+    {
+      "id": "tote-bandana",
+      "nome": "Tote bag e bandana",
+      "categoria": "estampados",
+      "frase": "Com estampados ilustrativos ou realistas dos teus patudos.",
+      "preco": null,
+      "fotos": [
+        "bandana-charlie",
+        "tote-bandana"
+      ],
+      "opcoes": [
+        {
+          "id": "pecaTote",
+          "rotulo": "Peça",
+          "valores": [
+            "Tote bag",
+            "Bandana",
+            "As duas"
+          ]
+        },
+        {
+          "id": "estilo",
+          "rotulo": "Estampado",
+          "valores": [
+            "Ilustrativo",
+            "Realista"
+          ]
+        },
+        "nome"
+      ],
+      "fonte": "Df8ovfmhAxk (bandana «Charlie»), DgONKDfoaTr («Bandana e tote Bag personalizadas com estampados ilustrativos ou realistas»)"
+    },
+    {
+      "id": "caneca",
+      "nome": "Caneca com fotografia",
+      "categoria": "utilidades",
+      "frase": "A fotografia de quem mais gostas numa caneca, com o nome.",
+      "preco": null,
+      "fotos": [
+        "caneca-nico",
+        "caneca-cortica",
+        "caneca-pega",
+        "caneca-classica",
+        "caneca-colher"
+      ],
+      "opcoes": [
+        {
+          "id": "modelo",
+          "rotulo": "Modelo",
+          "valores": [
+            "Clássica",
+            "Com base de cortiça",
+            "Com pega de madeira",
+            "Kit caneca e colher"
+          ]
+        },
+        "nome"
+      ],
+      "fonte": "DgDZDKwhbT3 (caneca «Nico», fotografia real); coleção UV Dfx1z8nFZSE e as legendas Dfx831vgB8h, Dfx8m8QtFrO, Dfx8hxMMvoX, Dfx8ckThiDR"
+    },
+    {
+      "id": "garrafa-termica",
+      "nome": "Garrafa térmica",
+      "categoria": "utilidades",
+      "frase": "Para o chá ou o café, com a fotografia e o nome.",
+      "preco": null,
+      "fotos": [
+        "garrafa"
+      ],
+      "opcoes": [
+        "nome"
+      ],
+      "fonte": "Dfx8WjIAM1H («Garrafa térmica para chá ou café com fotografia personalizada»)"
+    },
+    {
+      "id": "vela",
+      "nome": "Vela com fotografia",
+      "categoria": "utilidades",
+      "frase": "Com aroma a baunilha, em copo com tampa de madeira.",
+      "preco": null,
+      "fotos": [
+        "vela"
+      ],
+      "opcoes": [
+        "nome"
+      ],
+      "fonte": "Dfx8RBcht6t («Vela com aroma a baunilha em copo com fotografia personalizada»)"
+    },
+    {
+      "id": "caderno",
+      "nome": "Caderno com fotografia",
+      "categoria": "utilidades",
+      "frase": "Com a fotografia e o nome na capa.",
+      "preco": null,
+      "fotos": [
+        "caderno"
+      ],
+      "opcoes": [
+        "nome"
+      ],
+      "fonte": "Dfx8Mu8gJuL («Caderno com fotografia personalizada»)"
+    },
+    {
+      "id": "placa",
+      "nome": "Placa com fotografia",
+      "categoria": "utilidades",
+      "frase": "Com base de madeira, para pousar onde quiseres.",
+      "preco": null,
+      "fotos": [
+        "placa"
+      ],
+      "opcoes": [
+        "nome"
+      ],
+      "fonte": "Dfx8Lqev6XC («Placa com fotografia personalizada»)"
+    },
+    {
+      "id": "bases-copos",
+      "nome": "Bases de copos em madeira",
+      "categoria": "utilidades",
+      "frase": "Conjunto de seis, com a fotografia e o nome, num saco de pano.",
+      "preco": null,
+      "fotos": [
+        "bases-copos"
+      ],
+      "opcoes": [
+        "nome"
+      ],
+      "fonte": "Dfx89zwBhQW («Conjunto de 6 bases de copos em madeira com fotografia personalizada»)"
+    },
+    {
+      "id": "porta-chaves",
+      "nome": "Porta-chaves com fotografia",
+      "categoria": "utilidades",
+      "frase": "Redondo, com a fotografia de um lado e o nome do outro.",
+      "preco": null,
+      "fotos": [
+        "porta-chaves"
+      ],
+      "opcoes": [
+        "nome"
+      ],
+      "fonte": "DgL16QHoizt («Personaliza o teu porta chaves»)"
+    },
+    {
+      "id": "bola-natal",
+      "nome": "Bola de Natal com fotografia",
+      "categoria": "utilidades",
+      "frase": "Para a tua árvore de Natal ficar completa.",
+      "preco": null,
+      "fotos": [
+        "bola-natal"
+      ],
+      "opcoes": [
+        "nome"
+      ],
+      "fonte": "DgL2fCBoLEZ («A tua Árvore de Natal está completa?»)"
+    },
+    {
+      "id": "estatueta-patudo",
+      "nome": "Mini estatueta do teu patudo",
+      "categoria": "retrato-3d",
+      "frase": "Impressa em 3D a partir das tuas fotografias e pintada à mão. Para decorar ou como porta-chaves.",
+      "preco": null,
+      "fotos": [
+        "estatueta-patudo",
+        "joana-3d"
+      ],
+      "opcoes": [
+        {
+          "id": "acabamento",
+          "rotulo": "Para",
+          "valores": [
+            "Decoração",
+            "Porta-chaves"
+          ]
+        },
+        "nome"
+      ],
+      "fonte": "Df7hsu7oNGG, reel Df7lKPMIyJt («é o modelo impresso em 3D… dá para ser uma peça de decoração ou com o porta-chaves; depois as peças são pintadas à mão»); destaque «retrato 3D»"
+    },
+    {
+      "id": "estatueta-pessoas",
+      "nome": "Mini estatueta de pessoas",
+      "categoria": "retrato-3d",
+      "frase": "Transforma-te numa versão mini: do modelo 3D à peça final, pintada à mão.",
+      "preco": null,
+      "fotos": [
+        "estatueta-pessoas"
+      ],
+      "opcoes": [
+        {
+          "id": "quantas",
+          "rotulo": "Quantas pessoas",
+          "valores": [
+            "1",
+            "2",
+            "3 ou mais"
+          ]
+        }
+      ],
+      "fonte": "Df7iOUGo_G1 («Mini Estatuetas Personalizadas de Pessoas — Transforma-te numa versão mini!»)"
+    }
+  ]
+}

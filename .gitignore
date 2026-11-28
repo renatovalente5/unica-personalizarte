@@ -1,0 +1,7 @@
+_cliente/
+_site/
+_propostas/
+media/quadros/
+node_modules/
+.DS_Store
+*.tmp
