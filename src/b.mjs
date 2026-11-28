@@ -31,7 +31,7 @@ function cabecalho(pg) {
   <div class="gaveta__topo"><button type="button" class="gaveta__fechar" data-menu-fechar>${icone('fechar')}<span>Fechar</span></button></div>
   <nav aria-label="Menu"><ul class="gaveta__lista">${ligacoes(pg, [...ESQ, ...DIR])}</ul>
   <p class="gaveta__rotulo">Tipos de peça</p>
-  <ul class="gaveta__cats">${categorias.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}<span>${pecasDe(c.id).length}</span></a></li>`).join('')}</ul></nav>
+  <ul class="gaveta__cats">${categorias.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul></nav>
   <a class="botao botao--linha gaveta__wa" href="${waUrl(WA_GERAL)}" rel="noopener" target="_blank">${icone('whatsapp')}<span>Falar no WhatsApp</span></a>
 </dialog>`;
 }
@@ -74,16 +74,11 @@ function inicio() {
   <div class="capa__texto">
     <p class="rotulo">Ateliê em ${esc(MARCA.local)}</p>
     <h1>Cada ponto conta uma história.</h1>
-    <p class="capa__frase">Retratos dos teus patudos, da tua família e dos teus momentos, bordados, estampados ou impressos a partir de uma fotografia.</p>
+    <p class="capa__frase">Retratos dos teus patudos e da tua família, feitos a partir de uma fotografia.</p>
     <div class="capa__botoes">
       <a class="botao botao--principal" href="${url('/pecas/')}"><span>Ver as peças</span>${icone('seta')}</a>
       <a class="botao botao--texto" href="${url('/como-encomendar/')}"><span>Como encomendar</span></a>
     </div>
-    <dl class="capa__factos">
-      <div><dt>Bordado</dt><dd>em traço ou preenchido</dd></div>
-      <div><dt>Desenho</dt><dd>para aprovares antes</dd></div>
-      <div><dt>Pedido</dt><dd>pelo WhatsApp</dd></div>
-    </dl>
   </div>
   <div class="capa__video">
     <video autoplay muted loop playsinline preload="metadata" poster="${asset('/assets/video/maquina.webp')}" aria-label="A máquina da Única a bordar o retrato de um dálmata"><source src="${asset('/assets/video/maquina.mp4')}" type="video/mp4"></video>
@@ -91,10 +86,10 @@ function inicio() {
 </section>
 
 <section class="secao tipos" aria-labelledby="t-tipos">
-  <div class="secao__topo"><h2 id="t-tipos">O que fazemos</h2><p>Quatro técnicas para a mesma ideia: uma peça que só existe uma vez.</p></div>
+  <div class="secao__topo"><h2 id="t-tipos">O que fazemos</h2></div>
   <ul class="tipos__grelha">${categorias.map((c) => `<li><a class="tipo" href="${urlCategoria(c)}">
     ${foto(c.foto, { sizes: '(min-width: 1000px) 23vw, 50vw' })}
-    <span class="tipo__rotulo"><strong>${esc(c.nome)}</strong><span>${pecasDe(c.id).length} peças</span></span>
+    <span class="tipo__rotulo"><strong>${esc(c.nome)}</strong></span>
   </a></li>`).join('')}</ul>
 </section>
 
@@ -123,8 +118,8 @@ function pecasPagina(c) {
   </header>
   <div class="loja__corpo">
     <nav class="loja__tipos separadores" aria-label="Tipos de peça" data-separadores><div class="separadores__fila">
-      <a href="${url('/pecas/')}"${!c ? ' aria-current="page"' : ''}>Todas<span>${pecas.length}</span></a>
-      ${categorias.map((x) => `<a href="${urlCategoria(x)}"${c && c.id === x.id ? ' aria-current="page"' : ''}>${esc(x.nome)}<span>${pecasDe(x.id).length}</span></a>`).join('')}
+      <a href="${url('/pecas/')}"${!c ? ' aria-current="page"' : ''}>Todas</a>
+      ${categorias.map((x) => `<a href="${urlCategoria(x)}"${c && c.id === x.id ? ' aria-current="page"' : ''}>${esc(x.nome)}</a>`).join('')}
     </div></nav>
     <div class="loja__painel" data-painel>
       <div class="grelha grelha--3">${lista.map((p) => cartao(p, { sizes: '(min-width: 1000px) 25vw, 50vw', segunda: true })).join('')}</div>
@@ -158,21 +153,19 @@ function pedido() {
 
 function sobre() {
   return `<section class="sobre">
-  <header class="sobre__topo">
-    <p class="rotulo">A Única</p>
-    <h1>${esc(SOBRE.titulo)}</h1>
-    <p class="sobre__linha">${esc(SOBRE.linha)}</p>
-  </header>
   <div class="sobre__corpo">
-    <figure class="sobre__foto">${foto('joana', { sizes: '(min-width: 900px) 36vw, 100vw', prioridade: true })}</figure>
-    <div class="sobre__texto">${SOBRE.texto.map((t) => `<p>${esc(t)}</p>`).join('')}
-      <dl class="sobre__factos">${SOBRE.factos.map((f) => `<div><dt>${esc(f.t)}</dt><dd>${esc(f.d)}</dd></div>`).join('')}</dl>
+    <figure class="sobre__foto">${foto('joana', { sizes: '(min-width: 900px) 300px, 220px', prioridade: true })}</figure>
+    <div class="sobre__texto">
+      <p class="rotulo">A Única · Ateliê em ${esc(MARCA.local)}</p>
+      <h1>${esc(SOBRE.titulo)}</h1>
+      <p class="sobre__linha">${esc(SOBRE.linha)}</p>
+      ${SOBRE.texto.map((t) => `<p>${esc(t)}</p>`).join('')}
     </div>
   </div>
   <div class="sobre__fotos">
-    <figure>${foto('atelie', { sizes: '(min-width: 900px) 50vw, 100vw' })}<figcaption>O ateliê, em ${esc(MARCA.local)}</figcaption></figure>
-    <figure>${foto('mesa', { sizes: '(min-width: 900px) 25vw, 50vw' })}<figcaption>A preparar uma peça</figcaption></figure>
-    <figure>${foto('bastidor-cao', { sizes: '(min-width: 900px) 25vw, 50vw' })}<figcaption>Ainda no bastidor</figcaption></figure>
+    <figure>${foto('atelie', { sizes: '(min-width: 900px) 50vw, 100vw', alt: `O ateliê da Única, em ${MARCA.local}` })}</figure>
+    <figure>${foto('mesa', { sizes: '(min-width: 900px) 25vw, 50vw' })}</figure>
+    <figure>${foto('bastidor-cao', { sizes: '(min-width: 900px) 25vw, 50vw' })}</figure>
   </div>
 </section>`;
 }
