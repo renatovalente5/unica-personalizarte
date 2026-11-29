@@ -7,7 +7,7 @@ import { formPeca, cartao, galeria, migalhas, pedidoCorpo, passosHtml } from './
 
 const MENU = [
   { id: 'pecas', t: 'Peças', href: '/pecas/' },
-  { id: 'unica', t: 'A Única', href: '/a-unica/' },
+  { id: 'unica', t: 'Sobre nós', href: '/sobre-nos/' },
   { id: 'encomendar', t: 'Como encomendar', href: '/como-encomendar/' },
   { id: 'contactos', t: 'Contactos', href: '/contactos/' },
 ];
@@ -52,7 +52,7 @@ function rodape() {
     <div class="rodape__col"><h2>Ajuda</h2><ul>
       <li><a href="${url('/como-encomendar/')}">Como encomendar</a></li>
       <li><a href="${url('/pedido/')}">O teu pedido</a></li>
-      <li><a href="${url('/a-unica/')}">A Única</a></li>
+      <li><a href="${url('/sobre-nos/')}">Sobre nós</a></li>
       <li><a href="${url('/contactos/')}">Contactos</a></li>
     </ul></div>
     <div class="rodape__col rodape__col--enc"><h2>Encomendas</h2><ul>
@@ -112,7 +112,7 @@ function inicio() {
       <h2 id="t-quem">${esc(SOBRE.titulo)}</h2>
       <p class="quem__linha">${esc(SOBRE.linha)}</p>
       <p>${esc(SOBRE.texto[0])}</p>
-      <a class="ligacao" href="${url('/a-unica/')}">Conhecer a Única${icone('seta')}</a>
+      <a class="ligacao" href="${url('/sobre-nos/')}">Conhecer a Única${icone('seta')}</a>
     </div>
   </div>
 </section>`;
@@ -163,7 +163,7 @@ function sobre() {
   return `<section class="sobre">
   <div class="sobre__foto">${foto('joana', { sizes: '(min-width: 900px) 40vw, 100vw', prioridade: true })}</div>
   <div class="sobre__texto">
-    <p class="capa__sobre">A Única</p>
+    <p class="capa__sobre">Sobre nós</p>
     <h1>${esc(SOBRE.titulo)}</h1>
     <p class="sobre__linha">${esc(SOBRE.linha)}</p>
     ${SOBRE.texto.map((t) => `<p>${esc(t)}</p>`).join('')}

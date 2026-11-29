@@ -1,5 +1,5 @@
 {
- "nota": "Recortes das fotografias do Instagram da ÚNICA (scripts/imagens.py). As da coleção UV (canecas, vela, garrafa, placa, bases, caderno, porta-chaves, bola de Natal) e as estatuetas são as montagens que a própria marca publicou; a caneca «Nico» e a estatueta na mão são fotografias reais.",
+ "nota": "Recortes das fotografias do Instagram da ÚNICA (scripts/imagens.py). As da coleção UV (canecas, vela, garrafa, placa, bases, caderno, porta-chaves, bola de Natal) e as estatuetas são as montagens que a própria marca publicou; a caneca «Nico» e a estatueta na mão são fotografias reais. A fotografia da Joana (joana, joana-rosto) foi ela que a mandou no Direct a 29 nov 2026 para a página «Sobre nós».",
  "fotos": [
   {
    "id": "sweat-mae",
@@ -459,15 +459,9 @@
   },
   {
    "id": "joana",
-   "src": "media/DVY5yaiDDhx_01.jpg",
-   "caixa": [
-    0,
-    0,
-    1,
-    0.62
-   ],
-   "alt": "A Joana, a artesã da Única",
-   "fy": 0.45
+   "src": "conversa/fotos/joana-1.jpg",
+   "r": "3:4",
+   "alt": "A Joana, a artesã da Única, com cones de linha de bordar nos braços"
   },
   {
    "id": "joana-3d",
@@ -553,6 +547,15 @@
     1,
     1
    ]
+  },
+  {
+   "id": "joana-rosto",
+   "src": "conversa/fotos/joana-1.jpg",
+   "r": "1:1",
+   "fx": 0.47,
+   "fy": 0.42,
+   "z": 1.2,
+   "alt": "A Joana, a artesã da Única"
   }
  ]
 }

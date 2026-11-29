@@ -42,4 +42,8 @@ for (const pg of listaDePaginas(variante)) {
 }
 mkdirSync(saida, { recursive: true });
 writeFileSync(join(saida, 'pecas.json'), JSON.stringify(pecasJson()));
+// o endereço antigo da página «A Única» (29 nov 2026 passou a «Sobre nós») leva à página nova
+const novo = `${CFG.base}/sobre-nos/`;
+mkdirSync(join(saida, 'a-unica'), { recursive: true });
+writeFileSync(join(saida, 'a-unica', 'index.html'), `<!doctype html><html lang="pt-PT"><meta charset="utf-8"><title>Sobre nós</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${novo}"><link rel="canonical" href="${CFG.site}${novo}"><p><a href="${novo}">Sobre nós</a></p></html>\n`);
 console.log(`proposta ${CFG.variante.toUpperCase()} «${variante.nome}»: ${n} páginas em ${saida.replace(raiz + '/', '')}`);

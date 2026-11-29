@@ -8,7 +8,7 @@ import { formPeca, cartao, fotosTodas, migalhas, pedidoCorpo, passosHtml } from 
 
 const MENU = [
   { id: 'pecas', t: 'Peças', href: '/pecas/' },
-  { id: 'unica', t: 'A Única', href: '/a-unica/' },
+  { id: 'unica', t: 'Sobre nós', href: '/sobre-nos/' },
   { id: 'encomendar', t: 'Como encomendar', href: '/como-encomendar/' },
   { id: 'contactos', t: 'Contactos', href: '/contactos/' },
 ];
@@ -39,7 +39,7 @@ function rodape() {
     <div class="rodape__col"><h2>Ajuda</h2><ul>
       <li><a href="${url('/como-encomendar/')}">Como encomendar</a></li>
       <li><a href="${url('/pedido/')}">O teu pedido</a></li>
-      <li><a href="${url('/a-unica/')}">A Única</a></li>
+      <li><a href="${url('/sobre-nos/')}">Sobre nós</a></li>
       <li><a href="${url('/contactos/')}">Contactos</a></li>
     </ul></div>
     <div class="rodape__col"><h2>Segue-nos</h2><ul class="rodape__redes">
@@ -94,11 +94,11 @@ function inicio() {
 </section>
 
 <section class="secao quem" aria-labelledby="t-quem">
-  <div class="quem__foto">${foto('joana', { sizes: '160px' })}</div>
+  <div class="quem__foto">${foto('joana-rosto', { sizes: '140px' })}</div>
   <div class="quem__texto">
     <h2 id="t-quem">${esc(SOBRE.titulo)}</h2>
     <p>${esc(SOBRE.linha)}</p>
-    <a class="ligacao" href="${url('/a-unica/')}">A minha história${icone('seta')}</a>
+    <a class="ligacao" href="${url('/sobre-nos/')}">A minha história${icone('seta')}</a>
   </div>
 </section>`;
 }
@@ -145,8 +145,8 @@ function pedido() {
 
 function sobre() {
   return `<section class="sobre">
-  <div class="sobre__foto">${foto('joana', { sizes: '220px', prioridade: true })}</div>
-  <p class="capa__sobre">A Única</p>
+  <div class="sobre__foto">${foto('joana-rosto', { sizes: '180px', prioridade: true })}</div>
+  <p class="capa__sobre">Sobre nós</p>
   <h1>${esc(SOBRE.titulo)}</h1>
   <p class="sobre__linha">${esc(SOBRE.linha)}</p>
   <div class="sobre__texto">${SOBRE.texto.map((t) => `<p>${esc(t)}</p>`).join('')}</div>

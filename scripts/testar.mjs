@@ -35,6 +35,7 @@ const resolve = (href, de) => {
 for (const f of paginas) {
   const html = readFileSync(f, 'utf8');
   const rel = f.replace(site, '');
+  if (/http-equiv="refresh"/.test(html)) continue;
   n += 1;
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) falha(`${rel}: ${h1} <h1>`);
