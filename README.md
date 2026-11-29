@@ -5,12 +5,10 @@ UV e retratos 3D feitos a partir das fotografias dos clientes («Transformo foto
 Escolhe-se a peça e a personalização (o que bordar, tipo de bordado, tamanho, nome…), junta-se ao pedido e o pedido
 segue pelo WhatsApp da marca, já escrito; a marca responde com o preço, o prazo e o desenho para aprovar.
 
-- Pré-visualização: https://renatovalente5.github.io/unica-personalizarte/ (noindex). Três sites para a marca
-  escolher, cada um com o seu cabeçalho, rodapé, início, loja, ficha e pedido (o conteúdo, o pedido e os textos
-  legais são os mesmos):
-  - A «Ponto» na raiz — creme e castanho do logótipo, o pesponto tracejado; Baloo 2 + Instrument Sans;
-  - B «Ateliê» em `/propostas/b/` — linho, logótipo ao centro, capa com o vídeo da máquina a bordar; Mona Sans;
-  - C «Retalho» em `/propostas/c/` — branca e laranja, cabeçalho em cápsula; Comfortaa + Golos Text.
+- Pré-visualização: https://renatovalente5.github.io/unica-personalizarte/ (noindex). É a proposta B «Ateliê»
+  (linho, logótipo ao centro, capa com o vídeo da máquina a bordar; Mona Sans), a que o Renato escolheu a 29 nov 2026.
+  A A «Ponto» e a C «Retalho» saíram do site (estão no histórico do git até ao commit 5cc1dd5); os endereços antigos
+  (/propostas/b/… e /propostas/c/…) reencaminham para as páginas da raiz.
 - Conteúdo: `content/marca.json` (textos, contactos, envios, com as fontes) e `content/pecas.json` (23 peças em
   quatro tipos: Bordados, Estampados, Utilidades e Retrato 3D, com as opções de cada uma). Os preços que a marca
   ainda não disse, a identificação de quem vende, o email, os portes, o prazo e os pagamentos aparecem

@@ -1,6 +1,7 @@
-// Constrói uma proposta do site da ÚNICA em _site/ (ou noutra pasta).
-//   node src/build.mjs --variante=a --base= --base-img= --site=http://127.0.0.1:8998 --propostas='{"a":"",…}' --saida=_site
-// A proposta A leva também os ficheiros partilhados (assets/); a B e a C usam-nos da A (--base-img).
+// Constrói o site da ÚNICA em _site/: a proposta B «Ateliê», a que o Renato escolheu (29 nov 2026), na raiz.
+//   node src/build.mjs --variante=b --base= --site=http://127.0.0.1:8998 --saida=_site
+// Leva os ficheiros partilhados (assets/) e reencaminha os endereços antigos das propostas (/propostas/b/… e
+// /propostas/c/…) para as páginas da raiz. A A e a C saíram (estão no histórico do git, até ao commit 5cc1dd5).
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
   const m = a.match(/^--([^=]+)=?(.*)$/);
   return m ? [m[1], m[2]] : [a, ''];
 }));
-CFG.variante = args.variante || 'a';
+CFG.variante = args.variante || 'b';
 CFG.base = (args.base || '').replace(/\/$/, '');
 CFG.baseImg = (args['base-img'] ?? CFG.base).replace(/\/$/, '');
 CFG.site = (args.site || CFG.site).replace(/\/$/, '');
@@ -24,7 +25,7 @@ const { variante } = await import(`./${CFG.variante}.mjs`);
 const { documento } = await import('./layout.mjs');
 const { listaDePaginas, pecasJson } = await import('./paginas.mjs');
 
-if (CFG.variante === 'a') {
+if (CFG.base === CFG.baseImg) {
   if (existsSync(saida)) rmSync(saida, { recursive: true, force: true });
   mkdirSync(saida, { recursive: true });
   cpSync(join(raiz, 'assets'), join(saida, 'assets'), { recursive: true, filter: (f) => !f.endsWith('.DS_Store') });
@@ -45,5 +46,20 @@ writeFileSync(join(saida, 'pecas.json'), JSON.stringify(pecasJson()));
 // o endereço antigo da página «A Única» (29 nov 2026 passou a «Sobre nós») leva à página nova
 const novo = `${CFG.base}/sobre-nos/`;
 mkdirSync(join(saida, 'a-unica'), { recursive: true });
-writeFileSync(join(saida, 'a-unica', 'index.html'), `<!doctype html><html lang="pt-PT"><meta charset="utf-8"><title>Sobre nós</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${novo}"><link rel="canonical" href="${CFG.site}${novo}"><p><a href="${novo}">Sobre nós</a></p></html>\n`);
+writeFileSync(join(saida, 'a-unica', 'index.html'), reencaminhar(novo));
+// os endereços das propostas (até 29 nov 2026 a B e a C estavam em /propostas/b/ e /propostas/c/)
+for (const prefixo of ['/propostas/b', '/propostas/c']) {
+  for (const pg of listaDePaginas(variante)) {
+    if (pg.caminho.endsWith('.html')) continue;
+    const destino = `${CFG.base}${pg.caminho}`;
+    const pasta = join(saida, prefixo, pg.caminho);
+    mkdirSync(pasta, { recursive: true });
+    writeFileSync(join(pasta, 'index.html'), reencaminhar(destino));
+  }
+  mkdirSync(join(saida, prefixo, 'a-unica'), { recursive: true });
+  writeFileSync(join(saida, prefixo, 'a-unica', 'index.html'), reencaminhar(novo));
+}
+function reencaminhar(destino) {
+  return `<!doctype html><html lang="pt-PT"><meta charset="utf-8"><title>ÚNICA Personalizarte</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"><link rel="canonical" href="${CFG.site}${destino}"><p><a href="${destino}">Continuar</a></p></html>\n`;
+}
 console.log(`proposta ${CFG.variante.toUpperCase()} «${variante.nome}»: ${n} páginas em ${saida.replace(raiz + '/', '')}`);

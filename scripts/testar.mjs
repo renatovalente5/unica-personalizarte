@@ -69,7 +69,8 @@ for (const f of paginas) {
 }
 
 // as três propostas existem e cada uma tem o seu CSS
-for (const v of ['a', 'b', 'c']) if (!existsSync(join(site, 'assets', 'css', `${v}.css`))) falha(`falta o CSS da proposta ${v}`);
+if (!existsSync(join(site, 'assets', 'css', 'b.css'))) falha('falta o CSS do site (b.css)');
+for (const f of paginas) if (/class="propostas"/.test(readFileSync(f, 'utf8'))) falha(`${f.replace(site, '')}: ainda tem a barrinha das propostas`);
 const pj = JSON.parse(readFileSync(join(site, 'pecas.json'), 'utf8'));
 if (pj.length < 20) falha(`pecas.json só com ${pj.length} peças`);
 

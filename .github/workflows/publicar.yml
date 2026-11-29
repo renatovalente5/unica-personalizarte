@@ -1,7 +1,7 @@
 # A PRÉ-VISUALIZAÇÃO do site da ÚNICA Personalizarte no GitHub Pages: https://renatovalente5.github.io/unica-personalizarte/
 #
-# Cada envio para a main constrói as três propostas de desenho (A «Ponto» na raiz, B «Ateliê» e C «Retalho» em
-# /propostas/b/ e /propostas/c/), sempre com noindex; o que a marca ainda não disse aparece «[por confirmar: …]».
+# Cada envio para a main constrói o site (a proposta B «Ateliê», escolhida a 29 nov 2026, na raiz; os endereços antigos
+# /propostas/b/ e /propostas/c/ reencaminham para a raiz), sempre com noindex; o que a marca ainda não disse aparece «[por confirmar: …]».
 # As imagens já vão feitas no repositório (scripts/imagens.py corre-se à mão quando mudar alguma coisa em media/).
 name: Pré-visualização
 
@@ -28,14 +28,14 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Construir as três propostas
+      - name: Construir o site
         run: sh scripts/construir.sh /unica-personalizarte https://renatovalente5.github.io
       - name: Testar
         run: node scripts/testar.mjs _site /unica-personalizarte
       - name: Conferir o que sai
         run: |
           set -euo pipefail
-          for f in _site/index.html _site/404.html _site/propostas/b/index.html _site/propostas/c/index.html; do
+          for f in _site/index.html _site/404.html _site/sobre-nos/index.html _site/pecas/index.html; do
             test -f "$f" || { echo "FALTA $f"; exit 1; }
           done
           grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
