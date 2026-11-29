@@ -8,7 +8,7 @@ import { formPeca, cartao, fotosTodas, migalhas, pedidoCorpo, passosHtml } from 
 
 const ESQ = [
   { id: 'pecas', t: 'Peças', href: '/pecas/' },
-  { id: 'unica', t: 'Sobre nós', href: '/sobre-nos/' },
+  { id: 'unica', t: 'Sobre', href: '/sobre/' },
 ];
 const DIR = [
   { id: 'encomendar', t: 'Como encomendar', href: '/como-encomendar/' },
@@ -49,7 +49,7 @@ function rodape() {
       <div><h2>Ajuda</h2><ul>
         <li><a href="${url('/como-encomendar/')}">Como encomendar</a></li>
         <li><a href="${url('/pedido/')}">O teu pedido</a></li>
-        <li><a href="${url('/sobre-nos/')}">Sobre nós</a></li>
+        <li><a href="${url('/sobre/')}">Sobre</a></li>
         <li><a href="${url('/contactos/')}">Contactos</a></li>
       </ul></div>
       <div><h2>Encomendas</h2><ul class="rodape__enc">
@@ -103,7 +103,7 @@ function inicio() {
     <p class="rotulo">Quem faz</p>
     <p class="quem__frase">${esc(SOBRE.linha)}</p>
     <p class="quem__assina">Joana</p>
-    <a class="ligacao" href="${url('/sobre-nos/')}">A história da Única${icone('seta')}</a>
+    <a class="ligacao" href="${url('/sobre/')}">A história da Única${icone('seta')}</a>
   </div>
 </section>`;
 }
@@ -155,7 +155,7 @@ function sobre() {
   <div class="sobre__corpo">
     <figure class="sobre__foto">${foto('joana', { sizes: '(min-width: 900px) 300px, 220px', prioridade: true })}</figure>
     <div class="sobre__texto">
-      <p class="rotulo">Sobre nós · Ateliê em ${esc(MARCA.local)}</p>
+      <p class="rotulo">Ateliê em ${esc(MARCA.local)}</p>
       <h1>${esc(SOBRE.titulo)}</h1>
       <p class="sobre__linha">${esc(SOBRE.linha)}</p>
       ${SOBRE.texto.map((t) => `<p>${esc(t)}</p>`).join('')}

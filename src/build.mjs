@@ -43,10 +43,13 @@ for (const pg of listaDePaginas(variante)) {
 }
 mkdirSync(saida, { recursive: true });
 writeFileSync(join(saida, 'pecas.json'), JSON.stringify(pecasJson()));
-// o endereço antigo da página «A Única» (29 nov 2026 passou a «Sobre nós») leva à página nova
-const novo = `${CFG.base}/sobre-nos/`;
-mkdirSync(join(saida, 'a-unica'), { recursive: true });
-writeFileSync(join(saida, 'a-unica', 'index.html'), reencaminhar(novo));
+// os endereços antigos da página «Sobre» (foi «A Única» e depois «Sobre nós», a 29 nov 2026) levam à página nova
+const novo = `${CFG.base}/sobre/`;
+const ANTIGOS = ['a-unica', 'sobre-nos'];
+for (const a of ANTIGOS) {
+  mkdirSync(join(saida, a), { recursive: true });
+  writeFileSync(join(saida, a, 'index.html'), reencaminhar(novo));
+}
 // os endereços das propostas (até 29 nov 2026 a B e a C estavam em /propostas/b/ e /propostas/c/)
 for (const prefixo of ['/propostas/b', '/propostas/c']) {
   for (const pg of listaDePaginas(variante)) {
@@ -56,8 +59,10 @@ for (const prefixo of ['/propostas/b', '/propostas/c']) {
     mkdirSync(pasta, { recursive: true });
     writeFileSync(join(pasta, 'index.html'), reencaminhar(destino));
   }
-  mkdirSync(join(saida, prefixo, 'a-unica'), { recursive: true });
-  writeFileSync(join(saida, prefixo, 'a-unica', 'index.html'), reencaminhar(novo));
+  for (const a of ANTIGOS) {
+    mkdirSync(join(saida, prefixo, a), { recursive: true });
+    writeFileSync(join(saida, prefixo, a, 'index.html'), reencaminhar(novo));
+  }
 }
 function reencaminhar(destino) {
   return `<!doctype html><html lang="pt-PT"><meta charset="utf-8"><title>ÚNICA Personalizarte</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"><link rel="canonical" href="${CFG.site}${destino}"><p><a href="${destino}">Continuar</a></p></html>\n`;

@@ -38,7 +38,7 @@ export function listaDePaginas(v) {
     });
   }
   L.push({ id: 'pedido', caminho: '/pedido/', titulo: 'O teu pedido', corpo: v.pedido(), indexar: false, descricao: 'As peças que escolheste. O pedido segue pelo WhatsApp.' });
-  L.push({ id: 'unica', caminho: '/sobre-nos/', titulo: 'Sobre nós', corpo: v.sobre(), descricao: `${SOBRE.titulo} ${SOBRE.linha} ${SOBRE.texto[0]}` });
+  L.push({ id: 'unica', caminho: '/sobre/', titulo: 'Sobre', corpo: v.sobre(), descricao: `${SOBRE.titulo} ${SOBRE.linha} ${SOBRE.texto[0]}` });
   L.push({ id: 'encomendar', caminho: '/como-encomendar/', titulo: ENCOMENDAR.titulo, corpo: v.encomendar(), descricao: 'Escolhes a peça, envias o pedido pelo WhatsApp com a fotografia e aprovas o desenho antes de a fazermos. Envio pelos CTT ou em mãos.' });
   L.push({ id: 'contactos', caminho: '/contactos/', titulo: CONTACTOS.titulo, corpo: v.contactos(), descricao: 'Fala com a Única pelo WhatsApp, pelo Instagram ou pelo Facebook. Ateliê em Vila do Conde.' });
   L.push({ id: 'termos', caminho: '/termos/', titulo: TERMOS.titulo, corpo: v.legal(TERMOS), indexar: false, classe: 'pg-legal' });
