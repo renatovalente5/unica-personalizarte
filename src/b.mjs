@@ -2,7 +2,7 @@
 // (larga nos títulos, normal no texto). Logótipo ao centro com o menu dos dois lados; capa partida ao meio com o
 // vídeo verdadeiro da máquina a bordar; tipos de peça em quatro quadros largos; loja com a coluna dos tipos;
 // ficha com as fotografias umas por baixo das outras e as escolhas em listas; botões rectos.
-import { MARCA, ANO, esc, url, asset, foto, logotipo, icone, preco, categorias, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, instagramUrl } from './util.mjs';
+import { MARCA, ANO, esc, url, asset, foto, logotipo, icone, curva, preco, categorias, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, instagramUrl } from './util.mjs';
 import { ENCOMENDAR, SOBRE, CONTACTOS, ERRO, canalHtml, livro, identificacao } from './conteudo.mjs';
 import { formPeca, cartao, fotosTodas, migalhas, pedidoCorpo, passosHtml } from './partes.mjs';
 
@@ -72,8 +72,8 @@ function inicio() {
   return `<section class="capa">
   <div class="capa__texto">
     <p class="rotulo">Ateliê em ${esc(MARCA.local)}</p>
-    <h1>Cada ponto conta uma história.</h1>
-    <p class="capa__frase">Retratos dos teus patudos e da tua família, feitos a partir de uma fotografia.</p>
+    <h1>A tua fotografia, numa peça <span class="sublinhado">única${curva()}</span></h1>
+    <p class="capa__frase">Retratos dos teus patudos e da tua família, bordados ou estampados no ateliê.</p>
     <div class="capa__botoes">
       <a class="botao botao--principal" href="${url('/pecas/')}"><span>Ver as peças</span>${icone('seta')}</a>
       <a class="botao botao--texto" href="${url('/como-encomendar/')}"><span>Como encomendar</span></a>
@@ -97,12 +97,12 @@ function inicio() {
   <div class="grelha grelha--4">${d.map((p) => cartao(p, { sizes: '(min-width: 1000px) 23vw, 50vw', segunda: true, categoriaVisivel: true })).join('')}</div>
 </section>
 
-<section class="secao quem" aria-labelledby="t-quem">
+<section class="secao quem" aria-label="Quem faz">
   <div class="quem__foto">${foto('joana', { sizes: '(min-width: 900px) 400px, 120px' })}</div>
   <div class="quem__texto">
     <p class="rotulo">Quem faz</p>
-    <blockquote><p>«Dia após dia é uma luta, é difícil, mas a verdade é que eu nunca fui tão feliz na minha vida.»</p></blockquote>
-    <p class="quem__assina" id="t-quem">Joana, artesã da Única</p>
+    <p class="quem__frase">${esc(SOBRE.linha)}</p>
+    <p class="quem__assina">Joana</p>
     <a class="ligacao" href="${url('/sobre-nos/')}">A história da Única${icone('seta')}</a>
   </div>
 </section>`;

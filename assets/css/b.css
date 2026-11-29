@@ -78,9 +78,12 @@ p { margin: 0; }
 .secao__topo p { color: var(--suave); max-width: 44ch; }
 
 /* ——— capa: texto e o vídeo, partida ao meio ——— */
-.capa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100svh - 84px), 760px); border-bottom: 1px solid var(--linha); }
+.capa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100svh - 84px), 760px); }
 .capa__texto { align-self: center; justify-self: end; width: min(100%, calc(var(--max) / 2)); padding: 48px clamp(24px, 5vw, 72px) 48px var(--lado); display: grid; gap: 20px; }
-.capa h1 { max-width: 12ch; }
+.capa h1 { max-width: none; font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+/* o risco laranja do logótipo por baixo de «única» */
+.sublinhado { position: relative; display: inline-block; }
+.sublinhado .curva { position: absolute; left: -3%; bottom: -.14em; width: 106%; height: .3em; color: var(--laranja); }
 .capa__frase { font-size: 1.12rem; color: var(--suave); max-width: 42ch; }
 .capa__botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 6px; }
 .capa__video { position: relative; background: #d9cfc3; overflow: hidden; }
@@ -132,10 +135,9 @@ p { margin: 0; }
 .quem__foto { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; max-width: 400px; }
 .quem__foto img { width: 100%; height: 100%; object-fit: cover; }
 .quem__texto { display: grid; gap: 18px; justify-items: start; }
-.quem blockquote { margin: 0; }
-.quem blockquote p { font-stretch: 112%; font-size: clamp(1.45rem, 2.6vw, 2.15rem); font-weight: 600; line-height: 1.22; letter-spacing: -.02em; color: var(--castanho); text-wrap: balance; }
+.quem__frase { font-stretch: 112%; font-size: clamp(1.45rem, 2.6vw, 2.15rem); font-weight: 600; line-height: 1.22; letter-spacing: -.02em; color: var(--castanho); text-wrap: balance; }
 .quem__assina { color: var(--suave); }
-@media (max-width: 760px) { .quem { grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: start; } .quem blockquote p { font-size: 1.15rem; } .quem__texto { gap: 10px; } }
+@media (max-width: 760px) { .quem { grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: start; } .quem__frase { font-size: 1.15rem; } .quem__texto { gap: 10px; } }
 
 /* ——— páginas ——— */
 .pagina, .loja { max-width: var(--max); margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--lado) 0; }
