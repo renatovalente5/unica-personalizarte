@@ -53,12 +53,12 @@
     {
       "nome": "Cor da peça",
       "tipo": "texto",
-      "exemplo": "ex.: cinzento, rosa, preto"
+      "exemplo": "cinzento, rosa, preto"
     },
     {
       "nome": "Nome ou frase",
       "tipo": "texto",
-      "exemplo": "ex.: Luna"
+      "exemplo": "Luna"
     }
   ],
   "composicao": "",

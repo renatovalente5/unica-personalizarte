@@ -96,16 +96,17 @@ export const NOMES_CAMPOS = Object.freeze({
 
 /* AS ESCOLHAS DE UMA PEÇA: cada uma é uma LISTA (o cliente escolhe um dos valores: { nome, valores:
    [{ nome }], ajuda? }) ou um CAMPO PARA ESCREVER (o cliente escreve: { nome, tipo: 'texto',
-   exemplo? }). No pedido, tudo é opcional: o resto combina-se na conversa. */
+   exemplo? } — o exemplo sem o «ex.:», que o site junta). No pedido, tudo é opcional: o resto
+   combina-se na conversa. */
 export const TIPOS_OPCAO = Object.freeze({ lista: 'O cliente escolhe de uma lista', texto: 'O cliente escreve' });
 /* As escolhas que se repetem de peça para peça (o «+ Juntar» do painel oferece-as já escritas). */
 export const MODELOS_OPCOES = Object.freeze([
   { nome: 'O que queres', valores: ['Retrato de um animal', 'Retrato de pessoas', 'Nome ou frase', 'Um desenho ou ideia tua'].map((nome) => ({ nome })) },
   { nome: 'Bordado', valores: ['Em traço (line art)', 'Preenchido', 'Ainda não sei'].map((nome) => ({ nome })), ajuda: 'Se não souberes, mostramos-te as duas versões para escolheres.' },
   { nome: 'Tamanho', valores: ['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((nome) => ({ nome })) },
-  { nome: 'Cor da peça', tipo: 'texto', exemplo: 'ex.: cinzento, rosa, preto' },
-  { nome: 'Nome ou frase', tipo: 'texto', exemplo: 'ex.: Luna' },
-  { nome: 'A tua ideia', tipo: 'texto', exemplo: 'ex.: a minha banda preferida' },
+  { nome: 'Cor da peça', tipo: 'texto', exemplo: 'cinzento, rosa, preto' },
+  { nome: 'Nome ou frase', tipo: 'texto', exemplo: 'Luna' },
+  { nome: 'A tua ideia', tipo: 'texto', exemplo: 'a minha banda preferida' },
 ]);
 
 /* As peças de tecido (pelo nome): a composição das fibras tem de estar no site antes da compra

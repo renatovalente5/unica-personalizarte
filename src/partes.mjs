@@ -14,7 +14,7 @@ export function formPeca(p, { modo = 'pastilhas', classe = 'escolhas', botao = '
     if (o.tipo === 'texto') {
       return `<div class="campo">
     <label for="${nomeCampo}">${esc(o.rotulo)} <span class="campo__op">(opcional)</span></label>
-    <input id="${nomeCampo}" name="${nomeCampo}" type="text" maxlength="80" autocomplete="off" placeholder="${esc(o.exemplo || '')}" data-rotulo="${esc(o.rotulo)}">
+    <input id="${nomeCampo}" name="${nomeCampo}" type="text" maxlength="80" autocomplete="off" placeholder="${o.exemplo ? `ex.: ${esc(o.exemplo.replace(/^ex\.:\s*/, ''))}` : ''}" data-rotulo="${esc(o.rotulo)}">
   </div>`;
     }
     if (modo === 'listas') {

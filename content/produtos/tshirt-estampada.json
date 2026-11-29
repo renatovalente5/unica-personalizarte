@@ -35,12 +35,12 @@
     {
       "nome": "Cor da peça",
       "tipo": "texto",
-      "exemplo": "ex.: cinzento, rosa, preto"
+      "exemplo": "cinzento, rosa, preto"
     },
     {
       "nome": "A tua ideia",
       "tipo": "texto",
-      "exemplo": "ex.: a minha banda preferida"
+      "exemplo": "a minha banda preferida"
     }
   ],
   "composicao": "",
