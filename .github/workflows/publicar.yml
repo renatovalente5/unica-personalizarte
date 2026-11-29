@@ -45,7 +45,9 @@ jobs:
       - name: Conferir as fotografias
         run: python scripts/imagens.py --verificar
       - name: Construir o site
-        run: sh scripts/construir.sh /unica-personalizarte https://renatovalente5.github.io
+        run: |
+          python scripts/imagens.py
+          node src/build.mjs --variante=b --base=/unica-personalizarte --base-img=/unica-personalizarte --site=https://renatovalente5.github.io --saida=_site --versao="$(date +%s | tail -c 7)"
       - name: Testar
         run: node scripts/testar.mjs _site /unica-personalizarte
       - name: Conferir o que sai
