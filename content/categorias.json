@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "bordados",
+    "nome": "Bordados",
+    "resumo": "Retratos, nomes e frases bordados em sweatshirts, hoodies, t-shirts, toalhas, mantas e peças de bebé.",
+    "foto": "bastidor-cao"
+  },
+  {
+    "slug": "estampados",
+    "nome": "Estampados",
+    "resumo": "Estampagem DTF: cores sem limites para fotografias e ilustrações, a alternativa mais económica ao bordado.",
+    "foto": "bandana-charlie"
+  },
+  {
+    "slug": "utilidades",
+    "nome": "Utilidades",
+    "resumo": "A fotografia de quem mais gostas impressa em UV, em canecas, garrafas, velas, cadernos e mais.",
+    "foto": "caneca-nico"
+  },
+  {
+    "slug": "retrato-3d",
+    "nome": "Retrato 3D",
+    "resumo": "Mini estatuetas impressas em 3D a partir das tuas fotografias e pintadas à mão.",
+    "foto": "estatueta-patudo"
+  }
+]

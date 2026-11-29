@@ -1,5 +1,5 @@
 // A lista das páginas, igual nas três propostas (cada proposta faz o corpo de cada uma à sua maneira).
-import { MARCA, pecas, categorias, jpgDe, IMAGENS, absoluto, url, fotoUrl, opcoesDe } from './util.mjs';
+import { MARCA, pecas, categorias, jpgDe, tamanhoDe, absoluto, url, fotoUrl, opcoesDe } from './util.mjs';
 import { TERMOS, PRIVACIDADE, ENCOMENDAR, SOBRE, CONTACTOS } from './conteudo.mjs';
 import { ldInicio } from './layout.mjs';
 
@@ -33,14 +33,14 @@ export function listaDePaginas(v) {
     if (typeof p.preco === 'number') ld.offers = { '@type': 'Offer', price: p.preco.toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/MadeToOrder', url: absoluto(`/pecas/${p.categoria}/${p.id}/`) };
     L.push({
       id: 'peca', peca: p, caminho: `/pecas/${p.categoria}/${p.id}/`, titulo: p.nome, corpo: v.peca(p), descricao: p.frase,
-      imagem: jpgDe(f), imagemW: IMAGENS[f].w, imagemH: IMAGENS[f].h,
+      imagem: jpgDe(f), imagemW: tamanhoDe(f).w, imagemH: tamanhoDe(f).h,
       ld: [ld, migalhasLd([['Início', '/'], ['Peças', '/pecas/'], [c.nome, `/pecas/${c.id}/`], [p.nome, `/pecas/${p.categoria}/${p.id}/`]])],
     });
   }
   L.push({ id: 'pedido', caminho: '/pedido/', titulo: 'O teu pedido', corpo: v.pedido(), indexar: false, descricao: 'As peças que escolheste. O pedido segue pelo WhatsApp.' });
-  L.push({ id: 'unica', caminho: '/sobre/', titulo: 'Sobre', corpo: v.sobre(), descricao: `${SOBRE.titulo} ${SOBRE.linha} ${SOBRE.texto[0]}` });
-  L.push({ id: 'encomendar', caminho: '/como-encomendar/', titulo: ENCOMENDAR.titulo, corpo: v.encomendar(), descricao: 'Escolhes a peça, envias o pedido pelo WhatsApp com a fotografia e aprovas o desenho antes de a fazermos. Envio pelos CTT ou em mãos.' });
-  L.push({ id: 'contactos', caminho: '/contactos/', titulo: CONTACTOS.titulo, corpo: v.contactos(), descricao: 'Fala com a Única pelo WhatsApp, pelo Instagram ou pelo Facebook. Ateliê em Vila do Conde.' });
+  L.push({ id: 'unica', caminho: '/sobre/', titulo: 'Sobre', corpo: v.sobre(), descricao: SOBRE.descricao || `${SOBRE.titulo} ${SOBRE.linha} ${SOBRE.textoSimples}`.trim() });
+  L.push({ id: 'encomendar', caminho: '/como-encomendar/', titulo: ENCOMENDAR.titulo, corpo: v.encomendar(), descricao: ENCOMENDAR.descricao || ENCOMENDAR.frase });
+  L.push({ id: 'contactos', caminho: '/contactos/', titulo: CONTACTOS.titulo, corpo: v.contactos(), descricao: `Fala com a Única ${CONTACTOS.canais.map((c) => (c.t === 'Email' ? 'por email' : `pelo ${c.t}`)).join(', ').replace(/, ([^,]*)$/, ' ou $1')}. Ateliê em ${MARCA.local}.` });
   L.push({ id: 'termos', caminho: '/termos/', titulo: TERMOS.titulo, corpo: v.legal(TERMOS), indexar: false, classe: 'pg-legal' });
   L.push({ id: 'privacidade', caminho: '/privacidade/', titulo: PRIVACIDADE.titulo, corpo: v.legal(PRIVACIDADE), indexar: false, classe: 'pg-legal' });
   L.push({ id: 'erro', caminho: '/404.html', titulo: 'Página não encontrada', corpo: v.erro(), indexar: false });

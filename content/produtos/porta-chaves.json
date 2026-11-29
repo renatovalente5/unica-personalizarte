@@ -1,0 +1,21 @@
+{
+  "nome": "Porta-chaves com fotografia",
+  "fotos": [
+    "porta-chaves"
+  ],
+  "resumo": "Redondo, com a fotografia de um lado e o nome do outro.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "utilidades",
+  "publicado": true,
+  "ordem": 70
+}

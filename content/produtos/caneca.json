@@ -1,0 +1,42 @@
+{
+  "nome": "Caneca com fotografia",
+  "fotos": [
+    "caneca-nico",
+    "caneca-cortica",
+    "caneca-pega",
+    "caneca-classica",
+    "caneca-colher"
+  ],
+  "resumo": "A fotografia de quem mais gostas numa caneca, com o nome.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Modelo",
+      "valores": [
+        {
+          "nome": "Clássica"
+        },
+        {
+          "nome": "Com base de cortiça"
+        },
+        {
+          "nome": "Com pega de madeira"
+        },
+        {
+          "nome": "Kit caneca e colher"
+        }
+      ]
+    },
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "utilidades",
+  "publicado": true,
+  "ordem": 10
+}

@@ -1,0 +1,40 @@
+{
+  "nome": "Manta de bebé",
+  "fotos": [
+    "bebe-manta-leonor",
+    "bebe-manta-gabriel",
+    "bebe-mantas"
+  ],
+  "resumo": "Macia, com o nome do bebé e um desenho delicado. Chega embalada para oferecer.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Cor",
+      "valores": [
+        {
+          "nome": "Azul"
+        },
+        {
+          "nome": "Rosa"
+        },
+        {
+          "nome": "Bege"
+        },
+        {
+          "nome": "Branco"
+        }
+      ]
+    },
+    {
+      "nome": "Nome do bebé",
+      "tipo": "texto",
+      "exemplo": "ex.: Leonor"
+    }
+  ],
+  "composicao": "",
+  "categoria": "bordados",
+  "publicado": true,
+  "ordem": 70
+}

@@ -1,0 +1,30 @@
+{
+  "nome": "Mini estatueta de pessoas",
+  "fotos": [
+    "estatueta-pessoas"
+  ],
+  "resumo": "Transforma-te numa versão mini: do modelo 3D à peça final, pintada à mão.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Quantas pessoas",
+      "valores": [
+        {
+          "nome": "1"
+        },
+        {
+          "nome": "2"
+        },
+        {
+          "nome": "3 ou mais"
+        }
+      ]
+    }
+  ],
+  "composicao": "",
+  "categoria": "retrato-3d",
+  "publicado": true,
+  "ordem": 20
+}

@@ -1,0 +1,50 @@
+{
+  "nome": "T-shirt estampada",
+  "fotos": [
+    "noiva",
+    "tshirt-burtons"
+  ],
+  "resumo": "A tua banda, série, filme ou ideia, estampada a cores. Também para grupos e despedidas.",
+  "preco": 18,
+  "desde": true,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Tamanho",
+      "valores": [
+        {
+          "nome": "XS"
+        },
+        {
+          "nome": "S"
+        },
+        {
+          "nome": "M"
+        },
+        {
+          "nome": "L"
+        },
+        {
+          "nome": "XL"
+        },
+        {
+          "nome": "XXL"
+        }
+      ]
+    },
+    {
+      "nome": "Cor da peça",
+      "tipo": "texto",
+      "exemplo": "ex.: cinzento, rosa, preto"
+    },
+    {
+      "nome": "A tua ideia",
+      "tipo": "texto",
+      "exemplo": "ex.: a minha banda preferida"
+    }
+  ],
+  "composicao": "",
+  "categoria": "estampados",
+  "publicado": true,
+  "ordem": 10
+}

@@ -9,16 +9,25 @@ segue pelo WhatsApp da marca, já escrito; a marca responde com o preço, o praz
   (linho, logótipo ao centro, capa com o vídeo da máquina a bordar; Mona Sans), a que o Renato escolheu a 29 nov 2026.
   A A «Ponto» e a C «Retalho» saíram do site (estão no histórico do git até ao commit 5cc1dd5); os endereços antigos
   (/propostas/b/… e /propostas/c/…) reencaminham para as páginas da raiz.
-- Conteúdo: `content/marca.json` (textos, contactos, envios, com as fontes) e `content/pecas.json` (23 peças em
-  quatro tipos: Bordados, Estampados, Utilidades e Retrato 3D, com as opções de cada uma). Os preços que a marca
-  ainda não disse, a identificação de quem vende, o email, os portes, o prazo e os pagamentos aparecem
-  «[por confirmar: …]» e o `testar.mjs --final` não deixa ir para o ar assim.
-- Imagens: `content/fotos.json` (recortes das publicações e dos reels da marca, sem os textos por cima) →
-  `scripts/imagens.py` → `assets/img/`. O vídeo da capa B é um reel deles (`assets/video/maquina.mp4`).
+- **O conteúdo é o que o painel edita** (renatovalente5/unica-painel; as regras são as de `src/lib/regras.mjs`, que o
+  painel tem copiadas byte a byte):
+  - `content/produtos/<peça>.json` — uma peça por ficheiro (o nome do ficheiro é o fim do endereço,
+    /pecas/<tipo>/<peça>/, e nunca muda): nome, fotografias, frase, preço («desde», «Sob orçamento»), as escolhas
+    (listas e campos para escrever), a composição do tecido, o tipo, publicada e a posição;
+  - `content/categorias.json` (os quatro tipos), `content/inicio.json` (a capa, as mais pedidas e «Quem faz»),
+    `content/site.json` (contactos, entregas, prazo, pagamento e os dados legais);
+  - `content/paginas/sobre.md` e `como-encomendar.md` (a cabeça «chave: valor», `---` e o texto);
+  - `media/fotos/<nome>.jpg` + `content/fotos.json` (a descrição e o ponto de foco de cada uma).
+  O que a marca ainda não disse (preços, email, portes, prazo, pagamentos, identificação) aparece «[por confirmar: …]»
+  e o `testar.mjs --final` não deixa ir para o ar assim.
+- Imagens: `scripts/imagens.py` faz as versões web (e as miniaturas do painel) em `.cache/imagens/`; o workflow
+  corre-o com o Pillow e guarda a cache entre publicações. As fotografias de partida são recortes das publicações e
+  dos reels da marca (`_cliente/ferramentas/exportar-biblioteca.py`, 29 nov 2026). O vídeo da capa é um reel deles
+  (`assets/video/maquina.mp4`).
 - Marca: `assets/marca/` — o logótipo deles sem redesenhar (o creme tirado do ficheiro de 1080 px).
 
 ```sh
-python3 -I scripts/imagens.py          # versões web das fotografias (só quando content/fotos.json muda)
-sh scripts/construir.sh                # gera _site/ (local: node scripts/servir.mjs → http://127.0.0.1:8998)
+sh scripts/construir.sh                # as versões web das fotografias e o _site/ (local: node scripts/servir.mjs → http://127.0.0.1:8998)
 node scripts/testar.mjs                # páginas, ligações, imagens, WhatsApp, Livro de Reclamações, frases proibidas
 ```
+(No Mac, o Pillow está no `python3` do sistema, nas bibliotecas do utilizador: `PYTHON=/usr/bin/python3`.)

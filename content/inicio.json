@@ -1,0 +1,21 @@
+{
+  "capa": {
+    "etiqueta": "Ateliê em Vila do Conde",
+    "titulo": "A tua fotografia, numa peça única",
+    "sublinhado": "única",
+    "texto": "Retratos dos teus patudos e da tua família, bordados ou estampados no ateliê."
+  },
+  "destaques": {
+    "pecas": [
+      "sweatshirt-bordada",
+      "conjuntos-bebe",
+      "hoodie-bordado",
+      "tshirt-estampada"
+    ]
+  },
+  "quem": {
+    "foto": "joana",
+    "frase": "Artesã, apaixonada por bordados e viciada em comprar linhas e desenhar.",
+    "assinatura": "Joana"
+  }
+}

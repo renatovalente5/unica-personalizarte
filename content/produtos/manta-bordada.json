@@ -1,0 +1,38 @@
+{
+  "nome": "Manta bordada",
+  "fotos": [
+    "manta-avo"
+  ],
+  "resumo": "Para o conforto do sofá, com nomes, desenhos ou a família inteira bordada.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "O que queres",
+      "valores": [
+        {
+          "nome": "Retrato de um animal"
+        },
+        {
+          "nome": "Retrato de pessoas"
+        },
+        {
+          "nome": "Nome ou frase"
+        },
+        {
+          "nome": "Um desenho ou ideia tua"
+        }
+      ]
+    },
+    {
+      "nome": "Nome ou frase",
+      "tipo": "texto",
+      "exemplo": "ex.: Luna"
+    }
+  ],
+  "composicao": "",
+  "categoria": "bordados",
+  "publicado": true,
+  "ordem": 50
+}

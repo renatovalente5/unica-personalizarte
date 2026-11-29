@@ -1,561 +1,254 @@
 {
- "nota": "Recortes das fotografias do Instagram da ÚNICA (scripts/imagens.py). As da coleção UV (canecas, vela, garrafa, placa, bases, caderno, porta-chaves, bola de Natal) e as estatuetas são as montagens que a própria marca publicou; a caneca «Nico» e a estatueta na mão são fotografias reais. A fotografia da Joana (joana, joana-rosto) foi ela que a mandou no Direct a 29 nov 2026 para a página «Sobre nós».",
- "fotos": [
-  {
-   "id": "sweat-mae",
-   "src": "media/DTwUyN-CG7q_01.jpg",
-   "fx": 0.52,
-   "alt": "Sweatshirt amarela bordada com uma coroa de flores e «És a melhor mãe do mundo»"
+  "sweat-mae": {
+    "alt": "Sweatshirt amarela bordada com uma coroa de flores e «És a melhor mãe do mundo»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "sweat-bailarina",
-   "src": "media/DXKrMXtiEBE_01.jpg",
-   "fx": 0.55,
-   "alt": "Sweatshirt rosa com uma bailarina bordada a cores"
+  "sweat-bailarina": {
+    "alt": "Sweatshirt rosa com uma bailarina bordada a cores",
+    "foco": "50% 50%"
   },
-  {
-   "id": "sweat-eternity",
-   "src": "media/DTwT79dCN2Z_01.jpg",
-   "caixa": [
-    0,
-    0.118,
-    1,
-    0.882
-   ],
-   "fy": 0.45,
-   "alt": "Sweatshirt cinzenta com o retrato de um cão bordado em traço e o nome «Eternity»"
+  "sweat-eternity": {
+    "alt": "Sweatshirt cinzenta com o retrato de um cão bordado em traço e o nome «Eternity»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "sweat-rosas",
-   "src": "media/DSLfEjJDKrS_01.jpg",
-   "caixa": [
-    0,
-    0.08,
-    1,
-    0.82
-   ],
-   "alt": "Sweatshirt rosa velho com um coração de rosas bordado a cores",
-   "fy": 0.58
+  "sweat-rosas": {
+    "alt": "Sweatshirt rosa velho com um coração de rosas bordado a cores",
+    "foco": "50% 50%"
   },
-  {
-   "id": "sweat-amigas",
-   "src": "media/DSx613rDP6o_01.jpg",
-   "fx": 0.45,
-   "alt": "Sweatshirt cinzenta com duas amigas bordadas em traço, ao lado do desenho que deu origem ao bordado"
+  "sweat-amigas": {
+    "alt": "Sweatshirt cinzenta com duas amigas bordadas em traço, ao lado do desenho que deu origem ao bordado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "hoodie-ironman",
-   "src": "media/DVHeFEsDGBh_01.jpg",
-   "alt": "Hoodie preto com o Homem de Ferro bordado a vermelho e dourado"
+  "hoodie-ironman": {
+    "alt": "Hoodie preto com o Homem de Ferro bordado a vermelho e dourado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "hoodie-sporting",
-   "src": "media/DTwTioriNjV_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Hoodie azul-escuro com o emblema do Sporting e «És o meu herói» bordados"
+  "hoodie-sporting": {
+    "alt": "Hoodie azul-escuro com o emblema do Sporting e «És o meu herói» bordados",
+    "foco": "50% 50%"
   },
-  {
-   "id": "hoodie-frase",
-   "src": "media/DVyS8_FjD9x_01.jpg",
-   "fx": 0.5,
-   "alt": "Hoodie cinzento com a frase «Pai, o primeiro herói, o amor para sempre» bordada"
+  "hoodie-frase": {
+    "alt": "Hoodie cinzento com a frase «Pai, o primeiro herói, o amor para sempre» bordada",
+    "foco": "50% 50%"
   },
-  {
-   "id": "hoodie-cao",
-   "src": "media/DdmULhmIccQ_01.jpg",
-   "fx": 0.5,
-   "alt": "Hoodie preto com o retrato de um cão bordado preenchido, em tons de dourado"
+  "hoodie-cao": {
+    "alt": "Hoodie preto com o retrato de um cão bordado preenchido, em tons de dourado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "tshirt-retrato",
-   "src": "media/Dc4NQwmszLZ_01.jpg",
-   "fx": 0.5,
-   "alt": "T-shirt branca com o retrato de duas pessoas bordado em traço"
+  "tshirt-retrato": {
+    "alt": "T-shirt branca com o retrato de duas pessoas bordado em traço",
+    "foco": "50% 50%"
   },
-  {
-   "id": "tshirt-maquina",
-   "src": "media/DgMInBcovI7_01.mp4",
-   "t": 17,
-   "caixa": [
-    0,
-    0.06,
-    1,
-    0.94
-   ],
-   "alt": "T-shirt azul-turquesa com um bordado em traço, acabada de sair da máquina",
-   "fy": 0.5
+  "tshirt-maquina": {
+    "alt": "T-shirt azul-turquesa com um bordado em traço, acabada de sair da máquina",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-manta-leonor",
-   "src": "media/DTwTQ_wiFvA_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Manta de bebé branca e rosa com o nome «Leonor» bordado"
+  "bebe-manta-leonor": {
+    "alt": "Manta de bebé branca e rosa com o nome «Leonor» bordado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-manta-gabriel",
-   "src": "media/DXKtKa1iAin_01.jpg",
-   "fx": 0.6,
-   "alt": "Manta de bebé creme com um ursinho e o nome «Gabriel» bordados"
+  "bebe-manta-gabriel": {
+    "alt": "Manta de bebé creme com um ursinho e o nome «Gabriel» bordados",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-mantas",
-   "src": "media/DUbl5RIjGKC_01.jpg",
-   "caixa": [
-    0,
-    0.18,
-    1,
-    1
-   ],
-   "alt": "Manta de bebé creme com um ursinho bordado"
+  "bebe-mantas": {
+    "alt": "Manta de bebé creme com um ursinho bordado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-babygrow",
-   "src": "media/DUbmcwGjL2-_01.mp4",
-   "t": 12,
-   "caixa": [
-    0,
-    0.28,
-    1,
-    0.918
-   ],
-   "alt": "Babygrow creme com um ursinho bordado"
+  "bebe-babygrow": {
+    "alt": "Babygrow creme com um ursinho bordado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-babygrow-rosa",
-   "src": "media/DTwTJwFiBO4_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Babygrow rosa com gola de folho e um bordado pequeno"
+  "bebe-babygrow-rosa": {
+    "alt": "Babygrow rosa com gola de folho e um bordado pequeno",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-aura",
-   "src": "media/DUpAl9eCJGx_01.mp4",
-   "t": 2.5,
-   "caixa": [
-    0,
-    0.22,
-    1,
-    0.868
-   ],
-   "alt": "Conjunto de bebé rosa com o nome «Aura» bordado, numa caixa de oferta da Única"
+  "bebe-aura": {
+    "alt": "Conjunto de bebé rosa com o nome «Aura» bordado, numa caixa de oferta da Única",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-lazaro",
-   "src": "media/DTwTIF1iPVJ_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Saco de bebé creme com o nome «Lázaro» bordado"
+  "bebe-lazaro": {
+    "alt": "Saco de bebé creme com o nome «Lázaro» bordado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-babetes",
-   "src": "media/DXfYwJAjCgl_06.jpg",
-   "alt": "Babetes de bebé em várias cores, prontos a bordar"
+  "bebe-babetes": {
+    "alt": "Babetes de bebé em várias cores, prontos a bordar",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-babetes-2",
-   "src": "media/DXfYwJAjCgl_07.jpg",
-   "alt": "Babetes de bebé brancos com o rebordo de cor"
+  "bebe-babetes-2": {
+    "alt": "Babetes de bebé brancos com o rebordo de cor",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bebe-amor",
-   "src": "media/DTwTcMPiMED_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Babete e sweatshirt com a mesma família bordada em traço e a palavra «Amor»"
+  "bebe-amor": {
+    "alt": "Babete e sweatshirt com a mesma família bordada em traço e a palavra «Amor»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "toalha-faisca",
-   "src": "media/DXKrV2wCH2L_01.jpg",
-   "fx": 0.55,
-   "alt": "Toalhas azul-escura e rosa com os nomes «Faísca» e «Mel» bordados"
+  "toalha-faisca": {
+    "alt": "Toalhas azul-escura e rosa com os nomes «Faísca» e «Mel» bordados",
+    "foco": "50% 50%"
   },
-  {
-   "id": "toalha-marlene",
-   "src": "media/DUF5LbBDIAm_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Toalha branca com a inicial «M» e o nome «Marlene» bordados"
+  "toalha-marlene": {
+    "alt": "Toalha branca com a inicial «M» e o nome «Marlene» bordados",
+    "foco": "50% 50%"
   },
-  {
-   "id": "toalha-s",
-   "src": "media/DUF3sN4DM3I_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Toalha branca com uma inicial bordada e flores"
+  "toalha-s": {
+    "alt": "Toalha branca com uma inicial bordada e flores",
+    "foco": "50% 50%"
   },
-  {
-   "id": "toalha-sporting",
-   "src": "media/DS0rNfwjAc7_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Toalha branca com o emblema do Sporting e «Alma de leão» bordados"
+  "toalha-sporting": {
+    "alt": "Toalha branca com o emblema do Sporting e «Alma de leão» bordados",
+    "foco": "50% 50%"
   },
-  {
-   "id": "toalha-eira",
-   "src": "media/DZqRk0ksYit_01.mp4",
-   "t": 2.5,
-   "alt": "Toalhas brancas bordadas para a Casa da Eira, uma casa de turismo rural"
+  "toalha-eira": {
+    "alt": "Toalhas brancas bordadas para a Casa da Eira, uma casa de turismo rural",
+    "foco": "50% 50%"
   },
-  {
-   "id": "toalha-casa-eira",
-   "src": "media/DYkm3IVsDSL_01.mp4",
-   "t": 3,
-   "alt": "Toalhas brancas com «Casa da Eira» bordado",
-   "caixa": [
-    0,
-    0.13,
-    1,
-    0.6
-   ],
-   "fy": 0.5
+  "toalha-casa-eira": {
+    "alt": "Toalhas brancas com «Casa da Eira» bordado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "manta-avo",
-   "src": "media/DTwU4gDCDHg_01.jpg",
-   "caixa": [
-    0,
-    0.1,
-    1,
-    0.9
-   ],
-   "alt": "Manta castanha com «Manta da Avó São» e a família bordados"
+  "manta-avo": {
+    "alt": "Manta castanha com «Manta da Avó São» e a família bordados",
+    "foco": "50% 50%"
   },
-  {
-   "id": "emblema",
-   "src": "media/DXKtDKXCARh_01.jpg",
-   "alt": "Emblema redondo bordado a azul com uma impressão digital e uma frase"
+  "emblema": {
+    "alt": "Emblema redondo bordado a azul com uma impressão digital e uma frase",
+    "foco": "50% 50%"
   },
-  {
-   "id": "clube-porto",
-   "src": "media/DYz_sjhsqOa_01.mp4",
-   "t": 2.5,
-   "alt": "Sweatshirt branca com o emblema do FC Porto bordado"
+  "clube-porto": {
+    "alt": "Sweatshirt branca com o emblema do FC Porto bordado",
+    "foco": "50% 50%"
   },
-  {
-   "id": "clube-sporting",
-   "src": "media/DWJdJYrjKbF_01.jpg",
-   "fy": 0.5,
-   "alt": "Hoodies com o emblema do Sporting bordado, sobre flores",
-   "caixa": [
-    0,
-    0.14,
-    1,
-    1
-   ]
+  "clube-sporting": {
+    "alt": "Hoodies com o emblema do Sporting bordado, sobre flores",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bastidor-cao",
-   "src": "media/Dc4NFoUMcBY_01.jpg",
-   "alt": "Retrato de um cão bordado preenchido, ainda no bastidor da máquina"
+  "bastidor-cao": {
+    "alt": "Retrato de um cão bordado preenchido, ainda no bastidor da máquina",
+    "foco": "50% 50%"
   },
-  {
-   "id": "tshirt-burtons",
-   "src": "media/DcmHPe5MFES_01.mp4",
-   "t": 8,
-   "caixa": [
-    0,
-    0.14,
-    1,
-    1
-   ],
-   "alt": "T-shirt preta estampada com «The Burtons»"
+  "tshirt-burtons": {
+    "alt": "T-shirt preta estampada com «The Burtons»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bandana-charlie",
-   "src": "media/Df8ovfmhAxk_01.mp4",
-   "t": 0.2,
-   "alt": "Bandana azul para cão estampada com o nome «Charlie»",
-   "caixa": [
-    0,
-    0.225,
-    1,
-    0.775
-   ]
+  "bandana-charlie": {
+    "alt": "Bandana azul para cão estampada com o nome «Charlie»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "natal-familias",
-   "src": "media/DfSmUm1uhK3_01.mp4",
-   "t": 2,
-   "r": "3:2",
-   "alt": "Três sweatshirts de Natal estampadas para famílias"
+  "natal-familias": {
+    "alt": "Três sweatshirts de Natal estampadas para famílias",
+    "foco": "50% 50%"
   },
-  {
-   "id": "natal-engracados",
-   "src": "media/DfSmz4Ehz4u_01.mp4",
-   "t": 2,
-   "r": "3:2",
-   "alt": "Três sweatshirts de Natal estampadas com frases engraçadas"
+  "natal-engracados": {
+    "alt": "Três sweatshirts de Natal estampadas com frases engraçadas",
+    "foco": "50% 50%"
   },
-  {
-   "id": "natal-gravidas",
-   "src": "media/DfSmkGrvKuY_01.mp4",
-   "t": 2,
-   "r": "3:2",
-   "alt": "Três sweatshirts de Natal estampadas para grávidas"
+  "natal-gravidas": {
+    "alt": "Três sweatshirts de Natal estampadas para grávidas",
+    "foco": "50% 50%"
   },
-  {
-   "id": "noiva",
-   "src": "media/DepTI0RIVKw_01.jpg",
-   "alt": "T-shirts estampadas para uma despedida de solteira: «Noiva» e «As testemunhas do crime»"
+  "noiva": {
+    "alt": "T-shirts estampadas para uma despedida de solteira: «Noiva» e «As testemunhas do crime»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "tote-bandana",
-   "src": "media/DgONKDfoaTr_01.jpg",
-   "alt": "Tote bag e bandana estampadas com cães"
+  "tote-bandana": {
+    "alt": "Tote bag e bandana estampadas com cães",
+    "foco": "50% 50%"
   },
-  {
-   "id": "caneca-nico",
-   "src": "media/DgDZDKwhbT3_01.mp4",
-   "t": 11,
-   "caixa": [
-    0,
-    0.05,
-    1,
-    0.95
-   ],
-   "alt": "Caneca com base de cortiça e a fotografia de um cão com o nome «Nico»"
+  "caneca-nico": {
+    "alt": "Caneca com base de cortiça e a fotografia de um cão com o nome «Nico»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "caneca-cortica",
-   "src": "media/Dfx1z8nFZSE_07.jpg",
-   "alt": "Caneca com base de cortiça e o retrato de um gato com o nome «Jack»"
+  "caneca-cortica": {
+    "alt": "Caneca com base de cortiça e o retrato de um gato com o nome «Jack»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "caneca-pega",
-   "src": "media/Dfx1z8nFZSE_06.jpg",
-   "alt": "Caneca com pega de madeira e o retrato de uma gata com o nome «Luna»"
+  "caneca-pega": {
+    "alt": "Caneca com pega de madeira e o retrato de uma gata com o nome «Luna»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "caneca-classica",
-   "src": "media/Dfx1z8nFZSE_05.jpg",
-   "alt": "Caneca branca com o retrato de uma gata e o nome «Luna»"
+  "caneca-classica": {
+    "alt": "Caneca branca com o retrato de uma gata e o nome «Luna»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "caneca-colher",
-   "src": "media/Dfx1z8nFZSE_04.jpg",
-   "alt": "Caneca com colher e o retrato de uma cadela com o nome «Dori»"
+  "caneca-colher": {
+    "alt": "Caneca com colher e o retrato de uma cadela com o nome «Dori»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "garrafa",
-   "src": "media/Dfx1z8nFZSE_03.jpg",
-   "alt": "Garrafa térmica com o retrato de uma cadela e o nome «Dori»"
+  "garrafa": {
+    "alt": "Garrafa térmica com o retrato de uma cadela e o nome «Dori»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "vela",
-   "src": "media/Dfx1z8nFZSE_02.jpg",
-   "alt": "Vela em copo com tampa de madeira e o retrato de uma cadela"
+  "vela": {
+    "alt": "Vela em copo com tampa de madeira e o retrato de uma cadela",
+    "foco": "50% 50%"
   },
-  {
-   "id": "placa",
-   "src": "media/Dfx1z8nFZSE_01.jpg",
-   "alt": "Placa com base de madeira e o retrato de uma cadela com o nome «Dori»"
+  "placa": {
+    "alt": "Placa com base de madeira e o retrato de uma cadela com o nome «Dori»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bases-copos",
-   "src": "media/Dfx1z8nFZSE_08.jpg",
-   "alt": "Bases de copos em madeira com o retrato de um gato e o nome «Zig», com saco de pano"
+  "bases-copos": {
+    "alt": "Bases de copos em madeira com o retrato de um gato e o nome «Zig», com saco de pano",
+    "foco": "50% 50%"
   },
-  {
-   "id": "caderno",
-   "src": "media/Dfx8Mu8gJuL_01.mp4",
-   "t": 2,
-   "alt": "Caderno com o retrato de uma cadela e o nome «Dori» na capa"
+  "caderno": {
+    "alt": "Caderno com o retrato de uma cadela e o nome «Dori» na capa",
+    "foco": "50% 50%"
   },
-  {
-   "id": "porta-chaves",
-   "src": "media/DgL16QHoizt_01.mp4",
-   "t": 2,
-   "caixa": [
-    0,
-    0.2,
-    1,
-    1
-   ],
-   "r": "4:3",
-   "alt": "Porta-chaves redondos com a fotografia de um cão e o nome «Leão»"
+  "porta-chaves": {
+    "alt": "Porta-chaves redondos com a fotografia de um cão e o nome «Leão»",
+    "foco": "50% 50%"
   },
-  {
-   "id": "bola-natal",
-   "src": "media/DgL2fCBoLEZ_01.mp4",
-   "t": 2,
-   "caixa": [
-    0,
-    0.2,
-    1,
-    1
-   ],
-   "alt": "Bola de Natal com a fotografia de dois gatos"
+  "bola-natal": {
+    "alt": "Bola de Natal com a fotografia de dois gatos",
+    "foco": "50% 50%"
   },
-  {
-   "id": "estatueta-mao",
-   "src": "media/Df7lKPMIyJt_01.mp4",
-   "t": 30,
-   "fx": 0.6,
-   "fy": 0.66,
-   "z": 2.1,
-   "alt": "Mini estatueta 3D de uma cadela, ainda por pintar, na mão da Joana"
+  "estatueta-mao": {
+    "alt": "Mini estatueta 3D de uma cadela, ainda por pintar, na mão da Joana",
+    "foco": "50% 50%"
   },
-  {
-   "id": "estatueta-patudo",
-   "src": "media/Df7hsu7oNGG_01.jpg",
-   "fx": 0.5,
-   "fy": 0.45,
-   "z": 1,
-   "alt": "Mini estatueta de um cão pintada à mão",
-   "caixa": [
-    0.48,
-    0.24,
-    0.84,
-    0.88
-   ]
+  "estatueta-patudo": {
+    "alt": "Mini estatueta de um cão pintada à mão",
+    "foco": "50% 50%"
   },
-  {
-   "id": "estatueta-pessoas",
-   "src": "media/Df7iOUGo_G1_01.jpg",
-   "fx": 0.5,
-   "fy": 0.5,
-   "z": 1,
-   "alt": "Mini estatuetas de uma mulher e de um homem numa mota",
-   "caixa": [
-    0.5,
-    0.15,
-    0.86,
-    0.6
-   ]
+  "estatueta-pessoas": {
+    "alt": "Mini estatuetas de uma mulher e de um homem numa mota",
+    "foco": "50% 50%"
   },
-  {
-   "id": "joana",
-   "src": "conversa/fotos/joana-1.jpg",
-   "r": "3:4",
-   "alt": "A Joana, a artesã da Única, com cones de linha de bordar nos braços"
+  "joana": {
+    "alt": "A Joana, a artesã da Única, com cones de linha de bordar nos braços",
+    "foco": "50% 26%"
   },
-  {
-   "id": "joana-3d",
-   "src": "media/Df7lKPMIyJt_01.mp4",
-   "t": 30,
-   "alt": "A Joana a mostrar uma mini estatueta 3D"
+  "joana-3d": {
+    "alt": "A Joana a mostrar uma mini estatueta 3D",
+    "foco": "50% 50%"
   },
-  {
-   "id": "atelie",
-   "src": "media/DULtspojCQG_01.mp4",
-   "t": 2,
-   "caixa": [
-    0,
-    0.316,
-    1,
-    0.684
-   ],
-   "r": "3:2",
-   "alt": "O ateliê da Única, com a máquina de bordar e a mesa de trabalho"
+  "atelie": {
+    "alt": "O ateliê da Única, com a máquina de bordar e a mesa de trabalho",
+    "foco": "50% 50%"
   },
-  {
-   "id": "mesa",
-   "src": "media/DTdtR4-jJqG_01.mp4",
-   "t": 20,
-   "caixa": [
-    0,
-    0.06,
-    1,
-    0.94
-   ],
-   "alt": "A Joana a preparar uma peça na mesa de trabalho"
+  "mesa": {
+    "alt": "A Joana a preparar uma peça na mesa de trabalho",
+    "foco": "50% 50%"
   },
-  {
-   "id": "embrulho",
-   "src": "media/DU_Zv41DGKj_01.jpg",
-   "fy": 0.5,
-   "alt": "Uma encomenda embrulhada com o cartão da Única",
-   "caixa": [
-    0,
-    0.14,
-    1,
-    1
-   ]
+  "embrulho": {
+    "alt": "Uma encomenda embrulhada com o cartão da Única",
+    "foco": "50% 50%"
   },
-  {
-   "id": "natal-familias-q",
-   "src": "media/DfSmUm1uhK3_01.mp4",
-   "t": 2,
-   "r": "4:5",
-   "alt": "Três sweatshirts de Natal estampadas para famílias",
-   "fx": 0.5,
-   "caixa": [
-    0,
-    0.18,
-    1,
-    1
-   ]
+  "natal-familias-q": {
+    "alt": "Três sweatshirts de Natal estampadas para famílias",
+    "foco": "50% 50%"
   },
-  {
-   "id": "natal-engracados-q",
-   "src": "media/DfSmz4Ehz4u_01.mp4",
-   "t": 2,
-   "r": "4:5",
-   "alt": "Três sweatshirts de Natal estampadas com frases engraçadas",
-   "fx": 0.5,
-   "caixa": [
-    0,
-    0.18,
-    1,
-    1
-   ]
+  "natal-engracados-q": {
+    "alt": "Três sweatshirts de Natal estampadas com frases engraçadas",
+    "foco": "50% 50%"
   },
-  {
-   "id": "natal-gravidas-q",
-   "src": "media/DfSmkGrvKuY_01.mp4",
-   "t": 2,
-   "r": "4:5",
-   "alt": "Três sweatshirts de Natal estampadas para grávidas",
-   "fx": 0.5,
-   "caixa": [
-    0,
-    0.18,
-    1,
-    1
-   ]
+  "natal-gravidas-q": {
+    "alt": "Três sweatshirts de Natal estampadas para grávidas",
+    "foco": "50% 50%"
   },
-  {
-   "id": "joana-rosto",
-   "src": "conversa/fotos/joana-1.jpg",
-   "r": "1:1",
-   "fx": 0.47,
-   "fy": 0.42,
-   "z": 1.2,
-   "alt": "A Joana, a artesã da Única"
+  "joana-rosto": {
+    "alt": "A Joana, a artesã da Única",
+    "foco": "50% 50%"
   }
- ]
 }

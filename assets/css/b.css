@@ -172,6 +172,7 @@ p { margin: 0; }
 .ficha h1 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
 .ficha .preco { font-size: 1.35rem; color: var(--castanho); }
 .ficha__frase { color: var(--suave); font-size: 1.06rem; max-width: 44ch; }
+.ficha__composicao { color: var(--suave); font-size: .92rem; margin-top: -6px; }
 .escolhas { margin-top: 8px; padding-top: 22px; border-top: 1px solid var(--linha); gap: 16px; }
 .campo label { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--texto); }
 .campo__op { text-transform: none; letter-spacing: 0; font-size: .82rem; }

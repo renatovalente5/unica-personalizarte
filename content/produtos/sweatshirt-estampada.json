@@ -1,0 +1,68 @@
+{
+  "nome": "Sweatshirt estampada",
+  "fotos": [
+    "natal-familias-q",
+    "natal-engracados-q",
+    "natal-gravidas-q"
+  ],
+  "resumo": "A sweatshirt que imaginaste, exatamente ao teu gosto. Ou uma da coleção de Natal.",
+  "preco": 28,
+  "desde": true,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Estampado",
+      "valores": [
+        {
+          "nome": "A minha ideia"
+        },
+        {
+          "nome": "Natal — Famílias"
+        },
+        {
+          "nome": "Natal — Engraçados"
+        },
+        {
+          "nome": "Natal — Grávidas"
+        }
+      ]
+    },
+    {
+      "nome": "Tamanho",
+      "valores": [
+        {
+          "nome": "XS"
+        },
+        {
+          "nome": "S"
+        },
+        {
+          "nome": "M"
+        },
+        {
+          "nome": "L"
+        },
+        {
+          "nome": "XL"
+        },
+        {
+          "nome": "XXL"
+        }
+      ]
+    },
+    {
+      "nome": "Cor da peça",
+      "tipo": "texto",
+      "exemplo": "ex.: cinzento, rosa, preto"
+    },
+    {
+      "nome": "Nome ou frase",
+      "tipo": "texto",
+      "exemplo": "ex.: Luna"
+    }
+  ],
+  "composicao": "",
+  "categoria": "estampados",
+  "publicado": true,
+  "ordem": 20
+}

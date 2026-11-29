@@ -1,0 +1,21 @@
+{
+  "nome": "Garrafa térmica",
+  "fotos": [
+    "garrafa"
+  ],
+  "resumo": "Para o chá ou o café, com a fotografia e o nome.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "utilidades",
+  "publicado": true,
+  "ordem": 20
+}

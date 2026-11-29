@@ -1,0 +1,21 @@
+{
+  "nome": "Placa com fotografia",
+  "fotos": [
+    "placa"
+  ],
+  "resumo": "Com base de madeira, para pousar onde quiseres.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "utilidades",
+  "publicado": true,
+  "ordem": 50
+}

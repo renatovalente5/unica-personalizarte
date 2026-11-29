@@ -1,0 +1,30 @@
+{
+  "marca": "ÚNICA",
+  "nomeLongo": "ÚNICA Personalizarte",
+  "descricao": "Bordados, estampados, personalização UV e retratos 3D a partir das tuas fotografias: pessoas, animais e momentos especiais. Pedes pelo WhatsApp e recebes o desenho para aprovar. Ateliê em Vila do Conde.",
+  "assinatura": "Porque cada detalhe conta.",
+  "contactos": {
+    "whatsapp": "916 077 201",
+    "email": "",
+    "instagram": "unica_personalizarte",
+    "facebook": "joana.natividade.73",
+    "facebookNome": "Unica Bordados",
+    "exposicao": "Algumas peças estão em exposição no Tio António, cabeleireiro canino em Vila do Conde."
+  },
+  "local": {
+    "localidade": "Vila do Conde",
+    "concelho": "Vila do Conde"
+  },
+  "empresa": {
+    "nome": "",
+    "nif": "",
+    "morada": ""
+  },
+  "pedido": {
+    "envio": "Envio por CTT, com número de seguimento.",
+    "portes": "",
+    "maos": "Entrega em mãos, combinada contigo, num saquinho com laço e o cartão da Única.",
+    "prazo": "",
+    "pagamento": ""
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "nome": "Tote bag e bandana",
+  "fotos": [
+    "bandana-charlie",
+    "tote-bandana"
+  ],
+  "resumo": "Com estampados ilustrativos ou realistas dos teus patudos.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Peça",
+      "valores": [
+        {
+          "nome": "Tote bag"
+        },
+        {
+          "nome": "Bandana"
+        },
+        {
+          "nome": "As duas"
+        }
+      ]
+    },
+    {
+      "nome": "Estampado",
+      "valores": [
+        {
+          "nome": "Ilustrativo"
+        },
+        {
+          "nome": "Realista"
+        }
+      ]
+    },
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "estampados",
+  "publicado": true,
+  "ordem": 30
+}

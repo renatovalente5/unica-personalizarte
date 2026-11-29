@@ -1,0 +1,37 @@
+{
+  "nome": "Babetes e fraldas",
+  "fotos": [
+    "bebe-babetes",
+    "bebe-amor",
+    "bebe-babetes-2"
+  ],
+  "resumo": "Em algodão, com o nome do bebé bordado. Para usar ou para oferecer.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Peça",
+      "valores": [
+        {
+          "nome": "Babete"
+        },
+        {
+          "nome": "Fralda"
+        },
+        {
+          "nome": "Babete e fralda"
+        }
+      ]
+    },
+    {
+      "nome": "Nome do bebé",
+      "tipo": "texto",
+      "exemplo": "ex.: Leonor"
+    }
+  ],
+  "composicao": "",
+  "categoria": "bordados",
+  "publicado": true,
+  "ordem": 80
+}

@@ -18,7 +18,6 @@ button { cursor: pointer; }
 .saltar { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: #fff; color: #2E1A0E; text-decoration: none; }
 .saltar:focus { top: 12px; }
 [hidden] { display: none !important; }
-img[src*="/joana-"] { object-position: 50% 26%; }
 
 /* o que a marca ainda não disse (só na pré-visualização) */
 .por-confirmar { display: inline; padding: 1px 6px; border-radius: 6px; background: #FFF1B8; color: #5A4300; font-weight: 600; font-size: .86em; font-family: system-ui, sans-serif; white-space: normal; box-decoration-break: clone; -webkit-box-decoration-break: clone; }

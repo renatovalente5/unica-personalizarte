@@ -1,0 +1,21 @@
+{
+  "nome": "Bases de copos em madeira",
+  "fotos": [
+    "bases-copos"
+  ],
+  "resumo": "Conjunto de seis, com a fotografia e o nome, num saco de pano.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "utilidades",
+  "publicado": true,
+  "ordem": 60
+}

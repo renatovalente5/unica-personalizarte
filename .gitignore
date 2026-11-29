@@ -1,7 +1,8 @@
+*.tmp
+.DS_Store
+.cache/
 _cliente/
-_site/
 _propostas/
+_site/
 media/quadros/
 node_modules/
-.DS_Store
-*.tmp

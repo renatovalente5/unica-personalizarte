@@ -1,0 +1,33 @@
+{
+  "nome": "Mini estatueta do teu patudo",
+  "fotos": [
+    "estatueta-patudo",
+    "joana-3d"
+  ],
+  "resumo": "Impressa em 3D a partir das tuas fotografias e pintada à mão. Para decorar ou como porta-chaves.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Para",
+      "valores": [
+        {
+          "nome": "Decoração"
+        },
+        {
+          "nome": "Porta-chaves"
+        }
+      ]
+    },
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "retrato-3d",
+  "publicado": true,
+  "ordem": 10
+}

@@ -1,0 +1,21 @@
+{
+  "nome": "Vela com fotografia",
+  "fotos": [
+    "vela"
+  ],
+  "resumo": "Com aroma a baunilha, em copo com tampa de madeira.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "utilidades",
+  "publicado": true,
+  "ordem": 30
+}

@@ -1,0 +1,21 @@
+{
+  "nome": "Bola de Natal com fotografia",
+  "fotos": [
+    "bola-natal"
+  ],
+  "resumo": "Para a tua árvore de Natal ficar completa.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "ex.: Dori"
+    }
+  ],
+  "composicao": "",
+  "categoria": "utilidades",
+  "publicado": true,
+  "ordem": 80
+}

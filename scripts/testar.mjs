@@ -1,10 +1,12 @@
 // Testes do site construído (sem browser): node scripts/testar.mjs [_site] [/base] [--final]
-// Confere em todas as páginas das três propostas: um <h1>, título e descrição, noindex na pré-visualização, as
-// ligações internas e as imagens a existirem, o WhatsApp certo, o Livro de Reclamações só no rodapé, as frases
-// que a lei proíbe (legal-comum) e, com --final, que já não há «[por confirmar».
+// Confere em todas as páginas: um <h1>, título e descrição, noindex na pré-visualização, as ligações internas e as
+// imagens a existirem, o WhatsApp de content/site.json, o Livro de Reclamações só no rodapé, as frases que a lei
+// proíbe (legal-comum) e, com --final, que já não há «[por confirmar». Não depende das peças de agora: a Joana muda-as
+// no painel.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
+import { whatsappDe } from '../src/lib/regras.mjs';
 
 const args = process.argv.slice(2);
 const final = args.includes('--final');
@@ -14,6 +16,8 @@ const site = join(raiz, pasta);
 let falhas = 0;
 let n = 0;
 const falha = (m) => { falhas += 1; if (falhas <= 60) console.log('FALHA', m); };
+// o WhatsApp é o de content/site.json (o painel muda-o): todas as ligações wa.me têm de ir para ele
+const WA = whatsappDe(JSON.parse(readFileSync(join(raiz, 'content', 'site.json'), 'utf8')).contactos?.whatsapp);
 
 const paginas = [];
 (function andar(d) {
@@ -54,7 +58,7 @@ for (const f of paginas) {
       if (u && !resolve(u, f)) falha(`${rel}: imagem que não existe ${u}`);
     }
   }
-  for (const m of html.matchAll(/href="https:\/\/wa\.me\/([^"?]+)/g)) if (m[1] !== '351916077201') falha(`${rel}: WhatsApp ${m[1]}`);
+  for (const m of html.matchAll(/href="https:\/\/wa\.me\/([^"?]+)/g)) if (m[1] !== WA) falha(`${rel}: WhatsApp ${m[1]}`);
   const livros = (html.match(/livroreclamacoes\.pt/g) || []).length;
   const rodape = html.slice(html.lastIndexOf('<footer'));
   const noRodape = (rodape.match(/livroreclamacoes\.pt/g) || []).length;
@@ -68,11 +72,11 @@ for (const f of paginas) {
   if (/\bnós\b.*\btestámos\b/i.test(texto)) falha(`${rel}: texto meu no plural`);
 }
 
-// as três propostas existem e cada uma tem o seu CSS
+// o CSS do site existe e a barrinha das propostas já não
 if (!existsSync(join(site, 'assets', 'css', 'b.css'))) falha('falta o CSS do site (b.css)');
 for (const f of paginas) if (/class="propostas"/.test(readFileSync(f, 'utf8'))) falha(`${f.replace(site, '')}: ainda tem a barrinha das propostas`);
 const pj = JSON.parse(readFileSync(join(site, 'pecas.json'), 'utf8'));
-if (pj.length < 20) falha(`pecas.json só com ${pj.length} peças`);
+if (pj.length < 1) falha('pecas.json sem peças');
 
 console.log(`${n} páginas · ${falhas ? falhas + ' FALHAS' : 'tudo certo'}`);
 process.exit(falhas ? 1 : 0);

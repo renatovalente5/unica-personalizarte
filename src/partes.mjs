@@ -109,11 +109,10 @@ export function pedidoCorpo({ classe = 'pedido', titulo = 'O teu pedido' } = {})
   <div class="${classe}__cheio" data-pedido-cheio hidden>
     <ol class="${classe}__lista" data-pedido-lista></ol>
     <div class="${classe}__fim">
-      <fieldset class="grupo grupo--entrega">
+      <fieldset class="grupo grupo--entrega"${modosDeEntrega().length ? '' : ' hidden'}>
         <legend>Como queres receber?</legend>
         <div class="pastilhas">
-          <label class="pastilha"><input type="radio" name="entrega" value="Envio pelos CTT" checked><span>Envio pelos CTT</span></label>
-          <label class="pastilha"><input type="radio" name="entrega" value="Entrega em mãos"><span>Entrega em mãos</span></label>
+          ${modosDeEntrega().map((m, i) => `<label class="pastilha"><input type="radio" name="entrega" value="${esc(m)}"${i === 0 ? ' checked' : ''}><span>${esc(m)}</span></label>`).join('\n          ')}
         </div>
       </fieldset>
       <div class="campo">
@@ -129,4 +128,9 @@ export function pedidoCorpo({ classe = 'pedido', titulo = 'O teu pedido' } = {})
 }
 
 /** Os passos de «Como encomendar» (só nessa página, nunca no início). */
-export const passosHtml = (classe = 'passos') => `<ol class="${classe}">${ENCOMENDAR.passos.map((s) => `<li><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></li>`).join('')}</ol>`;
+export const passosHtml = (classe = 'passos') => `<ol class="${classe}">${ENCOMENDAR.passos.map((s) => `<li><strong>${esc(s.t)}</strong><span>${s.html}</span></li>`).join('')}</ol>`;
+
+/** As maneiras de receber que a Joana tem (content/site.json, pedido): «Envio pelos CTT», «Entrega em mãos». */
+export const modosDeEntrega = () => [ENCOMENDAR.envio ? 'Envio pelos CTT' : '', ENCOMENDAR.maos ? 'Entrega em mãos' : ''].filter(Boolean);
+/** As mesmas, numa linha (o rodapé). */
+export const entregasCurto = () => (ENCOMENDAR.envio && ENCOMENDAR.maos ? 'Envio CTT ou em mãos' : ENCOMENDAR.envio ? 'Envio pelos CTT' : ENCOMENDAR.maos ? 'Entrega em mãos' : '');

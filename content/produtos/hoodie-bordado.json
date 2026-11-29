@@ -1,0 +1,84 @@
+{
+  "nome": "Hoodie bordado",
+  "fotos": [
+    "hoodie-cao",
+    "hoodie-sporting",
+    "hoodie-frase",
+    "hoodie-ironman"
+  ],
+  "resumo": "Com capuz, para o bordado que quiseres: um retrato, um emblema ou uma frase.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "O que queres",
+      "valores": [
+        {
+          "nome": "Retrato de um animal"
+        },
+        {
+          "nome": "Retrato de pessoas"
+        },
+        {
+          "nome": "Nome ou frase"
+        },
+        {
+          "nome": "Um desenho ou ideia tua"
+        }
+      ]
+    },
+    {
+      "nome": "Bordado",
+      "valores": [
+        {
+          "nome": "Em traço (line art)"
+        },
+        {
+          "nome": "Preenchido"
+        },
+        {
+          "nome": "Ainda não sei"
+        }
+      ],
+      "ajuda": "Se não souberes, mostramos-te as duas versões para escolheres."
+    },
+    {
+      "nome": "Tamanho",
+      "valores": [
+        {
+          "nome": "XS"
+        },
+        {
+          "nome": "S"
+        },
+        {
+          "nome": "M"
+        },
+        {
+          "nome": "L"
+        },
+        {
+          "nome": "XL"
+        },
+        {
+          "nome": "XXL"
+        }
+      ]
+    },
+    {
+      "nome": "Cor da peça",
+      "tipo": "texto",
+      "exemplo": "ex.: cinzento, rosa, preto"
+    },
+    {
+      "nome": "Nome ou frase",
+      "tipo": "texto",
+      "exemplo": "ex.: Luna"
+    }
+  ],
+  "composicao": "",
+  "categoria": "bordados",
+  "publicado": true,
+  "ordem": 20
+}

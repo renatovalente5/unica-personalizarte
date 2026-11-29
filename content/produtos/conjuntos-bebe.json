@@ -1,0 +1,67 @@
+{
+  "nome": "Babygrow e conjuntos de bebé",
+  "fotos": [
+    "bebe-babygrow",
+    "bebe-babygrow-rosa",
+    "bebe-aura",
+    "bebe-lazaro"
+  ],
+  "resumo": "Para o nascimento ou as primeiras semanas, com o nome do bebé bordado.",
+  "preco": null,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Peça",
+      "valores": [
+        {
+          "nome": "Babygrow"
+        },
+        {
+          "nome": "Body e calças"
+        },
+        {
+          "nome": "Conjunto com manta"
+        },
+        {
+          "nome": "Kit maternidade"
+        }
+      ]
+    },
+    {
+      "nome": "Cor",
+      "valores": [
+        {
+          "nome": "Bege"
+        },
+        {
+          "nome": "Rosa claro"
+        },
+        {
+          "nome": "Rosa velho"
+        },
+        {
+          "nome": "Azul claro"
+        },
+        {
+          "nome": "Azul escuro"
+        },
+        {
+          "nome": "Verde menta"
+        },
+        {
+          "nome": "Cinzento"
+        }
+      ]
+    },
+    {
+      "nome": "Nome do bebé",
+      "tipo": "texto",
+      "exemplo": "ex.: Leonor"
+    }
+  ],
+  "composicao": "",
+  "categoria": "bordados",
+  "publicado": true,
+  "ordem": 60
+}

@@ -1,23 +1,43 @@
-// Peças pequenas que os três sites usam: caminhos, escapar texto, imagens, logótipo, ícones, preços e o WhatsApp.
-import { readFileSync } from 'node:fs';
-
-const raiz = new URL('..', import.meta.url);
-const ler = (f) => JSON.parse(readFileSync(new URL(f, raiz), 'utf8'));
-
-export const MARCA = ler('content/marca.json');
-export const CATALOGO = ler('content/pecas.json');
-export const IMAGENS = ler('content/imagens.json');
-export const FOTOS = Object.fromEntries(ler('content/fotos.json').fotos.map((f) => [f.id, f]));
-export const ANO = 2026;
+// Peças pequenas que todas as páginas usam: o conteúdo (já conferido pelas regras, src/dados.mjs), caminhos, escapar
+// texto, imagens, logótipo, ícones, preços e o WhatsApp.
+import * as R from './lib/regras.mjs';
+import { lerConteudo, lerManifesto } from './dados.mjs';
 
 // A configuração da construção (src/build.mjs preenche-a a partir da linha de comandos).
-export const CFG = { variante: 'a', base: '', baseImg: '', site: 'http://127.0.0.1:8998', propostas: null, previa: true, versao: '1' };
+export const CFG = { variante: 'b', base: '', baseImg: '', site: 'http://127.0.0.1:8998', propostas: null, previa: true, versao: '1' };
+/** O domínio a sério (--final=sim): o que a lei pede passa a parar a publicação. */
+export const PRODUCAO = process.argv.includes('--final=sim');
+
+const C = lerConteudo({ producao: PRODUCAO });
+export const SITE = C.site;
+export const INICIO = C.inicio;
+export const PAGINAS = C.paginas;
+export const FOTOS = C.fotos;
+export const MANIFESTO = process.argv.includes('--sem-manifesto') ? { fotos: {} } : lerManifesto();
+export const ANO = 2026;
+
+const ct = SITE.contactos;
+/** Os dados da marca, como as páginas os usam. */
+export const MARCA = {
+  nome: SITE.marca,
+  nomeLongo: SITE.nomeLongo,
+  lema: SITE.assinatura,
+  descricao: SITE.descricao,
+  whatsapp: R.whatsappDe(ct.whatsapp),
+  instagram: ct.instagram,
+  facebook: ct.facebook ? `https://www.facebook.com/${ct.facebook}/` : '',
+  facebookNome: ct.facebookNome || 'Facebook',
+  email: ct.email || null,
+  exposicao: ct.exposicao || '',
+  local: SITE.local.localidade,
+  empresa: SITE.empresa,
+  pedido: SITE.pedido,
+};
 
 export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Ligação dentro desta proposta: url('/pecas/') → '/unica-personalizarte/propostas/b/pecas/'. */
+/** Ligação dentro do site: url('/pecas/') → '/unica-personalizarte/pecas/'. */
 export const url = (caminho = '/') => `${CFG.base}${caminho}`;
-/** Ficheiro partilhado pelas três propostas (fica na A). */
 export const asset = (caminho) => `${CFG.baseImg}${caminho}`;
 export const absoluto = (caminho) => `${CFG.site}${CFG.base}${caminho}`;
 export const absolutoAsset = (caminho) => `${CFG.site}${CFG.baseImg}${caminho}`;
@@ -26,28 +46,44 @@ export const absolutoAsset = (caminho) => `${CFG.site}${CFG.baseImg}${caminho}`;
 export const porConfirmar = (o) => `<span class="por-confirmar">[por confirmar: ${esc(o)}]</span>`;
 
 // ——— catálogo ———
-export const pecas = CATALOGO.pecas;
-export const categorias = CATALOGO.categorias;
+/** Os tipos de peça, pela ordem de content/categorias.json. */
+export const categorias = C.categorias.map((c) => ({ id: c.slug, nome: c.nome, frase: c.resumo, foto: c.foto }));
+const ordemDoTipo = Object.fromEntries(categorias.map((c, i) => [c.id, i]));
+/** As peças publicadas (as que as regras esconderam já vêm com publicado: false), por tipo e pela posição. */
+export const pecas = Object.entries(C.artigos)
+  .filter(([, a]) => R.noSite(a) && a.categoria in ordemDoTipo)
+  .map(([id, a]) => ({
+    id,
+    nome: a.nome.trim(),
+    categoria: a.categoria,
+    frase: a.resumo.trim(),
+    preco: R.precoDe(a).valor,
+    desde: R.precoDe(a).desde,
+    orcamento: R.precoDe(a).orcamento,
+    fotos: a.fotos,
+    opcoes: a.opcoes,
+    composicao: typeof a.composicao === 'string' ? a.composicao.trim() : '',
+    ordem: Number.isInteger(a.ordem) ? a.ordem : R.POR_OMISSAO.ordem,
+  }))
+  .sort((a, b) => ordemDoTipo[a.categoria] - ordemDoTipo[b.categoria] || a.ordem - b.ordem || a.id.localeCompare(b.id));
 export const peca = (id) => pecas.find((p) => p.id === id);
 export const categoria = (id) => categorias.find((c) => c.id === id);
 export const pecasDe = (cat) => pecas.filter((p) => p.categoria === cat);
-/** As mais pedidas, pela ordem que a marca mais mostra (campo «destaque»). */
-export const destaques = (n = 8) => pecas.filter((p) => p.destaque).sort((a, b) => a.destaque - b.destaque).slice(0, n);
+/** As mais pedidas: as que a Joana escolheu na página inicial (as escondidas não aparecem). */
+export const destaques = (n = 4) => (INICIO.destaques.pecas || []).map(peca).filter(Boolean).slice(0, n);
 export const urlPeca = (p) => url(`/pecas/${p.categoria}/${p.id}/`);
 export const urlCategoria = (c) => url(`/pecas/${c.id}/`);
 
-/** As opções de uma peça, já resolvidas (as partilhadas do catálogo ou as próprias). */
-export function opcoesDe(p) {
-  return (p.opcoes || []).map((o) => (typeof o === 'string' ? { id: o, ...CATALOGO.opcoes[o] } : o));
-}
+/** As escolhas de uma peça (listas e campos para escrever), já limpas pelas regras. */
+export const opcoesDe = (p) => R.opcoesDe(p).map((o, i) => ({ id: String(i + 1), rotulo: o.nome, tipo: o.tipo, valores: o.valores || [], exemplo: o.exemplo || '', ajuda: o.ajuda || '' }));
 
-/** O preço: «25 €» / «desde 18 €», ou o aviso enquanto a marca não o disser. */
+/** O preço: «25 €» / «desde 18 €» / «Sob orçamento», ou o aviso enquanto a marca não o disser. */
 export function preco(p, { curto = false } = {}) {
   if (typeof p.preco === 'number') {
     const v = Number.isInteger(p.preco) ? `${p.preco} €` : `${p.preco.toFixed(2).replace('.', ',')} €`;
     return `<span class="preco">${p.desde ? '<span class="preco__desde">desde</span> ' : ''}${v}</span>`;
   }
-  if (p.orcamento) return '<span class="preco preco--orcamento">Sob orçamento</span>';
+  if (p.orcamento || PRODUCAO) return '<span class="preco preco--orcamento">Sob orçamento</span>';
   return `<span class="preco preco--falta">${curto ? '<span class="por-confirmar">[preço por confirmar]</span>' : porConfirmar('preço')}</span>`;
 }
 
@@ -56,24 +92,30 @@ export const waUrl = (texto) => `https://wa.me/${MARCA.whatsapp}${texto ? `?text
 export const WA_GERAL = 'Olá! Vi o site da Única e queria fazer um pedido.';
 export const instagramUrl = () => `https://www.instagram.com/${MARCA.instagram}/`;
 
-// ——— imagens ———
-/** <img> responsivo de uma fotografia (webp nas larguras de content/imagens.json). */
-export function foto(nome, { alt, sizes = '100vw', classe = '', prioridade = false, atributos = '' } = {}) {
-  const m = IMAGENS[nome];
+// ——— imagens (scripts/imagens.py → .cache/imagens/, copiadas para assets/img/) ———
+const versao = (nome) => {
+  const m = MANIFESTO.fotos[nome];
   if (!m) throw new Error(`Imagem desconhecida: ${nome} (correr scripts/imagens.py)`);
-  const texto = alt ?? FOTOS[nome]?.alt ?? '';
-  const srcset = m.larguras.map((w) => `${asset(`/assets/img/${nome}-${w}.webp`)} ${w}w`).join(', ');
+  return m;
+};
+const ficheiro = (nome, w, ext = 'webp') => asset(`/assets/img/${nome}-${versao(nome).resumo}-${w}.${ext}`);
+export const srcsetDe = (nome) => versao(nome).larguras.map((w) => `${ficheiro(nome, w)} ${w}w`).join(', ');
+export const altDe = (nome) => FOTOS[nome]?.alt || '';
+/** <img> responsivo de uma fotografia (webp nas larguras que ela tem), com o ponto de foco de content/fotos.json. */
+export function foto(nome, { alt, sizes = '100vw', classe = '', prioridade = false, atributos = '' } = {}) {
+  const m = versao(nome);
+  const texto = alt ?? altDe(nome);
   const media = m.larguras.find((w) => w >= 700) || m.larguras.at(-1);
-  return `<img${classe ? ` class="${classe}"` : ''} src="${asset(`/assets/img/${nome}-${media}.webp`)}" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(texto)}"${prioridade ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${atributos ? ' ' + atributos : ''}>`;
+  const ponto = FOTOS[nome]?.foco || '50% 50%';
+  const estilo = ponto !== '50% 50%' ? ` style="object-position:${esc(ponto)}"` : '';
+  return `<img${classe ? ` class="${classe}"` : ''} src="${ficheiro(nome, media)}" srcset="${srcsetDe(nome)}" sizes="${sizes}" width="${m.largura}" height="${m.altura}" alt="${esc(texto)}"${prioridade ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${estilo}${atributos ? ' ' + atributos : ''}>`;
 }
 export const fotoUrl = (nome, w) => {
-  const m = IMAGENS[nome];
-  const larg = m.larguras.find((x) => x >= w) || m.larguras.at(-1);
-  return asset(`/assets/img/${nome}-${larg}.webp`);
+  const m = versao(nome);
+  return ficheiro(nome, m.larguras.find((x) => x >= w) || m.larguras.at(-1));
 };
-export const srcsetDe = (nome) => IMAGENS[nome].larguras.map((w) => `${asset(`/assets/img/${nome}-${w}.webp`)} ${w}w`).join(', ');
-export const jpgDe = (nome) => absolutoAsset(`/assets/img/${nome}-${IMAGENS[nome].larguras.at(-1)}.jpg`);
-export const altDe = (nome) => FOTOS[nome]?.alt || '';
+export const jpgDe = (nome) => `${CFG.site}${ficheiro(nome, versao(nome).largura, 'jpg')}`;
+export const tamanhoDe = (nome) => ({ w: versao(nome).largura, h: versao(nome).altura });
 
 /** O logótipo deles, sem redesenhar (recortado do ficheiro com o fundo transparente). */
 export function logotipo(tipo = 'nome', { classe = 'logotipo', alt = MARCA.nomeLongo } = {}) {

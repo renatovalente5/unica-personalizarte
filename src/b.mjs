@@ -2,9 +2,9 @@
 // (larga nos títulos, normal no texto). Logótipo ao centro com o menu dos dois lados; capa partida ao meio com o
 // vídeo verdadeiro da máquina a bordar; tipos de peça em quatro quadros largos; loja com a coluna dos tipos;
 // ficha com as fotografias umas por baixo das outras e as escolhas em listas; botões rectos.
-import { MARCA, ANO, esc, url, asset, foto, logotipo, icone, curva, preco, categorias, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, instagramUrl } from './util.mjs';
+import { MARCA, INICIO, ANO, esc, url, asset, foto, logotipo, icone, curva, preco, categorias, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, instagramUrl } from './util.mjs';
 import { ENCOMENDAR, SOBRE, CONTACTOS, ERRO, canalHtml, livro, identificacao } from './conteudo.mjs';
-import { formPeca, cartao, fotosTodas, migalhas, pedidoCorpo, passosHtml } from './partes.mjs';
+import { formPeca, cartao, fotosTodas, migalhas, pedidoCorpo, passosHtml, entregasCurto } from './partes.mjs';
 
 const ESQ = [
   { id: 'pecas', t: 'Peças', href: '/pecas/' },
@@ -42,7 +42,7 @@ function rodape() {
     <div class="rodape__marca">
       ${logotipo('logo', { classe: 'rodape__logo' })}
       <p>${esc(MARCA.lema)}</p>
-      <div class="rodape__redes"><a href="${instagramUrl()}" rel="noopener" target="_blank" aria-label="Instagram">${icone('instagram')}</a><a href="${esc(MARCA.facebook)}" rel="noopener" target="_blank" aria-label="Facebook">${icone('facebook')}</a></div>
+      <div class="rodape__redes">${MARCA.instagram ? `<a href="${instagramUrl()}" rel="noopener" target="_blank" aria-label="Instagram">${icone('instagram')}</a>` : ''}${MARCA.facebook ? `<a href="${esc(MARCA.facebook)}" rel="noopener" target="_blank" aria-label="Facebook">${icone('facebook')}</a>` : ''}</div>
     </div>
     <nav class="rodape__cols" aria-label="Rodapé">
       <div><h2>Peças</h2><ul>${categorias.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul></div>
@@ -54,7 +54,7 @@ function rodape() {
       </ul></div>
       <div><h2>Encomendas</h2><ul class="rodape__enc">
         <li><a href="${waUrl(WA_GERAL)}" rel="noopener" target="_blank">${icone('whatsapp')}<span>Pedidos pelo WhatsApp</span></a></li>
-        <li>${icone('carrinha')}<span>Envio CTT ou em mãos</span></li>
+        ${entregasCurto() ? `<li>${icone('carrinha')}<span>${esc(entregasCurto())}</span></li>` : ''}
         <li>${icone('local')}<span>Ateliê em ${esc(MARCA.local)}</span></li>
       </ul></div>
     </nav>
@@ -69,11 +69,13 @@ function rodape() {
 // ——— páginas ———
 function inicio() {
   const d = destaques(4);
+  const C = INICIO.capa;
+  const Q = INICIO.quem;
   return `<section class="capa">
   <div class="capa__texto">
-    <p class="rotulo">Ateliê em ${esc(MARCA.local)}</p>
-    <h1>A tua fotografia, numa peça <span class="sublinhado">única${curva()}</span></h1>
-    <p class="capa__frase">Retratos dos teus patudos e da tua família, bordados ou estampados no ateliê.</p>
+    ${C.etiqueta ? `<p class="rotulo">${esc(C.etiqueta)}</p>` : ''}
+    <h1>${tituloSublinhado(C.titulo, C.sublinhado)}</h1>
+    ${C.texto ? `<p class="capa__frase">${esc(C.texto)}</p>` : ''}
     <div class="capa__botoes">
       <a class="botao botao--principal" href="${url('/pecas/')}"><span>Ver as peças</span>${icone('seta')}</a>
       <a class="botao botao--texto" href="${url('/como-encomendar/')}"><span>Como encomendar</span></a>
@@ -91,21 +93,29 @@ function inicio() {
     <span class="tipo__rotulo"><strong>${esc(c.nome)}</strong></span>
   </a></li>`).join('')}</ul>
 </section>
-
+${d.length ? `
 <section class="secao pecas-inicio" aria-labelledby="t-pecas">
   <div class="secao__topo"><h2 id="t-pecas">As mais pedidas</h2><a class="ligacao" href="${url('/pecas/')}">Todas as peças${icone('seta')}</a></div>
   <div class="grelha grelha--4">${d.map((p) => cartao(p, { sizes: '(min-width: 1000px) 23vw, 50vw', segunda: true, categoriaVisivel: true })).join('')}</div>
-</section>
+</section>` : ''}
 
 <section class="secao quem" aria-label="Quem faz">
-  <div class="quem__foto">${foto('joana', { sizes: '(min-width: 900px) 400px, 120px' })}</div>
+  ${Q.foto ? `<div class="quem__foto">${foto(Q.foto, { sizes: '(min-width: 900px) 400px, 120px' })}</div>` : ''}
   <div class="quem__texto">
     <p class="rotulo">Quem faz</p>
-    <p class="quem__frase">${esc(SOBRE.linha)}</p>
-    <p class="quem__assina">Joana</p>
+    <p class="quem__frase">${esc(Q.frase)}</p>
+    ${Q.assinatura ? `<p class="quem__assina">${esc(Q.assinatura)}</p>` : ''}
     <a class="ligacao" href="${url('/sobre/')}">A história da Única${icone('seta')}</a>
   </div>
 </section>`;
+}
+
+/** O título da capa com a palavra sublinhada pelo traço laranja do logótipo (a primeira vez que aparece). */
+function tituloSublinhado(titulo, palavra) {
+  const i = palavra ? titulo.indexOf(palavra.trim()) : -1;
+  if (i < 0) return esc(titulo);
+  const p = palavra.trim();
+  return `${esc(titulo.slice(0, i))}<span class="sublinhado">${esc(p)}${curva()}</span>${esc(titulo.slice(i + p.length))}`;
 }
 
 function pecasPagina(c) {
@@ -137,6 +147,7 @@ function peca(p) {
     <h1>${esc(p.nome)}</h1>
     ${preco(p)}
     <p class="ficha__frase">${esc(p.frase)}</p>
+    ${p.composicao ? `<p class="ficha__composicao">Composição: ${esc(p.composicao)}</p>` : ''}
     ${formPeca(p, { modo: 'listas' })}
   </div>
 </article>
@@ -151,27 +162,27 @@ function pedido() {
 }
 
 function sobre() {
+  const tam = ['(min-width: 900px) 50vw, 100vw', '(min-width: 900px) 25vw, 50vw', '(min-width: 900px) 25vw, 50vw'];
   return `<section class="sobre">
   <div class="sobre__corpo">
-    <figure class="sobre__foto">${foto('joana', { sizes: '(min-width: 900px) 300px, 220px', prioridade: true })}</figure>
+    ${SOBRE.foto ? `<figure class="sobre__foto">${foto(SOBRE.foto, { sizes: '(min-width: 900px) 300px, 220px', prioridade: true })}</figure>` : ''}
     <div class="sobre__texto">
       <p class="rotulo">Ateliê em ${esc(MARCA.local)}</p>
       <h1>${esc(SOBRE.titulo)}</h1>
-      <p class="sobre__linha">${esc(SOBRE.linha)}</p>
-      ${SOBRE.texto.map((t) => `<p>${esc(t)}</p>`).join('')}
+      ${SOBRE.linha ? `<p class="sobre__linha">${esc(SOBRE.linha)}</p>` : ''}
+      ${SOBRE.textoHtml}
     </div>
   </div>
-  <div class="sobre__fotos">
-    <figure>${foto('atelie', { sizes: '(min-width: 900px) 50vw, 100vw', alt: `O ateliê da Única, em ${MARCA.local}` })}</figure>
-    <figure>${foto('mesa', { sizes: '(min-width: 900px) 25vw, 50vw' })}</figure>
-    <figure>${foto('bastidor-cao', { sizes: '(min-width: 900px) 25vw, 50vw' })}</figure>
-  </div>
+  ${SOBRE.fotos.length ? `<div class="sobre__fotos">
+    ${SOBRE.fotos.map((f, i) => `<figure>${foto(f, { sizes: tam[i] })}</figure>`).join('\n    ')}
+  </div>` : ''}
 </section>`;
 }
 
 function encomendar() {
   return `<section class="pagina">
   <header class="pagina__topo"><h1>${esc(ENCOMENDAR.titulo)}</h1><p>${esc(ENCOMENDAR.frase)}</p></header>
+  ${ENCOMENDAR.introHtml ? `<div class="encomendar__intro">${ENCOMENDAR.introHtml}</div>` : ''}
   <div class="encomendar">
     ${passosHtml('passos')}
     <aside class="encomendar__info">
@@ -189,7 +200,7 @@ function contactos() {
   <header class="pagina__topo"><h1>${esc(CONTACTOS.titulo)}</h1><p>${esc(CONTACTOS.frase)}</p></header>
   <div class="canais">${CONTACTOS.canais.map((c) => canalHtml(c, 'canal')).join('')}</div>
   <div class="contactos__mais">
-    <p><strong>Ateliê em ${esc(MARCA.local)}.</strong> ${CONTACTOS.parceria}</p>
+    <p><strong>Ateliê em ${esc(MARCA.local)}.</strong>${CONTACTOS.exposicao ? ` ${CONTACTOS.exposicao}` : ''}</p>
     <details class="contactos__dados"><summary>Dados de quem vende</summary>${identificacao()}</details>
   </div>
 </section>`;

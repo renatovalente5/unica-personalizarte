@@ -1,18 +1,22 @@
-// O conteúdo que as três propostas partilham (cada uma arruma-o à sua maneira): os textos da marca, como se
-// encomenda e as páginas legais. Os textos da lei vêm da legal-comum; o que a marca ainda não disse aparece
-// «[por confirmar: …]» (só na pré-visualização). A identificação NÃO vai no rodapé: Contactos, Termos e
-// Privacidade. O Livro de Reclamações só no rodapé, discreto.
+// Os textos das páginas: os da marca (content/site.json), as duas páginas que a Joana escreve (content/paginas/) e as
+// páginas legais. Os textos da lei vêm da legal-comum; o que a marca ainda não disse aparece «[por confirmar: …]»
+// (só na pré-visualização). A identificação NÃO vai no rodapé: Contactos, Termos e Privacidade. O Livro de
+// Reclamações só no rodapé, discreto.
 import {
   COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO,
   textoGarantia, ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, livroReclamacoes,
 } from '../legal-comum/index.mjs';
-import { MARCA, esc, url, porConfirmar, waUrl, WA_GERAL, instagramUrl, icone } from './util.mjs';
+import { MARCA, PAGINAS, esc, url, porConfirmar, waUrl, WA_GERAL, instagramUrl, icone } from './util.mjs';
+import { lerPagina, paragrafos, emLinha, semNumero, listaDeFotos } from './paginas-texto.mjs';
 
 const e = MARCA.empresa;
+const P = MARCA.pedido;
+const MARCADORES = { marca: MARCA.nome, localidade: MARCA.local };
+const md = { url, marcadores: MARCADORES };
 const valor = (v, falta) => (typeof v === 'string' && v.trim() ? esc(v.trim()) : porConfirmar(falta));
 const emailHtml = MARCA.email ? `<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>` : porConfirmar('email');
-const paragrafos = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join('');
-const E = MARCA.envios;
+const paragrafosLegais = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join('');
+const temTexto = (v) => typeof v === 'string' && v.trim() !== '';
 
 export const identificacao = () => `<ul class="identificacao">
   <li><span>Nome</span> ${valor(e.nome, 'nome de quem vende')}</li>
@@ -23,60 +27,55 @@ export const identificacao = () => `<ul class="identificacao">
 
 export const livro = () => livroReclamacoes({ variante: 'discreto' });
 
-// ——— A página inicial (as frases; cada proposta arruma-as) ———
-export const INICIO = {
-  sobretitulo: 'Bordado · Estampado · UV · 3D',
-  titulo: MARCA.promessa,
-  frase: MARCA.frase,
-  confianca: [
-    { icone: 'lapis', t: 'Desenho para aprovares' },
-    { icone: 'whatsapp', t: 'Pedido pelo WhatsApp' },
-    { icone: 'carrinha', t: 'Envio CTT ou em mãos' },
-  ],
-};
-
 /** As linhas da ficha de uma peça (por baixo do botão). */
 export const LINHAS_DA_FICHA = [
   { icone: 'camera', html: 'A fotografia envias depois, na conversa do WhatsApp.' },
   { icone: 'lapis', html: 'Antes de fazermos a peça, recebes o desenho para aprovar.' },
 ];
 
-// ——— Como encomendar ———
+// ——— Como encomendar (content/paginas/como-encomendar.md + as entregas, o pagamento e o prazo do site.json) ———
+const como = lerPagina(PAGINAS['como-encomendar']);
+const portes = temTexto(P.portes) ? esc(P.portes.trim()) : porConfirmar('portes');
+const entregas = [];
+if (temTexto(P.envio)) entregas.push({ icone: 'carrinha', t: 'Pelos CTT', d: `${esc(P.envio.trim())} ${portes}` });
+if (temTexto(P.maos)) entregas.push({ icone: 'maos', t: 'Em mãos', d: esc(P.maos.trim()) });
 export const ENCOMENDAR = {
-  titulo: 'Como encomendar',
-  frase: 'Escolhes a peça aqui no site e o pedido segue pelo WhatsApp, já escrito. O resto combinamos na conversa.',
-  passos: MARCA.processo,
-  entregas: [
-    { icone: 'carrinha', t: 'Pelos CTT', d: `${E.ctt} ${E.portes ? esc(E.portes) : porConfirmar('portes')}` },
-    { icone: 'maos', t: 'Em mãos', d: E.maos },
-  ],
-  pagamento: MARCA.pagamentos ? esc(MARCA.pagamentos.join(', ')) : porConfirmar('formas de pagamento'),
-  prazo: E.prazo ? esc(E.prazo) : porConfirmar('prazo de cada peça'),
-  passosLegais: () => COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', pagamentos: MARCA.pagamentos || [], urlTermos: url('/termos/'), classe: 'passos-legais' }),
+  titulo: como.cabeca.titulo || 'Como encomendar',
+  frase: como.cabeca.subtitulo || '',
+  descricao: como.cabeca.descricao || '',
+  introHtml: como.intro ? paragrafos(como.intro, md) : '',
+  passos: como.seccoes.map((s) => ({ t: semNumero(s.titulo), html: s.texto.split(/\n{2,}/).map((x) => emLinha(x.trim().replace(/\n/g, ' '), md)).filter(Boolean).join('<br>') })),
+  entregas,
+  pagamento: temTexto(P.pagamento) ? esc(P.pagamento.trim()) : porConfirmar('formas de pagamento'),
+  prazo: temTexto(P.prazo) ? esc(P.prazo.trim()) : porConfirmar('prazo de cada peça'),
+  envio: temTexto(P.envio) ? esc(P.envio.trim()) : '',
+  portes,
+  maos: temTexto(P.maos) ? esc(P.maos.trim()) : '',
+  passosLegais: () => COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', pagamentos: [], urlTermos: url('/termos/'), classe: 'passos-legais' }),
 };
 
-// ——— A Única ———
+// ——— Sobre (content/paginas/sobre.md) ———
+const sobre = lerPagina(PAGINAS.sobre);
 export const SOBRE = {
-  titulo: MARCA.quem.titulo,
-  linha: MARCA.quem.linha,
-  texto: MARCA.quem.texto,
-  factos: [
-    { t: 'Ateliê em Vila do Conde', d: 'Onde cada peça é desenhada, bordada e embrulhada.' },
-    { t: 'Do desenho à peça', d: 'Transformamos a fotografia num desenho e o desenho na tua peça.' },
-    { t: 'Quatro técnicas', d: 'Bordado, estampado DTF, impressão UV e 3D.' },
-  ],
+  titulo: sobre.cabeca.titulo,
+  linha: sobre.cabeca.subtitulo || '',
+  descricao: sobre.cabeca.descricao || '',
+  foto: sobre.cabeca.foto || '',
+  fotos: listaDeFotos(sobre.cabeca.fotos).slice(0, 3),
+  textoHtml: [paragrafos(sobre.intro, md), ...sobre.seccoes.map((s) => `<h2>${emLinha(s.titulo, md)}</h2>\n${paragrafos(s.texto, md)}`)].join('\n'),
+  textoSimples: sobre.intro.split(/\n{2,}/)[0] || '',
 };
 
 // ——— Contactos ———
+const canais = [{ icone: 'whatsapp', t: 'WhatsApp', d: 'Enviar uma mensagem', href: waUrl(WA_GERAL), externo: true }];
+if (MARCA.instagram) canais.push({ icone: 'instagram', t: 'Instagram', d: '@' + MARCA.instagram, href: instagramUrl(), externo: true });
+if (MARCA.facebook) canais.push({ icone: 'facebook', t: 'Facebook', d: MARCA.facebookNome, href: MARCA.facebook, externo: true });
+if (MARCA.email) canais.push({ icone: 'email', t: 'Email', d: MARCA.email, href: `mailto:${MARCA.email}` });
 export const CONTACTOS = {
   titulo: 'Contactos',
   frase: 'Para pedidos, orçamentos ou só para nos mostrares a fotografia e perguntares se dá.',
-  canais: [
-    { icone: 'whatsapp', t: 'WhatsApp', d: 'Enviar uma mensagem', href: waUrl(WA_GERAL), externo: true },
-    { icone: 'instagram', t: 'Instagram', d: '@' + MARCA.instagram, href: instagramUrl(), externo: true },
-    { icone: 'facebook', t: 'Facebook', d: 'Unica Bordados', href: MARCA.facebook, externo: true },
-  ],
-  parceria: `Algumas peças estão em exposição no ${esc(MARCA.parceria.nome)}, ${esc(MARCA.parceria.o_que)} em ${esc(MARCA.parceria.onde)}.`,
+  canais,
+  exposicao: esc(MARCA.exposicao),
 };
 export const canalHtml = (c, classe) => `<a class="${classe}" href="${esc(c.href)}"${c.externo ? ' rel="noopener" target="_blank"' : ''}>
   <span class="${classe}__icone">${icone(c.icone)}</span>
@@ -84,7 +83,7 @@ export const canalHtml = (c, classe) => `<a class="${classe}" href="${esc(c.href
   ${icone('seta', `icone ${classe}__seta`)}
 </a>`;
 
-// ——— Páginas legais (iguais nas três; noindex e fora do mapa do site) ———
+// ——— Páginas legais (noindex e fora do mapa do site) ———
 export const TERMOS = {
   titulo: 'Termos e condições',
   frase: 'As condições dos pedidos à Única.',
@@ -97,16 +96,16 @@ ${ENCOMENDAR.passosLegais()}
 <h2>3. Preços e pagamento</h2>
 <p>Os preços incluem IVA. Muitas peças dependem do tamanho e do tipo de bordado: o preço certo vem no resumo que lhe enviamos antes de confirmar, com os portes. Formas de pagamento: ${ENCOMENDAR.pagamento}.</p>
 <h2>4. Entregas</h2>
-<p>${esc(E.ctt)} Portes: ${E.portes ? esc(E.portes) : porConfirmar('portes')}. ${esc(E.maos)} Prazo: ${ENCOMENDAR.prazo}.</p>
+<p>${ENCOMENDAR.envio ? `${ENCOMENDAR.envio} Portes: ${ENCOMENDAR.portes}. ` : ''}${ENCOMENDAR.maos ? `${ENCOMENDAR.maos} ` : ''}Prazo: ${ENCOMENDAR.prazo}.</p>
 <h2 id="livre-resolucao">5. Direito de livre resolução</h2>
 <p>${esc(SEM_LIVRE_RESOLUCAO_PERSONALIZADO)}</p>
 <p>${esc(LIVRE_RESOLUCAO)}</p>
 <p>Pode dizer-nos por mensagem, por email para ${emailHtml} ou usar este formulário:</p>
 <pre>${esc(FORMULARIO_LIVRE_RESOLUCAO)}</pre>
 <h2>6. Garantia</h2>
-${paragrafos(textoGarantia())}
+${paragrafosLegais(textoGarantia())}
 <h2>7. Litígios e reclamações</h2>
-${ralHtml({ ambito: 'local', concelhos: ['Vila do Conde'] })}
+${ralHtml({ ambito: 'local', concelhos: [MARCA.local] })}
 <p>Pode também usar o <a href="${LIVRO_URL}" rel="noopener" target="_blank">Livro de Reclamações Eletrónico</a>.</p>`,
 };
 

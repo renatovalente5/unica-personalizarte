@@ -1,8 +1,10 @@
 // Constrói o site da ÚNICA em _site/: a proposta B «Ateliê», a que o Renato escolheu (29 nov 2026), na raiz.
 //   node src/build.mjs --variante=b --base= --site=http://127.0.0.1:8998 --saida=_site
-// Leva os ficheiros partilhados (assets/) e reencaminha os endereços antigos das propostas (/propostas/b/… e
-// /propostas/c/…) para as páginas da raiz. A A e a C saíram (estão no histórico do git, até ao commit 5cc1dd5).
-import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
+// Leva os ficheiros partilhados (assets/) e as versões web das fotografias (.cache/imagens/, do scripts/imagens.py),
+// e reencaminha os endereços antigos das propostas (/propostas/b/… e /propostas/c/…) para as páginas da raiz. A A e
+// a C saíram (estão no histórico do git, até ao commit 5cc1dd5). Uma peça que muda de tipo muda de endereço
+// (/pecas/<tipo>/<peça>/): o endereço dela nos outros tipos reencaminha para o de agora.
+import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CFG } from './util.mjs';
@@ -24,11 +26,15 @@ const saida = join(raiz, args.saida || '_site');
 const { variante } = await import(`./${CFG.variante}.mjs`);
 const { documento } = await import('./layout.mjs');
 const { listaDePaginas, pecasJson } = await import('./paginas.mjs');
+const { pecas, categorias } = await import('./util.mjs');
 
 if (CFG.base === CFG.baseImg) {
   if (existsSync(saida)) rmSync(saida, { recursive: true, force: true });
   mkdirSync(saida, { recursive: true });
   cpSync(join(raiz, 'assets'), join(saida, 'assets'), { recursive: true, filter: (f) => !f.endsWith('.DS_Store') });
+  const cache = join(raiz, '.cache', 'imagens');
+  mkdirSync(join(saida, 'assets', 'img'), { recursive: true });
+  for (const f of readdirSync(cache)) if (/\.(webp|jpg)$/.test(f)) copyFileSync(join(cache, f), join(saida, 'assets', 'img', f));
   writeFileSync(join(saida, '.nojekyll'), '');
   writeFileSync(join(saida, 'robots.txt'), CFG.previa ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
 }
@@ -62,6 +68,15 @@ for (const prefixo of ['/propostas/b', '/propostas/c']) {
   for (const a of ANTIGOS) {
     mkdirSync(join(saida, prefixo, a), { recursive: true });
     writeFileSync(join(saida, prefixo, a, 'index.html'), reencaminhar(novo));
+  }
+}
+// o endereço de cada peça nos outros tipos (se a Joana a mudar de tipo, as ligações antigas continuam a dar)
+for (const p of pecas) {
+  for (const c of categorias) {
+    if (c.id === p.categoria) continue;
+    const pasta = join(saida, 'pecas', c.id, p.id);
+    mkdirSync(pasta, { recursive: true });
+    writeFileSync(join(pasta, 'index.html'), reencaminhar(`${CFG.base}/pecas/${p.categoria}/${p.id}/`));
   }
 }
 function reencaminhar(destino) {
