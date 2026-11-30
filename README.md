@@ -5,8 +5,9 @@ UV e retratos 3D feitos a partir das fotografias dos clientes («Transformo foto
 Escolhe-se a peça e a personalização (o que bordar, tipo de bordado, tamanho, nome…), junta-se ao pedido e o pedido
 segue pelo WhatsApp da marca, já escrito; a marca responde com o preço, o prazo e o desenho para aprovar.
 
-- Pré-visualização: https://renatovalente5.github.io/unica-personalizarte/ (noindex). É a proposta B «Ateliê»
-  (linho, logótipo ao centro, capa com o vídeo da máquina a bordar; Mona Sans), a que o Renato escolheu a 29 nov 2026.
+- No ar em https://unicapersonalizarte.pt/ desde 30 nov 2026 (o endereço antigo do GitHub Pages reencaminha), ainda
+  com noindex: só vai para o Google com a identificação de quem vende (`.github/workflows/publicar.yml`). É a proposta
+  B «Ateliê» (linho, logótipo ao centro, as fotografias das peças na capa; Mona Sans), a que o Renato escolheu a 29 nov 2026.
   A A «Ponto» e a C «Retalho» saíram do site (estão no histórico do git até ao commit 5cc1dd5); os endereços antigos
   (/propostas/b/… e /propostas/c/…) reencaminham para as páginas da raiz.
 - **O conteúdo é o que o painel edita** (renatovalente5/unica-painel; as regras são as de `src/lib/regras.mjs`, que o

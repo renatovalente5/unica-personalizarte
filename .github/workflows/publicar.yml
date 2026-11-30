@@ -1,7 +1,10 @@
-# A PRÉ-VISUALIZAÇÃO do site da ÚNICA Personalizarte no GitHub Pages: https://renatovalente5.github.io/unica-personalizarte/
+# O site da ÚNICA Personalizarte no GitHub Pages, no domínio dela desde 30 nov 2026: https://unicapersonalizarte.pt/
+# (o domínio está nas definições do Pages; o endereço antigo, renatovalente5.github.io/unica-personalizarte/, reencaminha).
 #
 # Cada envio para a main constrói o site (a proposta B «Ateliê», escolhida a 29 nov 2026, na raiz; os endereços antigos
-# /propostas/b/ e /propostas/c/ reencaminham para a raiz), sempre com noindex; o que a marca ainda não disse aparece «[por confirmar: …]».
+# /propostas/b/ e /propostas/c/ reencaminham para a raiz). AINDA SEM IR PARA O GOOGLE (noindex): falta a identificação de
+# quem vende (nome, NIF e morada), e com --final=sim a falta dela pára a publicação. Até lá, o que a marca ainda não disse
+# aparece «[por confirmar: …]». Quando houver: --final=sim aqui, o teste com --final e o SITE_PRODUCAO = "1" no painel.
 # As versões web das fotografias (media/fotos/ → .cache/imagens/) fazem-se aqui, com o Pillow, e guardam-se entre corridas.
 #
 # O PAINEL (renatovalente5/unica-painel) grava no main e acompanha as corridas deste workflow: o job «publicar» acabado
@@ -47,9 +50,9 @@ jobs:
       - name: Construir o site
         run: |
           python scripts/imagens.py
-          node src/build.mjs --variante=b --base=/unica-personalizarte --base-img=/unica-personalizarte --site=https://renatovalente5.github.io --saida=_site --versao="$(date +%s | tail -c 7)"
+          node src/build.mjs --variante=b --base= --base-img= --site=https://unicapersonalizarte.pt --saida=_site --versao="$(date +%s | tail -c 7)"
       - name: Testar
-        run: node scripts/testar.mjs _site /unica-personalizarte
+        run: node scripts/testar.mjs _site
       - name: Conferir o que sai
         run: |
           set -euo pipefail
