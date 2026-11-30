@@ -15,7 +15,8 @@ function propostas(caminho) {
 
 export function documento(v, pg) {
   const nome = MARCA.nomeLongo;
-  const titulo = pg.inicio ? `${nome} — bordados, estampados e lembranças a partir das tuas fotografias` : `${pg.titulo} · ${MARCA.nome}`;
+  // a página inicial diz o que é e onde (quem procura «bordados em Vila do Conde» no Google); o conceito vai na descrição
+  const titulo = pg.inicio ? `${nome} — bordados e estampados em ${MARCA.local}` : `${pg.titulo} · ${MARCA.nome}`;
   const descricao = pg.descricao || MARCA.descricao;
   const imagem = pg.imagem || absolutoAsset(`/assets/marca/partilha-${CFG.variante}.jpg`);
   const indexar = !CFG.previa && pg.indexar !== false;
@@ -64,11 +65,15 @@ ${propostas(pg.caminho)}
 }
 
 /** Os dados estruturados da página inicial (o negócio e o site). */
+// O nome antigo da marca: muitos clientes ainda a procuram por ele (a Joana, 30 nov 2026). Vai nos dados para o Google
+// (alternateName), para a pesquisa por «Única Bordados» dar com o site.
+const NOMES_ANTIGOS = ['Única Bordados'];
+
 export function ldInicio() {
   return [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: MARCA.nomeLongo, url: absoluto('/') },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: MARCA.nomeLongo, alternateName: NOMES_ANTIGOS, url: absoluto('/') },
     {
-      '@context': 'https://schema.org', '@type': 'Organization', name: MARCA.nomeLongo, url: absoluto('/'),
+      '@context': 'https://schema.org', '@type': 'Organization', name: MARCA.nomeLongo, alternateName: NOMES_ANTIGOS, url: absoluto('/'),
       logo: absolutoAsset('/assets/marca/icone-512.png'), slogan: MARCA.lema,
       sameAs: [instagramUrl(), MARCA.facebook],
       address: { '@type': 'PostalAddress', addressLocality: MARCA.local, addressCountry: 'PT' },

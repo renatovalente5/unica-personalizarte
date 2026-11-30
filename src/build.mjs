@@ -7,7 +7,8 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CFG } from './util.mjs';
+import { execFileSync } from 'node:child_process';
+import { CFG, absoluto } from './util.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -36,7 +37,7 @@ if (CFG.base === CFG.baseImg) {
   mkdirSync(join(saida, 'assets', 'img'), { recursive: true });
   for (const f of readdirSync(cache)) if (/\.(webp|jpg)$/.test(f)) copyFileSync(join(cache, f), join(saida, 'assets', 'img', f));
   writeFileSync(join(saida, '.nojekyll'), '');
-  writeFileSync(join(saida, 'robots.txt'), CFG.previa ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
+  writeFileSync(join(saida, 'robots.txt'), CFG.previa ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${absoluto('/sitemap.xml')}\n`);
 }
 
 let n = 0;
@@ -49,6 +50,29 @@ for (const pg of listaDePaginas(variante)) {
 }
 mkdirSync(saida, { recursive: true });
 writeFileSync(join(saida, 'pecas.json'), JSON.stringify(pecasJson()));
+// O MAPA DO SITE, só no domínio a sério (--final=sim; a pré-visualização é noindex e não o tem): as páginas que vão
+// para o Google, cada uma com a data do último commit do que a faz — o ficheiro dela e o que entra em todas —, e não
+// a da publicação (que diria «mudou» a cada envio e o Google deixava de ligar). No CI precisa da história toda
+// (fetch-depth: 0 no checkout); sem git, sai sem <lastmod>.
+if (!CFG.previa) {
+  const COMUNS = ['src', 'assets', 'content/site.json', 'content/fotos.json', 'content/categorias.json'];
+  const fontesDe = (pg) => {
+    if (pg.peca) return [`content/produtos/${pg.peca.id}.json`];
+    if (pg.inicio) return ['content/inicio.json', 'content/produtos', 'content/paginas/sobre.md'];
+    if (pg.id === 'pecas') return ['content/produtos'];
+    if (pg.id === 'unica') return ['content/paginas/sobre.md'];
+    if (pg.id === 'encomendar') return ['content/paginas/como-encomendar.md'];
+    return [];
+  };
+  const dataDe = (pg) => {
+    try { return execFileSync('git', ['-C', raiz, 'log', '-1', '--format=%cI', '--', ...COMUNS, ...fontesDe(pg)], { encoding: 'utf8' }).trim(); } catch { return ''; }
+  };
+  const urls = listaDePaginas(variante).filter((pg) => pg.indexar !== false && !pg.caminho.endsWith('.html')).map((pg) => {
+    const data = dataDe(pg);
+    return `  <url><loc>${absoluto(pg.caminho)}</loc>${data ? `<lastmod>${data}</lastmod>` : ''}</url>`;
+  });
+  writeFileSync(join(saida, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+}
 // os endereços antigos da página «Sobre» (foi «A Única» e depois «Sobre nós», a 29 nov 2026) levam à página nova
 const novo = `${CFG.base}/sobre/`;
 const ANTIGOS = ['a-unica', 'sobre-nos'];

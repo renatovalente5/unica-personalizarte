@@ -78,5 +78,37 @@ for (const f of paginas) if (/class="propostas"/.test(readFileSync(f, 'utf8'))) 
 const pj = JSON.parse(readFileSync(join(site, 'pecas.json'), 'utf8'));
 if (pj.length < 1) falha('pecas.json sem peças');
 
+// o mapa do site: só no domínio a sério. Cada endereço é uma página que existe, com o canonical igual a ele e sem
+// noindex; e todas as páginas com canonical estão lá. O robots.txt aponta para ele.
+const mapa = join(site, 'sitemap.xml');
+const robots = existsSync(join(site, 'robots.txt')) ? readFileSync(join(site, 'robots.txt'), 'utf8') : '';
+if (!final) {
+  if (existsSync(mapa)) falha('a pré-visualização não pode ter sitemap.xml');
+  if (!/Disallow: \/\s*$/m.test(robots)) falha('o robots.txt da pré-visualização tem de dizer Disallow: /');
+} else if (!existsSync(mapa)) falha('falta o sitemap.xml');
+else {
+  const locs = [...readFileSync(mapa, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locs.length < 5) falha(`o sitemap.xml só tem ${locs.length} endereços`);
+  const origem = locs[0] ? new URL(locs[0]).origin : '';
+  if (!new RegExp(`^Sitemap: ${origem.replace(/[.]/g, '\\.')}/sitemap\\.xml$`, 'm').test(robots)) falha('o robots.txt não aponta para o sitemap.xml');
+  const canonicos = new Set();
+  for (const f of paginas) {
+    const h = readFileSync(f, 'utf8');
+    if (/http-equiv="refresh"/.test(h)) continue;   // os reencaminhamentos apontam o canonical para o destino
+    const c = h.match(/<link rel="canonical" href="([^"]+)"/);
+    if (c) canonicos.add(c[1]);
+  }
+  for (const l of locs) {
+    const u = new URL(l);
+    if (u.origin !== origem) falha(`sitemap: ${l} noutro domínio`);
+    const f = join(site, decodeURIComponent(u.pathname), 'index.html');
+    if (!existsSync(f)) { falha(`sitemap: ${l} não existe`); continue; }
+    const html = readFileSync(f, 'utf8');
+    if (/name="robots" content="noindex/.test(html)) falha(`sitemap: ${l} tem noindex`);
+    if (!canonicos.has(l)) falha(`sitemap: ${l} não é o canonical da página`);
+  }
+  for (const c of canonicos) if (!locs.includes(c)) falha(`sitemap: falta ${c}`);
+}
+
 console.log(`${n} páginas · ${falhas ? falhas + ' FALHAS' : 'tudo certo'}`);
 process.exit(falhas ? 1 : 0);
