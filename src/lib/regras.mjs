@@ -303,18 +303,18 @@ function conferirFotos(lista, { fotosExistem, neutraliza, avisa, max = TAMANHOS.
   lista.forEach((f, indice) => {
     const extra = { foto: f, indice };
     if (!nomeDeFotoValido(f)) {
-      neutraliza(`foto-invalida:${String(f).slice(0, 80)}`, 'sem_fotografia', 'fotos', `«${String(f).slice(0, 60)}» não é uma fotografia da biblioteca: não aparece no site. Tire-a e escolha-a outra vez.`, extra);
+      neutraliza(`foto-invalida:${String(f).slice(0, 80)}`, 'sem_fotografia', 'fotos', `«${String(f).slice(0, 60)}» não é uma fotografia da biblioteca: não aparece no site. Tira-a e escolhe-a outra vez.`, extra);
       return;
     }
-    if (vistos.has(f)) { avisa(`foto-repetida:${f}`, 'fotos', 'Há uma fotografia duas vezes na peça. Tire uma delas.', extra); return; }
+    if (vistos.has(f)) { avisa(`foto-repetida:${f}`, 'fotos', 'Há uma fotografia duas vezes na peça. Tira uma delas.', extra); return; }
     vistos.add(f);
     if (fotosExistem && !fotosExistem.has(f)) {
-      neutraliza(`foto-em-falta:${f}`, 'sem_fotografia', 'fotos', 'Uma das fotografias já não está na biblioteca: não aparece no site. Tire-a, ou carregue-a outra vez.', extra);
+      neutraliza(`foto-em-falta:${f}`, 'sem_fotografia', 'fotos', 'Uma das fotografias já não está na biblioteca: não aparece no site. Tira-a, ou carrega-a outra vez.', extra);
       return;
     }
     boas++;
   });
-  if (lista.length > max) avisa('fotos-a-mais', 'fotos', `A peça tem ${lista.length} fotografias; o máximo é ${max}. Tire as que estão a mais.`);
+  if (lista.length > max) avisa('fotos-a-mais', 'fotos', `A peça tem ${lista.length} fotografias; o máximo é ${max}. Tira as que estão a mais.`);
   return boas;
 }
 
@@ -361,7 +361,7 @@ export function problemasDoArtigo(a, ctx = {}) {
   // --- fotografias ---------------------------------------------------------
   const fotos = a.fotos;
   const lista = Array.isArray(fotos) ? fotos : [];
-  if (!ausente(fotos) && !Array.isArray(fotos)) avisa('fotos', 'fotos', 'As fotografias não estão gravadas como uma lista. Escolha-as outra vez.');
+  if (!ausente(fotos) && !Array.isArray(fotos)) avisa('fotos', 'fotos', 'As fotografias não estão gravadas como uma lista. Escolhe-as outra vez.');
   const boas = conferirFotos(lista, { fotosExistem, neutraliza, avisa });
   /* Sem nenhuma fotografia boa, o cartão da lista e o cartão de partilha não têm imagem: a peça fica
      escondida até ter uma. */
@@ -375,9 +375,9 @@ export function problemasDoArtigo(a, ctx = {}) {
     avisa('preco', 'preco', 'O preço é só o número, sem € (ex.: 25 ou 24,50), ou fica vazio.');
   }
   const pr = precoDe(a);
-  if (pr.valor && a.orcamento === true) avisa('preco:orcamento', 'orcamento', 'Uma peça com preço não é «Sob orçamento»: tire o preço, ou desligue «Sob orçamento».');
-  if (!pr.valor && a.desde === true && vazio(p)) avisa('desde:sem-preco', 'desde', '«Desde» só faz sentido com um preço: escreva o preço, ou desligue «Desde».');
-  if (!pr.valor && !pr.orcamento && noSite(a)) lembra('preco:falta', 'preco', 'Falta o preço (ou ligar «Sob orçamento»): até lá, o site diz que o preço está por confirmar.');
+  if (pr.valor && a.orcamento === true) avisa('preco:orcamento', 'orcamento', 'Uma peça com preço não é «Sob orçamento»: tira o preço, ou desliga «Sob orçamento».');
+  if (!pr.valor && a.desde === true && vazio(p)) avisa('desde:sem-preco', 'desde', '«Desde» só faz sentido com um preço: escreve o preço, ou desliga «Desde».');
+  if (!pr.valor && !pr.orcamento && noSite(a)) lembra('preco:falta', 'preco', 'Falta o preço (ou liga «Sob orçamento»).');
 
   // --- interruptores ---------------------------------------------------------
   for (const b of BOOLEANOS_ARTIGO) {
@@ -392,23 +392,23 @@ export function problemasDoArtigo(a, ctx = {}) {
 
   // --- a composição do tecido ---------------------------------------------------
   if (!ausente(a.composicao) && a.composicao !== '' && typeof a.composicao !== 'string') avisa('composicao:tipo', 'composicao', '«Composição do tecido» tem de ser texto.');
-  if (eTextil(a) && vazio(a.composicao) && noSite(a)) lembra('composicao:falta', 'composicao', 'Falta a composição do tecido (ex.: «80 % algodão, 20 % poliéster», como diz a etiqueta): a lei pede-a no site.');
+  if (eTextil(a) && vazio(a.composicao) && noSite(a)) lembra('composicao:falta', 'composicao', 'Falta a composição do tecido (como diz a etiqueta).');
 
   // --- as escolhas -----------------------------------------------------------------
   const ops = a.opcoes;
   if (!ausente(ops)) {
-    if (!Array.isArray(ops)) avisa('opcoes', 'opcoes', 'As escolhas não estão gravadas como uma lista. Escreva-as outra vez.');
+    if (!Array.isArray(ops)) avisa('opcoes', 'opcoes', 'As escolhas não estão gravadas como uma lista. Escreve-as outra vez.');
     else {
       if (ops.length > TAMANHOS.opcoes) avisa('opcoes:quantas', 'opcoes', `A peça tem ${ops.length} escolhas; o máximo é ${TAMANHOS.opcoes}.`);
       const nomesG = new Set();
       ops.forEach((g, i) => {
         const onde = `A escolha ${i + 1}`;
-        if (!eObjecto(g)) { avisa(`opcoes.${i}`, `opcoes.${i}`, `${onde} não está como deve ser: escreva-a outra vez.`); return; }
+        if (!eObjecto(g)) { avisa(`opcoes.${i}`, `opcoes.${i}`, `${onde} não está como deve ser: escreve-a outra vez.`); return; }
         if (!ausente(g.tipo) && g.tipo !== 'texto' && g.tipo !== 'lista') { avisa(`opcoes.${i}.tipo`, `opcoes.${i}.tipo`, `${onde} não diz se é uma lista ou um campo para escrever.`); return; }
         if (!temTexto(g.nome)) avisa(`opcoes.${i}.nome`, `opcoes.${i}.nome`, `${onde} não tem nome (ex.: Tamanho).`);
         else {
           if (g.nome.length > TAMANHOS.opcaoNome) avisa(`opcoes.${i}.nome:tamanho`, `opcoes.${i}.nome`, `O nome da escolha ${i + 1} tem mais de ${TAMANHOS.opcaoNome} caracteres.`);
-          if (RE_CONTROLO_LINHA.test(g.nome)) avisa(`opcoes.${i}.nome:controlo`, `opcoes.${i}.nome`, `O nome da escolha ${i + 1} tem caracteres invisíveis. Escreva-o outra vez.`);
+          if (RE_CONTROLO_LINHA.test(g.nome)) avisa(`opcoes.${i}.nome:controlo`, `opcoes.${i}.nome`, `O nome da escolha ${i + 1} tem caracteres invisíveis. Escreve-o outra vez.`);
           const k = g.nome.trim().toLowerCase();
           if (nomesG.has(k)) avisa(`opcoes.${i}.nome:repetido`, `opcoes.${i}.nome`, `Há duas escolhas com o nome «${g.nome.trim()}».`);
           nomesG.add(k);
@@ -418,7 +418,7 @@ export function problemasDoArtigo(a, ctx = {}) {
           if (!ausente(e) && e !== '' && (typeof e !== 'string' || e.length > TAMANHOS.exemplo || RE_CONTROLO_LINHA.test(e))) avisa(`opcoes.${i}.exemplo`, `opcoes.${i}.exemplo`, `O exemplo da escolha ${i + 1} tem de ser um texto curto, numa linha (até ${TAMANHOS.exemplo} caracteres).`);
           return;
         }
-        if (!Array.isArray(g.valores)) { avisa(`opcoes.${i}`, `opcoes.${i}`, `${onde} não tem a lista dos valores: escreva-a outra vez.`); return; }
+        if (!Array.isArray(g.valores)) { avisa(`opcoes.${i}`, `opcoes.${i}`, `${onde} não tem a lista dos valores: escreve-a outra vez.`); return; }
         if (g.valores.length < 2) avisa(`opcoes.${i}:poucos`, `opcoes.${i}.valores`, `${onde} tem de ter pelo menos dois valores para escolher (com um só não aparece).`);
         if (g.valores.length > TAMANHOS.valores) avisa(`opcoes.${i}:muitos`, `opcoes.${i}.valores`, `${onde} tem ${g.valores.length} valores; o máximo é ${TAMANHOS.valores}.`);
         const aj = g.ajuda;
@@ -428,7 +428,7 @@ export function problemasDoArtigo(a, ctx = {}) {
           const ondeV = `opcoes.${i}.valores.${j}`;
           if (!eObjecto(v) || !temTexto(v.nome)) { avisa(`${ondeV}.nome`, ondeV, `${onde}: o valor ${j + 1} não tem nome.`); return; }
           if (v.nome.length > TAMANHOS.valorNome) avisa(`${ondeV}.nome:tamanho`, ondeV, `${onde}: o valor «${v.nome.slice(0, 30)}» tem mais de ${TAMANHOS.valorNome} caracteres.`);
-          if (RE_CONTROLO_LINHA.test(v.nome)) avisa(`${ondeV}.nome:controlo`, ondeV, `${onde}: o valor ${j + 1} tem caracteres invisíveis. Escreva-o outra vez.`);
+          if (RE_CONTROLO_LINHA.test(v.nome)) avisa(`${ondeV}.nome:controlo`, ondeV, `${onde}: o valor ${j + 1} tem caracteres invisíveis. Escreve-o outra vez.`);
           const kv = v.nome.trim().toLowerCase();
           if (nomesV.has(kv)) avisa(`${ondeV}.nome:repetido`, ondeV, `${onde}: o valor «${v.nome.trim()}» está repetido.`);
           nomesV.add(kv);
@@ -442,7 +442,7 @@ export function problemasDoArtigo(a, ctx = {}) {
     const x = a[campo];
     if (ausente(x) || typeof x !== 'string') return;
     if (x.length > max) avisa(`${campo}:tamanho`, campo, `«${NOMES_CAMPOS[campo]}» tem mais de ${max} caracteres (tem ${x.length}).`);
-    if ((linha ? RE_CONTROLO_LINHA : RE_CONTROLO_TEXTO).test(x)) avisa(`${campo}:controlo`, campo, `«${NOMES_CAMPOS[campo]}» tem caracteres invisíveis${linha ? ' (ex.: uma mudança de linha)' : ''}. Escreva-o outra vez.`);
+    if ((linha ? RE_CONTROLO_LINHA : RE_CONTROLO_TEXTO).test(x)) avisa(`${campo}:controlo`, campo, `«${NOMES_CAMPOS[campo]}» tem caracteres invisíveis${linha ? ' (ex.: uma mudança de linha)' : ''}. Escreve-o outra vez.`);
   };
   texto('nome', TAMANHOS.nome);
   texto('resumo', TAMANHOS.resumo, { linha: false });
@@ -483,10 +483,10 @@ export function problemasDoSite(d, { producao = false } = {}) {
     if (ausente(v)) return;
     if (typeof v !== 'string') { avisa(`${chave}:tipo`, s, campo, `«${rotulo}» tem de ser texto.`); return; }
     if (v.length > max) avisa(`${chave}:tamanho`, s, campo, `«${rotulo}» tem mais de ${max} caracteres (tem ${v.length}).`);
-    if ((linha ? RE_CONTROLO_LINHA : RE_CONTROLO_TEXTO).test(v)) avisa(`${chave}:controlo`, s, campo, `«${rotulo}» tem caracteres invisíveis. Escreva-o outra vez.`);
+    if ((linha ? RE_CONTROLO_LINHA : RE_CONTROLO_TEXTO).test(v)) avisa(`${chave}:controlo`, s, campo, `«${rotulo}» tem caracteres invisíveis. Escreve-o outra vez.`);
     if (RE_PARTE_A_PAGINA.test(v)) bloqueia(`${chave}:parte`, s, campo, `«${rotulo}» tem «</script» ou «<!--», que não podem ir para o site.`);
     const m = v.match(RE_ALEGACOES);
-    if (m) bloqueia(`${chave}:alegacao`, s, campo, `«${rotulo}»: «${m[0]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tire-a.`);
+    if (m) bloqueia(`${chave}:alegacao`, s, campo, `«${rotulo}»: «${m[0]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tira-a.`);
   };
 
   // --- contactos ---------------------------------------------------------------
@@ -495,27 +495,27 @@ export function problemasDoSite(d, { producao = false } = {}) {
   else if (!eTelemovel(c.whatsapp)) bloqueia('contactos.whatsapp', 'contactos', 'contactos.whatsapp', 'O WhatsApp tem de ser um telemóvel português de 9 algarismos (ex.: 912 345 678).');
   /* O email: a lei pede um contacto por escrito no site (DL 7/2004, art. 10.º). */
   if (!vazio(c.email) && !emailValido(c.email)) bloqueia('contactos.email', 'contactos', 'contactos.email', 'O email não parece estar certo (ex.: unica@gmail.com).');
-  if (vazio(c.email)) legal('contactos.email:vazio', 'contactos', 'contactos.email', 'Falta o email: a lei pede um contacto por escrito no site (até lá, aparece «por confirmar»).');
+  if (vazio(c.email)) legal('contactos.email:vazio', 'contactos', 'contactos.email', 'Falta o teu email.');
   for (const [k, rotulo, exemplo] of [['instagram', 'Instagram', 'unica_personalizarte'], ['facebook', 'Facebook', 'joana.natividade.73']]) {
     const v = c[k];
-    if (!vazio(v) && (typeof v !== 'string' || !/^[A-Za-z0-9._-]{1,60}$/.test(v))) avisa(`contactos.${k}`, 'contactos', `contactos.${k}`, `${rotulo}: escreva só o nome da conta, sem @ nem endereço (ex.: ${exemplo}).`);
+    if (!vazio(v) && (typeof v !== 'string' || !/^[A-Za-z0-9._-]{1,60}$/.test(v))) avisa(`contactos.${k}`, 'contactos', `contactos.${k}`, `${rotulo}: escreve só o nome da conta, sem @ nem endereço (ex.: ${exemplo}).`);
   }
   textoSimples(c.facebookNome, 'contactos.facebookNome', 'contactos', 'contactos.facebookNome', 'Nome da página do Facebook', TAMANHOS.facebookNome);
   textoSimples(c.exposicao, 'contactos.exposicao', 'contactos', 'contactos.exposicao', 'Onde se podem ver as peças', TAMANHOS.exposicao, { linha: false });
 
   // --- empresa (os dados que a lei pede) ----------------------------------------
-  if (vazio(e.nome)) legal('empresa.nome:vazio', 'empresa', 'empresa.nome', 'Falta o nome de quem vende (a empresa, ou o seu nome se for em nome individual): a lei pede-o no site.');
-  if (!vazio(e.nif) && !nifValido(e.nif)) bloqueia('empresa.nif', 'empresa', 'empresa.nif', 'O NIF não é um NIF português válido: confira os 9 algarismos.');
-  if (vazio(e.nif)) legal('empresa.nif:vazio', 'empresa', 'empresa.nif', 'Falta o NIF: a lei pede-o no site (DL 7/2004, art. 10.º).');
-  if (vazio(e.morada)) legal('empresa.morada:vazio', 'empresa', 'empresa.morada', 'Falta a morada (com a rua, o número e o código postal): a lei pede-a no site.');
+  if (vazio(e.nome)) legal('empresa.nome:vazio', 'empresa', 'empresa.nome', 'Falta o teu nome (ou o da empresa).');
+  if (!vazio(e.nif) && !nifValido(e.nif)) bloqueia('empresa.nif', 'empresa', 'empresa.nif', 'O NIF não é um NIF português válido: confere os 9 algarismos.');
+  if (vazio(e.nif)) legal('empresa.nif:vazio', 'empresa', 'empresa.nif', 'Falta o teu NIF.');
+  if (vazio(e.morada)) legal('empresa.morada:vazio', 'empresa', 'empresa.morada', 'Falta a tua morada (rua, número e código postal).');
   textoSimples(e.nome, 'empresa.nome', 'empresa', 'empresa.nome', 'Nome', TAMANHOS.empresaNome);
   textoSimples(e.morada, 'empresa.morada', 'empresa', 'empresa.morada', 'Morada', TAMANHOS.morada);
 
   // --- entregas, prazo e pagamento ------------------------------------------------
-  if (vazio(pd.prazo)) legal('pedido.prazo:vazio', 'pedido', 'pedido.prazo', 'Falta o prazo: a lei pede que o cliente o saiba antes de encomendar.');
-  if (vazio(pd.pagamento)) legal('pedido.pagamento:vazio', 'pedido', 'pedido.pagamento', 'Faltam as formas de pagamento: a lei pede que o cliente as saiba antes de encomendar.');
-  if (!vazio(pd.envio) && vazio(pd.portes)) legal('pedido.portes:vazio', 'pedido', 'pedido.portes', 'Faltam os portes dos CTT: a lei pede que o cliente os saiba antes de encomendar.');
-  if (vazio(pd.envio) && vazio(pd.maos)) avisa('pedido.entrega:vazia', 'pedido', 'pedido.envio', 'Diga como se recebe uma encomenda: pelos CTT, em mãos, ou os dois.', { lembrete: true });
+  if (vazio(pd.prazo)) legal('pedido.prazo:vazio', 'pedido', 'pedido.prazo', 'Falta o prazo das encomendas.');
+  if (vazio(pd.pagamento)) legal('pedido.pagamento:vazio', 'pedido', 'pedido.pagamento', 'Faltam as formas de pagamento.');
+  if (!vazio(pd.envio) && vazio(pd.portes)) legal('pedido.portes:vazio', 'pedido', 'pedido.portes', 'Faltam os portes dos CTT.');
+  if (vazio(pd.envio) && vazio(pd.maos)) avisa('pedido.entrega:vazia', 'pedido', 'pedido.envio', 'Diz como se recebe uma encomenda: pelos CTT, em mãos, ou os dois.', { lembrete: true });
   textoSimples(pd.envio, 'pedido.envio', 'pedido', 'pedido.envio', 'Envio pelos CTT', TAMANHOS.envio, { linha: false });
   textoSimples(pd.portes, 'pedido.portes', 'pedido', 'pedido.portes', 'Portes', TAMANHOS.portes, { linha: false });
   textoSimples(pd.maos, 'pedido.maos', 'pedido', 'pedido.maos', 'Entrega em mãos', TAMANHOS.maos, { linha: false });
@@ -555,7 +555,7 @@ export function problemasDasCategorias(valor, { fotos = null } = {}) {
       if (v.length > max) avisa(`${c.slug}.${k}:tamanho`, `${i}.${k}`, `«${rotulo}» do tipo ${c.nome || c.slug} tem mais de ${max} caracteres.`);
       if ((k === 'nome' ? RE_CONTROLO_LINHA : RE_CONTROLO_TEXTO).test(v) || RE_PARTE_A_PAGINA.test(v)) bloqueia(`${c.slug}.${k}:controlo`, `${i}.${k}`, `«${rotulo}» do tipo ${c.nome || c.slug} tem caracteres que não podem ir para o site.`);
       const m = v.match(RE_ALEGACOES);
-      if (m) bloqueia(`${c.slug}.${k}:alegacao`, `${i}.${k}`, `«${rotulo}» do tipo ${c.nome || c.slug}: «${m[0]}» é uma palavra que a lei só deixa usar com prova. Tire-a.`);
+      if (m) bloqueia(`${c.slug}.${k}:alegacao`, `${i}.${k}`, `«${rotulo}» do tipo ${c.nome || c.slug}: «${m[0]}» é uma palavra que a lei só deixa usar com prova. Tira-a.`);
     }
     /* O lema: opcional; quando existe, uma linha curta. */
     const lema = c.lema;
@@ -565,10 +565,10 @@ export function problemasDasCategorias(valor, { fotos = null } = {}) {
         if (lema.length > TAMANHOS.catLema) avisa(`${c.slug}.lema:tamanho`, `${i}.lema`, `«Lema» do tipo ${c.nome || c.slug} tem mais de ${TAMANHOS.catLema} caracteres.`);
         if (RE_CONTROLO_LINHA.test(lema) || RE_PARTE_A_PAGINA.test(lema)) bloqueia(`${c.slug}.lema:controlo`, `${i}.lema`, `«Lema» do tipo ${c.nome || c.slug} tem caracteres que não podem ir para o site.`);
         const m = lema.match(RE_ALEGACOES);
-        if (m) bloqueia(`${c.slug}.lema:alegacao`, `${i}.lema`, `«Lema» do tipo ${c.nome || c.slug}: «${m[0]}» é uma palavra que a lei só deixa usar com prova. Tire-a.`);
+        if (m) bloqueia(`${c.slug}.lema:alegacao`, `${i}.lema`, `«Lema» do tipo ${c.nome || c.slug}: «${m[0]}» é uma palavra que a lei só deixa usar com prova. Tira-a.`);
       }
     }
-    if (!nomeDeFotoValido(c.foto) || (fotos && !fotos.has(c.foto))) bloqueia(`${c.slug}.foto`, `${i}.foto`, `A fotografia do tipo ${c.nome || c.slug} não existe na biblioteca: escolha outra.`);
+    if (!nomeDeFotoValido(c.foto) || (fotos && !fotos.has(c.foto))) bloqueia(`${c.slug}.foto`, `${i}.foto`, `A fotografia do tipo ${c.nome || c.slug} não existe na biblioteca: escolhe outra.`);
   });
   return out;
 }
@@ -616,12 +616,12 @@ export function problemasDoInicio(valor, { fotos = null, artigos = null } = {}) 
   const valorEm = (caminho) => caminho.split('.').reduce((o, k) => (eObjecto(o) || Array.isArray(o) ? o[k] : undefined), h);
   const umTexto = (caminho, max, obrigatorio) => {
     const v = valorEm(caminho);
-    if (vazio(v)) { if (obrigatorio) bloqueia(`${caminho}:vazio`, caminho, 'Este texto da página inicial está vazio: escreva-o.'); return; }
+    if (vazio(v)) { if (obrigatorio) bloqueia(`${caminho}:vazio`, caminho, 'Este texto da página inicial está vazio: escreve-o.'); return; }
     if (typeof v !== 'string') { bloqueia(`${caminho}:tipo`, caminho, 'Este texto da página inicial não está gravado como texto.'); return; }
     if (v.length > max) avisa(`${caminho}:tamanho`, caminho, `Este texto tem mais de ${max} caracteres (tem ${v.length}).`);
-    if (RE_CONTROLO_TEXTO.test(v) || RE_PARTE_A_PAGINA.test(v)) bloqueia(`${caminho}:controlo`, caminho, 'Este texto tem caracteres que não podem ir para o site. Escreva-o outra vez.');
+    if (RE_CONTROLO_TEXTO.test(v) || RE_PARTE_A_PAGINA.test(v)) bloqueia(`${caminho}:controlo`, caminho, 'Este texto tem caracteres que não podem ir para o site. Escreve-o outra vez.');
     const m = v.match(RE_ALEGACOES);
-    if (m) bloqueia(`${caminho}:alegacao`, caminho, `«${m[0]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tire-a.`);
+    if (m) bloqueia(`${caminho}:alegacao`, caminho, `«${m[0]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tira-a.`);
   };
   const textos = [
     ['capa.etiqueta', TAMANHOS.inicioCurto, false], ['capa.titulo', TAMANHOS.inicioTitulo, true], ['capa.sublinhado', TAMANHOS.inicioCurto, false], ['capa.texto', TAMANHOS.inicioTexto, false], ['capa.botao', TAMANHOS.inicioBotao, false],
@@ -633,14 +633,14 @@ export function problemasDoInicio(valor, { fotos = null, artigos = null } = {}) 
      com o texto). */
   const fc = h.capa.fotos;
   const [minF, maxF] = LIMITES_INICIO.fotosCapa;
-  if (!Array.isArray(fc) || fc.length < minF) avisa('capa.fotos:vazia', 'capa.fotos', 'Escolha pelo menos uma fotografia para a capa: sem nenhuma, a capa fica só com o texto.', { lembrete: true });
+  if (!Array.isArray(fc) || fc.length < minF) avisa('capa.fotos:vazia', 'capa.fotos', 'Escolhe pelo menos uma fotografia para a capa: sem nenhuma, a capa fica só com o texto.', { lembrete: true });
   else {
     if (fc.length > maxF) avisa('capa.fotos:muitas', 'capa.fotos', `A capa tem ${fc.length} fotografias; o máximo é ${maxF}.`);
     const vistas = new Set();
     fc.forEach((f, i) => {
       if (vistas.has(f)) avisa(`capa.fotos.${i}:repetida`, 'capa.fotos', 'Há uma fotografia duas vezes na capa.');
       vistas.add(f);
-      if (!nomeDeFotoValido(f) || (fotos && !fotos.has(f))) bloqueia(`capa.fotos.${i}`, 'capa.fotos', 'Uma das fotografias da capa já não está na biblioteca: tire-a ou escolha outra.');
+      if (!nomeDeFotoValido(f) || (fotos && !fotos.has(f))) bloqueia(`capa.fotos.${i}`, 'capa.fotos', 'Uma das fotografias da capa já não está na biblioteca: tira-a ou escolhe outra.');
     });
   }
   /* A palavra sublinhada (o traço laranja) tem de estar no título, tal e qual. */
@@ -649,19 +649,19 @@ export function problemasDoInicio(valor, { fotos = null, artigos = null } = {}) 
   /* As mais pedidas: de uma a quatro peças publicadas. Uma escondida ou apagada não aparece. */
   const ps = h.destaques.pecas;
   const [minD, maxD] = LIMITES_INICIO.destaques;
-  if (!Array.isArray(ps) || ps.length < minD) avisa('destaques.pecas:vazia', 'destaques.pecas', 'Escolha pelo menos uma peça para «As mais pedidas»: sem nenhuma, a secção sai da página inicial.', { lembrete: true });
+  if (!Array.isArray(ps) || ps.length < minD) avisa('destaques.pecas:vazia', 'destaques.pecas', 'Escolhe pelo menos uma peça para «As mais pedidas»: sem nenhuma, a secção sai da página inicial.', { lembrete: true });
   else {
     if (ps.length > maxD) avisa('destaques.pecas:muitas', 'destaques.pecas', `«As mais pedidas» tem ${ps.length} peças; o máximo é ${maxD}.`);
     const vistas = new Set();
     ps.forEach((s, i) => {
       if (vistas.has(s)) avisa(`destaques.pecas.${i}:repetida`, 'destaques.pecas', 'Há uma peça duas vezes em «As mais pedidas».');
       vistas.add(s);
-      if (typeof s !== 'string' || (Array.isArray(artigos) && !artigos.includes(s))) avisa(`destaques.pecas.${i}`, 'destaques.pecas', 'Uma das peças de «As mais pedidas» não existe ou está escondida do site: não aparece. Escolha outra.', { lembrete: true });
+      if (typeof s !== 'string' || (Array.isArray(artigos) && !artigos.includes(s))) avisa(`destaques.pecas.${i}`, 'destaques.pecas', 'Uma das peças de «As mais pedidas» não existe ou está escondida do site: não aparece. Escolhe outra.', { lembrete: true });
     });
   }
   /* Quem faz: a fotografia da Joana (sem ela, a secção fica só com o texto). */
   const qf = h.quem.foto;
-  if (!vazio(qf) && (!nomeDeFotoValido(qf) || (fotos && !fotos.has(qf)))) bloqueia('quem.foto', 'quem.foto', 'A fotografia de «Quem faz» já não está na biblioteca: escolha outra.');
+  if (!vazio(qf) && (!nomeDeFotoValido(qf) || (fotos && !fotos.has(qf)))) bloqueia('quem.foto', 'quem.foto', 'A fotografia de «Quem faz» já não está na biblioteca: escolhe outra.');
   return out;
 }
 
@@ -684,7 +684,7 @@ export function problemasDasFotos(valor, ficheirosFotos = null) {
   for (const [nome, f] of Object.entries(l.obj)) {
     if (!nomeDeFotoValido(nome)) { bloqueia(`${nome.slice(0, 60)}:nome`, nome, `«${nome.slice(0, 60)}» não é um nome de fotografia válido. Só o Renato o pode corrigir.`); continue; }
     if (!eObjecto(f)) { bloqueia(`${nome}:forma`, nome, `A fotografia «${nome}» não tem a forma certa.`); continue; }
-    if (!temTexto(f.alt)) bloqueia(`${nome}:alt`, `${nome}.alt`, 'Uma fotografia não tem descrição (o que um leitor de ecrã diz): escreva-a.', { foto: nome });
+    if (!temTexto(f.alt)) bloqueia(`${nome}:alt`, `${nome}.alt`, 'Uma fotografia não tem descrição (o que um leitor de ecrã diz).', { foto: nome });
     else {
       if (f.alt.length > TAMANHOS.alt) avisa(`${nome}:alt:tamanho`, `${nome}.alt`, `A descrição de uma fotografia tem mais de ${TAMANHOS.alt} caracteres.`, { foto: nome });
       if (RE_CONTROLO_LINHA.test(f.alt) || RE_PARTE_A_PAGINA.test(f.alt)) bloqueia(`${nome}:alt:controlo`, `${nome}.alt`, 'A descrição de uma fotografia tem caracteres que não podem ir para o site.', { foto: nome });
@@ -694,7 +694,7 @@ export function problemasDasFotos(valor, ficheirosFotos = null) {
   if (Array.isArray(ficheirosFotos)) {
     for (const n of ficheirosFotos) {
       if (!nomeDeFotoValido(n)) { bloqueia(`${String(n).slice(0, 60)}:nome-do-ficheiro`, undefined, `Há uma fotografia na biblioteca com um nome que o site não aceita («${String(n).slice(0, 60)}»: só minúsculas, algarismos e hífens). Só o Renato a pode corrigir.`, { foto: n }); continue; }
-      if (!tem(l.obj, n)) bloqueia(`${n}:sem-entrada`, n, `A fotografia «${n}» não tem descrição: escreva-a.`, { foto: n });
+      if (!tem(l.obj, n)) bloqueia(`${n}:sem-entrada`, n, `A fotografia «${n}» não tem descrição.`, { foto: n });
     }
   }
   return out;
@@ -744,7 +744,7 @@ export function problemas(dados = {}, opcoes = {}) {
       if (!slugValido(slug) || tipos.has(slug)) { lista.push({ classe: 'bloqueia', chave: `artigo:${slug}:endereco`, ecra, ...base, mensagem: `O nome do ficheiro («${nome}») não é um endereço válido (só minúsculas, algarismos e hífenes, e diferente dos tipos de peça). Só o Renato o pode corrigir.` }); continue; }
       lista.push(...problemasDoArtigo(l.obj, { nome, categorias, fotos, producao: Boolean(opcoes.producao) }));
       const bytes = l.texto !== null ? bytesDe(l.texto) : bytesDe(serializar(l.obj));
-      if (bytes > TECTOS.artigoBytes * TECTOS.aviso) lista.push({ classe: 'avisa', lembrete: true, chave: `artigo:${slug}:tecto`, ecra, ...base, mensagem: `Está a chegar ao limite do painel (${Math.round(bytes / 1024)} de ${TECTOS.artigoBytes / 1024} KB): encurte os textos.` });
+      if (bytes > TECTOS.artigoBytes * TECTOS.aviso) lista.push({ classe: 'avisa', lembrete: true, chave: `artigo:${slug}:tecto`, ecra, ...base, mensagem: `Está a chegar ao limite do painel (${Math.round(bytes / 1024)} de ${TECTOS.artigoBytes / 1024} KB): encurta os textos.` });
     }
   }
   return lista;

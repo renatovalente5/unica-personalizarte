@@ -45,8 +45,8 @@ export function lerConteudo({ producao = false } = {}) {
   // as páginas de texto: as fotografias têm de existir e as palavras que a lei não deixa usar não podem estar lá
   for (const [n, t] of Object.entries(paginas)) {
     const m = t.match(R.RE_ALEGACOES);
-    if (m) erros.push(`Páginas › ${n}: «${m[0]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tire-a.`);
-    for (const f of R.fotosDasPaginas({ [n]: t })) if (!existem.has(f)) erros.push(`Páginas › ${n}: a fotografia «${f}» já não está na biblioteca. Escolha outra.`);
+    if (m) erros.push(`Páginas › ${n}: «${m[0]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tira-a.`);
+    for (const f of R.fotosDasPaginas({ [n]: t })) if (!existem.has(f)) erros.push(`Páginas › ${n}: a fotografia «${f}» já não está na biblioteca. Escolhe outra.`);
   }
   if (erros.length) parar(`A publicação parou: ${erros.length} ${erros.length === 1 ? 'problema' : 'problemas'} no conteúdo.`, erros);
   for (const p of problemas.filter((x) => x.classe !== 'bloqueia')) anotar('warning', `${p.ecra}: ${p.mensagem}`);
