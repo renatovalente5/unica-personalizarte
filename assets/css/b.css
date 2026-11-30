@@ -47,7 +47,7 @@ p { margin: 0; }
 .topo__menu--dir { justify-self: end; margin-right: 56px; }
 .topo__menu a { display: inline-flex; align-items: center; min-height: 44px; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--texto); border-bottom: 1.5px solid transparent; }
 .topo__menu a:hover, .topo__menu a[aria-current="page"] { border-bottom-color: var(--laranja); color: var(--castanho); }
-.topo__marca { grid-column: 2; grid-row: 1; display: block; }
+.topo__marca { grid-column: 2; grid-row: 1; display: flex; align-items: center; min-height: 44px; }
 .topo__menu--esq { grid-column: 1; grid-row: 1; }
 .topo__menu--dir { grid-column: 3; grid-row: 1; }
 .topo__logo { height: 50px; width: auto; }
@@ -60,6 +60,24 @@ p { margin: 0; }
   .topo__abrir { display: inline-flex; }
   .topo__dentro { height: 66px; }
   .topo__logo { height: 40px; }
+}
+/* Ao descer, o cabeçalho encolhe um pouco: site.js liga .topo-pequeno no <html> (com histerese) e .topo-armado só
+   depois de o estado da chegada estar pintado. A barra, o logótipo e o que se prende por baixo dela andam no MESMO
+   relógio (duração e curva). Quem pediu menos movimento fica com o cabeçalho sempre do mesmo tamanho: todas as
+   regras de tamanho estão dentro do no-preference. A caixa do logótipo nunca desce dos 44 px (.topo__marca). */
+@media (prefers-reduced-motion: no-preference) {
+  .topo-armado .topo__dentro, .topo-armado .topo__logo { transition: height .3s cubic-bezier(.2, .8, .2, 1); }
+  .topo-armado .loja__tipos, .topo-armado .ficha__info, .topo-armado .encomendar__info { transition: top .3s cubic-bezier(.2, .8, .2, 1); }
+  .topo-pequeno .topo__dentro { height: 66px; }
+  .topo-pequeno .topo__logo { height: 40px; }
+  .topo-pequeno .loja__tipos, .topo-pequeno .ficha__info, .topo-pequeno .encomendar__info { top: 90px; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 960px) {
+  .topo-pequeno .topo__dentro { height: 56px; }
+  .topo-pequeno .topo__logo { height: 34px; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .topo-pequeno .loja__tipos { top: 56px; }
 }
 
 .gaveta { margin: 0 auto 0 0; height: 100dvh; max-height: none; width: min(380px, 100%); max-width: none; border: 0; padding: 18px var(--lado) 28px; background: var(--fundo); color: var(--texto); display: none; flex-direction: column; gap: 14px; overflow-y: auto; }
@@ -77,23 +95,34 @@ p { margin: 0; }
 .secao__topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 40px; flex-wrap: wrap; margin-bottom: 30px; padding-bottom: 18px; border-bottom: 1px solid var(--linha); }
 .secao__topo p { color: var(--suave); max-width: 44ch; }
 
-/* ——— capa: texto e o vídeo, partida ao meio ——— */
-.capa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100svh - 84px), 760px); }
-.capa__texto { align-self: center; justify-self: end; width: min(100%, calc(var(--max) / 2)); padding: 48px clamp(24px, 5vw, 72px) 48px var(--lado); display: grid; gap: 20px; }
+/* ——— capa: o texto e, ao lado, o vídeo inteiro num quadro (dentro da largura do site, cantos de 4 px como as
+   fotografias). A altura do quadro sai do ecrã (a capa enche o 1.º ecrã até 760 px) e a largura da proporção do
+   vídeo (720×972): vê-se o vídeo todo, sem corte. ——— */
+.capa { --capa-pad: clamp(28px, 6vh, 64px); max-width: var(--max); margin: 0 auto; padding: var(--capa-pad) var(--lado); min-height: min(calc(100svh - 84px), 760px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 6vw, 96px); }
+.capa__texto { display: grid; gap: 20px; max-width: 620px; }
 .capa h1 { max-width: none; font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
 /* o risco laranja do logótipo por baixo de «única» */
 .sublinhado { position: relative; display: inline-block; }
 .sublinhado .curva { position: absolute; left: -3%; bottom: -.14em; width: 106%; height: .3em; color: var(--laranja); }
 .capa__frase { font-size: 1.12rem; color: var(--suave); max-width: 42ch; }
 .capa__botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 6px; }
-.capa__video { position: relative; background: #d9cfc3; overflow: hidden; }
+.capa__video { position: relative; height: clamp(360px, calc(min(100svh - 84px, 760px) - 2 * var(--capa-pad)), 640px); aspect-ratio: 720 / 972; overflow: hidden; border-radius: 4px; background: #d9cfc3; }
 .capa__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* parar o vídeo (site.js mostra o botão; quem pediu menos movimento recebe-o parado) */
+.capa__pausa { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; display: grid; place-items: center; background: rgba(34, 21, 12, .5); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s; }
+.capa__pausa[hidden] { display: none; }
+.capa__pausa::after { content: ''; position: absolute; inset: -2px; }
+.capa__pausa:hover { background: rgba(34, 21, 12, .72); }
+.capa__pausa:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--castanho); }
+.capa__pausa .icone { width: 16px; height: 16px; }
+.capa__pausa[data-parado] .icone--pausa, .capa__pausa:not([data-parado]) .icone--tocar { display: none; }
 @media (max-width: 860px) {
-  .capa { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .capa__texto { justify-self: stretch; width: 100%; padding: 26px var(--lado) 24px; gap: 14px; }
+  .capa { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 26px var(--lado) 0; gap: 24px; }
+  .capa__texto { gap: 14px; max-width: none; }
   .capa h1 { max-width: 14ch; font-size: clamp(2rem, 8.6vw, 2.6rem); }
   .capa__frase { font-size: 1rem; }
-  .capa__video { order: 2; aspect-ratio: 16 / 10; }
+  /* a toda a largura, 4:5 como os quadros de baixo (corta 4 % em cima e em baixo); nunca mais alto que 72 % do ecrã */
+  .capa__video { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 72svh; }
   .capa__botoes .botao--principal { flex: 1 1 auto; }
 }
 

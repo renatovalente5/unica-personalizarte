@@ -1,6 +1,7 @@
 // Proposta B «Ateliê»: o linho como fundo, o castanho do logótipo nas letras, o laranja só no acento. Mona Sans
-// (larga nos títulos, normal no texto). Logótipo ao centro com o menu dos dois lados; capa partida ao meio com o
-// vídeo verdadeiro da máquina a bordar; tipos de peça em quatro quadros largos; loja com a coluna dos tipos;
+// (larga nos títulos, normal no texto). Logótipo ao centro com o menu dos dois lados (o cabeçalho encolhe um pouco
+// ao descer); capa com o texto e, ao lado, o vídeo verdadeiro da máquina a bordar, inteiro, num quadro (30 nov
+// 2026; antes ocupava a metade direita do ecrã, cortado); tipos de peça em quatro quadros largos; loja com a coluna dos tipos;
 // ficha com as fotografias umas por baixo das outras e as escolhas em listas; botões rectos.
 import { MARCA, INICIO, ANO, esc, url, asset, foto, logotipo, icone, curva, preco, categorias, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, instagramUrl } from './util.mjs';
 import { ENCOMENDAR, SOBRE, CONTACTOS, ERRO, canalHtml, livro, identificacao } from './conteudo.mjs';
@@ -81,8 +82,9 @@ function inicio() {
       <a class="botao botao--texto" href="${url('/como-encomendar/')}"><span>Como encomendar</span></a>
     </div>
   </div>
-  <div class="capa__video">
+  <div class="capa__video" data-capa-video>
     <video autoplay muted loop playsinline preload="metadata" poster="${asset('/assets/video/maquina.webp')}" aria-label="A máquina da Única a bordar o retrato de um dálmata"><source src="${asset('/assets/video/maquina.mp4')}" type="video/mp4"></video>
+    <button class="capa__pausa" type="button" data-capa-pausa aria-label="Pausar o vídeo" hidden>${icone('pausa', 'icone icone--pausa')}${icone('tocar', 'icone icone--tocar')}</button>
   </div>
 </section>
 

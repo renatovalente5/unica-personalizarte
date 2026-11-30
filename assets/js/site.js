@@ -272,5 +272,47 @@
     noFim();
   }
 
+  // ——— o cabeçalho encolhe um pouco ao descer: depois dos 120 px, e só volta abaixo dos 40 (a banda, 80 px, é maior
+  // do que a altura que ele devolve à página, 18 px: no fim de uma página curta nunca fica a pulsar). Decide também ao
+  // chegar (recarregar repõe a posição sem «scroll») e só anima depois de esse estado estar pintado ———
+  if ($('.topo')) {
+    let pequeno = false;
+    const decidir = () => {
+      const p = pequeno ? scrollY > 40 : scrollY > 120;
+      if (p !== pequeno) H.classList.toggle('topo-pequeno', (pequeno = p));
+    };
+    decidir();
+    addEventListener('scroll', decidir, { passive: true });
+    document.addEventListener('visibilitychange', decidir);
+    addEventListener('pageshow', () => {
+      decidir();
+      requestAnimationFrame(() => requestAnimationFrame(() => H.classList.add('topo-armado')));
+    });
+  }
+
+  // ——— o vídeo da capa: um botão para o parar (quem pediu menos movimento recebe-o parado); fora do ecrã pára
+  // sozinho e volta ao regressar, a não ser que alguém o tenha parado ———
+  const capa = $('[data-capa-video]');
+  if (capa) {
+    const v = $('video', capa);
+    const b = $('[data-capa-pausa]', capa);
+    let parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let aVista = true;
+    const marcar = () => {
+      b.toggleAttribute('data-parado', parado);
+      b.setAttribute('aria-label', parado ? 'Reproduzir o vídeo' : 'Pausar o vídeo');
+    };
+    const aplicar = () => {
+      if (parado || !aVista) v.pause();
+      // o iPhone em poupança de bateria recusa o arranque: fica parado, e o botão passa a «Reproduzir»
+      else v.play()?.catch((e) => { if (e?.name === 'NotAllowedError') { parado = true; marcar(); } });
+      marcar();
+    };
+    b.hidden = false;
+    b.addEventListener('click', () => { parado = !parado; aplicar(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { aVista = e.isIntersecting; aplicar(); }).observe(capa);
+    aplicar();
+  }
+
   contar();
 })();

@@ -153,6 +153,8 @@ const ICONES = {
   agulha: `<path d="M19.5 4.5L6 18" ${t}/><path d="M17.2 5.6l1.2 1.2" ${t}/><path d="M6 18c-1.5 1.5-3 .5-2.2-.8.9-1.5 3.6-1 5.2-3.2 1.3-1.8.2-4.2-1.8-3.5" ${t}/>`,
   camera: `<path d="M4 8.5h3l1.5-2h7l1.5 2h3v10H4z" ${t}/><circle cx="12" cy="13.3" r="3.3" ${t}/>`,
   pata: '<g fill="currentColor"><ellipse cx="8" cy="8.2" rx="1.7" ry="2.2"/><ellipse cx="16" cy="8.2" rx="1.7" ry="2.2"/><ellipse cx="4.8" cy="12.6" rx="1.6" ry="2"/><ellipse cx="19.2" cy="12.6" rx="1.6" ry="2"/><path d="M12 11.5c2.6 0 5.2 3.4 5.2 5.6 0 1.8-1.4 2.6-2.9 2.6-1 0-1.5-.5-2.3-.5s-1.3.5-2.3.5c-1.5 0-2.9-.8-2.9-2.6 0-2.2 2.6-5.6 5.2-5.6z"/></g>',
+  pausa: '<rect x="7" y="5.5" width="3.4" height="13" rx="1.1" fill="currentColor"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.1" fill="currentColor"/>',
+  tocar: '<path d="M8 6.3v11.4c0 .9 1 1.4 1.7.9l8.6-5.7c.6-.4.6-1.3 0-1.7L9.7 5.4C9 4.9 8 5.4 8 6.3z" fill="currentColor"/>',
   presente: `<rect x="4" y="9" width="16" height="11" rx="1.5" ${t}/><path d="M3.5 9h17M12 9v11M12 9c-1.2-2.8-4.6-3.6-5.4-1.8C6 8.7 8.4 9 12 9zm0 0c1.2-2.8 4.6-3.6 5.4-1.8.6 1.5-1.8 1.8-5.4 1.8z" ${t}/>`,
 };
 export const icone = (nome, classe = 'icone') => `<svg class="${classe}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">${ICONES[nome]}</svg>`;
