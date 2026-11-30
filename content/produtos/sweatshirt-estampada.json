@@ -6,7 +6,7 @@
     "natal-gravidas-q"
   ],
   "resumo": "A sweatshirt que imaginaste, exatamente ao teu gosto. Ou uma da coleção de Natal.",
-  "preco": 28,
+  "preco": 22,
   "desde": true,
   "orcamento": false,
   "opcoes": [
@@ -24,6 +24,23 @@
         },
         {
           "nome": "Natal — Grávidas"
+        }
+      ]
+    },
+    {
+      "nome": "Modelo",
+      "valores": [
+        {
+          "nome": "Normal, só à frente (22 €)"
+        },
+        {
+          "nome": "Normal, frente e costas (25 €)"
+        },
+        {
+          "nome": "Oversize, só à frente (30 €)"
+        },
+        {
+          "nome": "Oversize, frente e costas (33 €)"
         }
       ]
     },

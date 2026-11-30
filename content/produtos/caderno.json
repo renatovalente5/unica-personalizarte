@@ -4,8 +4,8 @@
     "caderno"
   ],
   "resumo": "Com a fotografia e o nome na capa.",
-  "preco": null,
-  "desde": false,
+  "preco": 8,
+  "desde": true,
   "orcamento": false,
   "opcoes": [
     {

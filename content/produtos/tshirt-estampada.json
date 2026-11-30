@@ -5,10 +5,21 @@
     "tshirt-burtons"
   ],
   "resumo": "A tua banda, série, filme ou ideia, estampada a cores. Também para grupos e despedidas.",
-  "preco": 18,
+  "preco": 12.5,
   "desde": true,
   "orcamento": false,
   "opcoes": [
+    {
+      "nome": "Estampado",
+      "valores": [
+        {
+          "nome": "Só à frente (12,50 €)"
+        },
+        {
+          "nome": "Frente e costas (15 €)"
+        }
+      ]
+    },
     {
       "nome": "Tamanho",
       "valores": [

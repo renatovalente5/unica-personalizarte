@@ -8,24 +8,24 @@
     "caneca-colher"
   ],
   "resumo": "A fotografia de quem mais gostas numa caneca, com o nome.",
-  "preco": null,
-  "desde": false,
+  "preco": 10.5,
+  "desde": true,
   "orcamento": false,
   "opcoes": [
     {
       "nome": "Modelo",
       "valores": [
         {
-          "nome": "Clássica"
+          "nome": "Clássica (10,50 €)"
         },
         {
-          "nome": "Com base de cortiça"
+          "nome": "Com base de cortiça (12,50 €)"
         },
         {
-          "nome": "Com pega de madeira"
+          "nome": "Com pega de bambu (12,50 €)"
         },
         {
-          "nome": "Kit caneca e colher"
+          "nome": "Com colher (12,50 €)"
         }
       ]
     },

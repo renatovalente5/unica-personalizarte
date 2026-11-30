@@ -1,12 +1,11 @@
 {
   "nome": "Tote bag e bandana",
   "fotos": [
-    "bandana-charlie",
     "tote-bandana"
   ],
   "resumo": "Com estampados ilustrativos ou realistas dos teus patudos.",
-  "preco": null,
-  "desde": false,
+  "preco": 10,
+  "desde": true,
   "orcamento": false,
   "opcoes": [
     {

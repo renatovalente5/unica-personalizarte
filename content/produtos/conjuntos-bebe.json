@@ -1,6 +1,7 @@
 {
   "nome": "Babygrow e conjuntos de bebé",
   "fotos": [
+    "bebe-ines",
     "bebe-babygrow",
     "bebe-babygrow-rosa",
     "bebe-aura",
@@ -9,7 +10,7 @@
   "resumo": "Para o nascimento ou as primeiras semanas, com o nome do bebé bordado.",
   "preco": null,
   "desde": false,
-  "orcamento": false,
+  "orcamento": true,
   "opcoes": [
     {
       "nome": "Peça",

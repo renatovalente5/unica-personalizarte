@@ -164,7 +164,7 @@
     "foco": "50% 50%"
   },
   "caneca-pega": {
-    "alt": "Caneca com pega de madeira e o retrato de uma gata com o nome «Luna»",
+    "alt": "Caneca com pega de bambu e o retrato de uma gata com o nome «Luna»",
     "foco": "50% 50%"
   },
   "caneca-classica": {
@@ -249,6 +249,10 @@
   },
   "joana-rosto": {
     "alt": "A Joana, a artesã da Única",
+    "foco": "50% 50%"
+  },
+  "bebe-ines": {
+    "alt": "Conjunto de bebé cor-de-rosa com «Inês» bordado: manta, fralda, babete e mola da chupeta",
     "foco": "50% 50%"
   }
 }

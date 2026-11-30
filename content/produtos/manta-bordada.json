@@ -6,7 +6,7 @@
   "resumo": "Para o conforto do sofá, com nomes, desenhos ou a família inteira bordada.",
   "preco": null,
   "desde": false,
-  "orcamento": false,
+  "orcamento": true,
   "opcoes": [
     {
       "nome": "O que queres",

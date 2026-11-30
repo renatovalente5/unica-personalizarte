@@ -8,7 +8,7 @@
   "resumo": "O emblema do teu clube, da tua turma ou da tua equipa, numa peça ou para coser.",
   "preco": null,
   "desde": false,
-  "orcamento": false,
+  "orcamento": true,
   "opcoes": [
     {
       "nome": "Peça",

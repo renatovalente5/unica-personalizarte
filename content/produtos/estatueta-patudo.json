@@ -4,9 +4,9 @@
     "estatueta-patudo",
     "joana-3d"
   ],
-  "resumo": "Impressa em 3D a partir das tuas fotografias e pintada à mão. Para decorar ou como porta-chaves.",
-  "preco": null,
-  "desde": false,
+  "resumo": "Impressa em 3D a partir das tuas fotografias e pintada à mão, com 6 a 8 cm e base. Para decorar ou como porta-chaves.",
+  "preco": 15,
+  "desde": true,
   "orcamento": false,
   "opcoes": [
     {

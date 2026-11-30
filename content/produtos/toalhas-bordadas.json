@@ -9,7 +9,7 @@
   "resumo": "Com o nome, a inicial ou um desenho, em quatro tamanhos.",
   "preco": null,
   "desde": false,
-  "orcamento": false,
+  "orcamento": true,
   "opcoes": [
     {
       "nome": "Tamanho",

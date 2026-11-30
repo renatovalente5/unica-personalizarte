@@ -42,6 +42,17 @@
       "ajuda": "Se não souberes, mostramos-te as duas versões para escolheres."
     },
     {
+      "nome": "Tamanho do bordado",
+      "valores": [
+        {
+          "nome": "Pequeno (25 €)"
+        },
+        {
+          "nome": "Grande (35 €)"
+        }
+      ]
+    },
+    {
       "nome": "Tamanho",
       "valores": [
         {

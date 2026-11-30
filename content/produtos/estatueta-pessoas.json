@@ -3,22 +3,34 @@
   "fotos": [
     "estatueta-pessoas"
   ],
-  "resumo": "Transforma-te numa versão mini: do modelo 3D à peça final, pintada à mão.",
-  "preco": null,
-  "desde": false,
+  "resumo": "Tu e quem quiseres, em versão mini: impressas em 3D e pintadas à mão, com cerca de 10 cm e base.",
+  "preco": 25,
+  "desde": true,
   "orcamento": false,
   "opcoes": [
     {
-      "nome": "Quantas pessoas",
+      "nome": "Quem entra",
       "valores": [
         {
-          "nome": "1"
+          "nome": "1 pessoa (25 €)"
         },
         {
-          "nome": "2"
+          "nome": "2 pessoas (45 €)"
         },
         {
-          "nome": "3 ou mais"
+          "nome": "1 pessoa e 1 animal (40 €)"
+        },
+        {
+          "nome": "1 pessoa e 2 animais (50 €)"
+        },
+        {
+          "nome": "2 pessoas e 1 animal (55 €)"
+        },
+        {
+          "nome": "2 pessoas e 2 animais (65 €)"
+        },
+        {
+          "nome": "Outra combinação"
         }
       ]
     }

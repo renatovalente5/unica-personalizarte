@@ -8,7 +8,7 @@
   "resumo": "Em algodão, com o nome do bebé bordado. Para usar ou para oferecer.",
   "preco": null,
   "desde": false,
-  "orcamento": false,
+  "orcamento": true,
   "opcoes": [
     {
       "nome": "Peça",

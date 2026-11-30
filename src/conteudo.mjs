@@ -37,7 +37,8 @@ export const LINHAS_DA_FICHA = [
 const como = lerPagina(PAGINAS['como-encomendar']);
 const portes = temTexto(P.portes) ? esc(P.portes.trim()) : porConfirmar('portes');
 const entregas = [];
-if (temTexto(P.envio)) entregas.push({ icone: 'carrinha', t: 'Pelos CTT', d: `${esc(P.envio.trim())} ${portes}` });
+// os portes com o rótulo (o painel pede-os curtos, como nos termos: «3,50 € em Portugal continental»)
+if (temTexto(P.envio)) entregas.push({ icone: 'carrinha', t: 'Pelos CTT', d: `${esc(P.envio.trim())} Portes: ${portes}${temTexto(P.portes) ? '.' : ''}` });
 if (temTexto(P.maos)) entregas.push({ icone: 'maos', t: 'Em mãos', d: esc(P.maos.trim()) });
 export const ENCOMENDAR = {
   titulo: como.cabeca.titulo || 'Como encomendar',

@@ -8,7 +8,7 @@
   "resumo": "Macia, com o nome do bebé e um desenho delicado. Chega embalada para oferecer.",
   "preco": null,
   "desde": false,
-  "orcamento": false,
+  "orcamento": true,
   "opcoes": [
     {
       "nome": "Cor",
