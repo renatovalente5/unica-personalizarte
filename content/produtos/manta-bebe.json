@@ -3,6 +3,7 @@
   "fotos": [
     "bebe-manta-leonor",
     "bebe-manta-gabriel",
+    "bebe-mantas-macias",
     "bebe-mantas"
   ],
   "resumo": "Macia, com o nome do bebé e um desenho delicado. Chega embalada para oferecer.",
@@ -34,7 +35,7 @@
     }
   ],
   "composicao": "",
-  "categoria": "bordados",
+  "categoria": "bebe",
   "publicado": true,
-  "ordem": 70
+  "ordem": 10
 }

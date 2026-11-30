@@ -2,25 +2,40 @@
   {
     "slug": "bordados",
     "nome": "Bordados",
-    "resumo": "Retratos, nomes e frases bordados em sweatshirts, hoodies, t-shirts, toalhas, mantas e peças de bebé.",
-    "foto": "bastidor-cao"
+    "lema": "Vestir memórias",
+    "resumo": "Retratos bordados de pessoas e animais, nomes, ilustrações e outros motivos.",
+    "foto": "sweat-eternity"
   },
   {
     "slug": "estampados",
     "nome": "Estampados",
-    "resumo": "Estampagem DTF: cores sem limites para fotografias e ilustrações, a alternativa mais económica ao bordado.",
-    "foto": "tote-bandana"
+    "lema": "Personalização que te representa",
+    "resumo": "Peças personalizadas por estampagem, com fotografias, ilustrações, frases, desenhos e outros elementos gráficos.",
+    "foto": "sweat-riqueza"
+  },
+  {
+    "slug": "tote-bags",
+    "nome": "Tote bags",
+    "resumo": "Estampadas ou bordadas, com o teu patudo, quem mais gostas ou a tua ideia.",
+    "foto": "tote-verde"
+  },
+  {
+    "slug": "bebe",
+    "nome": "Bebé",
+    "resumo": "Mantas, babetes, fraldas, prende-chuchas e a primeira roupinha, com o nome do bebé bordado.",
+    "foto": "bebe-aura"
   },
   {
     "slug": "utilidades",
     "nome": "Utilidades",
-    "resumo": "A fotografia de quem mais gostas impressa em UV, em canecas, garrafas, velas, cadernos e mais.",
-    "foto": "caneca-nico"
+    "lema": "Histórias no quotidiano",
+    "resumo": "Canecas, garrafas, placas decorativas e outros objetos personalizados para oferecer ou tornar o nosso dia a dia mais especial.",
+    "foto": "caneca-pega"
   },
   {
     "slug": "retrato-3d",
-    "nome": "Retrato 3D",
-    "resumo": "Mini estatuetas impressas em 3D a partir das tuas fotografias e pintadas à mão.",
+    "nome": "Retratos 3D",
+    "resumo": "Transformamos a tua fotografia numa impressão tridimensional personalizada. Seja um retrato teu, da tua família, de alguém especial ou do teu companheiro de quatro patas, damos uma nova dimensão às tuas memórias, criando uma peça única.",
     "foto": "estatueta-patudo"
   }
 ]

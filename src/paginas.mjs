@@ -13,7 +13,7 @@ export function listaDePaginas(v) {
   L.push({ id: 'inicio', caminho: '/', inicio: true, titulo: MARCA.nomeLongo, corpo: v.inicio(), ld: ldInicio() });
   L.push({
     id: 'pecas', caminho: '/pecas/', titulo: 'Peças', corpo: v.pecas(null),
-    descricao: 'Sweatshirts, hoodies e t-shirts bordadas ou estampadas, peças de bebé, toalhas, canecas com fotografia e mini estatuetas 3D. Pedidos pelo WhatsApp.',
+    descricao: 'Sweatshirts, hoodies e t-shirts com retrato bordado ou estampadas, tote bags, peças de bebé, canecas com fotografia e retratos 3D. Pedidos pelo WhatsApp.',
     ld: [migalhasLd([['Início', '/'], ['Peças', '/pecas/']])],
   });
   for (const c of categorias) {

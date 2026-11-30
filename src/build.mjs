@@ -79,6 +79,22 @@ for (const p of pecas) {
     writeFileSync(join(pasta, 'index.html'), reencaminhar(`${CFG.base}/pecas/${p.categoria}/${p.id}/`));
   }
 }
+// as peças que se juntaram noutra a 30 nov 2026 (o pedido da Joana): o endereço antigo, em qualquer tipo, leva à de
+// agora (só enquanto não houver outra vez uma peça com esse nome)
+const JUNTAS = {
+  'hoodie-bordado': 'sweatshirt-bordada',
+  'toalhas-bordadas': 'outras-pecas', 'manta-bordada': 'outras-pecas', 'clubes-emblemas': 'outras-pecas', empresas: 'outras-pecas',
+  'tote-bandana': 'tote-estampada',
+};
+for (const [antiga, nova] of Object.entries(JUNTAS)) {
+  const p = pecas.find((x) => x.id === nova);
+  if (!p || pecas.some((x) => x.id === antiga)) continue;
+  for (const c of categorias) {
+    const pasta = join(saida, 'pecas', c.id, antiga);
+    mkdirSync(pasta, { recursive: true });
+    writeFileSync(join(pasta, 'index.html'), reencaminhar(`${CFG.base}/pecas/${p.categoria}/${p.id}/`));
+  }
+}
 function reencaminhar(destino) {
   return `<!doctype html><html lang="pt-PT"><meta charset="utf-8"><title>ÚNICA Personalizarte</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"><link rel="canonical" href="${CFG.site}${destino}"><p><a href="${destino}">Continuar</a></p></html>\n`;
 }

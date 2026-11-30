@@ -57,6 +57,7 @@ export const ENCOMENDAR = {
 
 // ——— Sobre (content/paginas/sobre.md) ———
 const sobre = lerPagina(PAGINAS.sobre);
+const sobreParagrafos = sobre.intro.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
 export const SOBRE = {
   titulo: sobre.cabeca.titulo,
   linha: sobre.cabeca.subtitulo || '',
@@ -64,7 +65,9 @@ export const SOBRE = {
   foto: sobre.cabeca.foto || '',
   fotos: listaDeFotos(sobre.cabeca.fotos).slice(0, 3),
   textoHtml: [paragrafos(sobre.intro, md), ...sobre.seccoes.map((s) => `<h2>${emLinha(s.titulo, md)}</h2>\n${paragrafos(s.texto, md)}`)].join('\n'),
-  textoSimples: sobre.intro.split(/\n{2,}/)[0] || '',
+  textoSimples: sobreParagrafos[0] || '',
+  // o começo do texto (os dois primeiros parágrafos), na secção «Sobre mim e a ÚNICA» da página inicial
+  comecoHtml: paragrafos(sobreParagrafos.slice(0, 2).join('\n\n'), md),
 };
 
 // ——— Contactos ———
@@ -78,9 +81,10 @@ export const CONTACTOS = {
   canais,
   exposicao: esc(MARCA.exposicao),
 };
+// o email, se não couber, parte a seguir ao «@» (e não a meio de uma palavra)
 export const canalHtml = (c, classe) => `<a class="${classe}" href="${esc(c.href)}"${c.externo ? ' rel="noopener" target="_blank"' : ''}>
   <span class="${classe}__icone">${icone(c.icone)}</span>
-  <span class="${classe}__texto"><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span></span>
+  <span class="${classe}__texto"><strong>${esc(c.t)}</strong><span>${c.icone === 'email' ? esc(c.d).replace('@', '@<wbr>') : esc(c.d)}</span></span>
   ${icone('seta', `icone ${classe}__seta`)}
 </a>`;
 

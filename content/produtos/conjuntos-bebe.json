@@ -1,13 +1,15 @@
 {
-  "nome": "Babygrow e conjuntos de bebé",
+  "nome": "Conjunto da primeira roupinha",
   "fotos": [
-    "bebe-ines",
-    "bebe-babygrow",
-    "bebe-babygrow-rosa",
+    "bebe-primeira-roupinha",
+    "bebe-lazaro",
     "bebe-aura",
-    "bebe-lazaro"
+    "bebe-kit-caixa",
+    "bebe-bodies",
+    "bebe-babygrow-rosa",
+    "bebe-babygrow"
   ],
-  "resumo": "Para o nascimento ou as primeiras semanas, com o nome do bebé bordado.",
+  "resumo": "A primeira roupinha do bebé, com o nome bordado. Também em kit de maternidade, com manta, babete e fralda.",
   "preco": null,
   "desde": false,
   "orcamento": true,
@@ -16,16 +18,16 @@
       "nome": "Peça",
       "valores": [
         {
+          "nome": "Conjunto da primeira roupinha"
+        },
+        {
+          "nome": "Kit de maternidade"
+        },
+        {
+          "nome": "Body"
+        },
+        {
           "nome": "Babygrow"
-        },
-        {
-          "nome": "Body e calças"
-        },
-        {
-          "nome": "Conjunto com manta"
-        },
-        {
-          "nome": "Kit maternidade"
         }
       ]
     },
@@ -62,7 +64,7 @@
     }
   ],
   "composicao": "",
-  "categoria": "bordados",
+  "categoria": "bebe",
   "publicado": true,
-  "ordem": 60
+  "ordem": 20
 }

@@ -1,5 +1,5 @@
 {
-  "nome": "T-shirt bordada",
+  "nome": "T-shirt com retrato bordado",
   "fotos": [
     "tshirt-retrato",
     "tshirt-maquina"
@@ -42,7 +42,7 @@
       "ajuda": "Se não souberes, mostramos-te as duas versões para escolheres."
     },
     {
-      "nome": "Tamanho do bordado",
+      "nome": "Retrato bordado",
       "valores": [
         {
           "nome": "Pequeno (25 €)"
@@ -89,5 +89,5 @@
   "composicao": "",
   "categoria": "bordados",
   "publicado": true,
-  "ordem": 30
+  "ordem": 20
 }

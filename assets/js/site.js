@@ -290,14 +290,54 @@
     });
   }
 
-  // ——— o vídeo da capa (sem botão: o Renato não o quis, 30 nov 2026): quem pediu menos movimento fica com o 1.º
-  // fotograma (o pause() cancela o autoplay); fora do ecrã pára sozinho e volta ao regressar ———
-  const video = $('[data-capa-video] video');
-  if (video) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) video.pause();
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play()?.catch(() => {}); else video.pause(); }).observe(video);
+  const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ——— a capa: as fotografias das peças, umas a seguir às outras (a Joana pediu-as no lugar do vídeo, 30 nov 2026).
+  // Só a 1.ª vem com a página; cada uma das outras carrega um pouco antes da sua vez (a do lado do servidor traz
+  // data-src/data-srcset). Sem botões por cima (como no vídeo). Quem pediu menos movimento fica com a 1.ª; fora do
+  // ecrã, ou com o separador escondido, pára ———
+  const capa = $('[data-capa-fotos]');
+  if (capa && !menosMovimento) {
+    const slides = $$('.capa__foto', capa);
+    const carregar = (s) => {
+      const img = $('img', s);
+      if (img && img.dataset.srcset) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.srcset; delete img.dataset.src; }
+      return img;
+    };
+    const pronta = (img) => !img || (img.complete && img.naturalWidth > 0);
+    let i = 0;
+    let relogio = null;
+    let visivel = true;
+    const MOSTRA = 4200;
+    const passar = () => {
+      const seguinte = (i + 1) % slides.length;
+      const img = carregar(slides[seguinte]);
+      // se a seguinte ainda não chegou, espera por ela (nunca se mostra um quadro vazio)
+      if (!pronta(img)) { img.addEventListener('load', () => { if (relogio) { clearTimeout(relogio); relogio = setTimeout(passar, 400); } }, { once: true }); relogio = setTimeout(passar, 1500); return; }
+      const antes = slides[i];
+      antes.classList.remove('esta');
+      antes.classList.add('saiu');
+      slides[seguinte].classList.add('esta');
+      setTimeout(() => antes.classList.remove('saiu'), 1300);
+      i = seguinte;
+      carregar(slides[(i + 1) % slides.length]);
+      relogio = setTimeout(passar, MOSTRA);
+    };
+    const andar = () => { if (!relogio && visivel && !document.hidden && slides.length > 1) relogio = setTimeout(passar, MOSTRA); };
+    const parar = () => { clearTimeout(relogio); relogio = null; };
+    if (slides.length > 1) {
+      addEventListener('load', () => { carregar(slides[1]); andar(); }, { once: true });
+      if (document.readyState === 'complete') { carregar(slides[1]); andar(); }
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) andar(); else parar(); }).observe(capa);
+      document.addEventListener('visibilitychange', () => (document.hidden ? parar() : andar()));
     }
+  }
+
+  // ——— o vídeo do processo (a máquina a bordar), sem botão: só carrega e anda quando está à vista; quem pediu menos
+  // movimento fica com o 1.º fotograma ———
+  const video = $('[data-video] video');
+  if (video && !menosMovimento && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play()?.catch(() => {}); else video.pause(); }, { rootMargin: '200px 0px' }).observe(video);
   }
 
   contar();

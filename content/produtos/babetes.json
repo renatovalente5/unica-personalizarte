@@ -1,11 +1,14 @@
 {
-  "nome": "Babetes e fraldas",
+  "nome": "Babetes, fraldas e prende-chuchas",
   "fotos": [
+    "bebe-ines",
+    "bebe-fralda-babete",
+    "bebe-prende-chucha",
     "bebe-babetes",
     "bebe-amor",
     "bebe-babetes-2"
   ],
-  "resumo": "Em algodão, com o nome do bebé bordado. Para usar ou para oferecer.",
+  "resumo": "Com o nome do bebé bordado. Para usar ou para oferecer, sozinhos ou em conjunto.",
   "preco": null,
   "desde": false,
   "orcamento": true,
@@ -20,7 +23,10 @@
           "nome": "Fralda"
         },
         {
-          "nome": "Babete e fralda"
+          "nome": "Prende-chucha"
+        },
+        {
+          "nome": "Conjunto (babete, fralda e prende-chucha)"
         }
       ]
     },
@@ -31,7 +37,7 @@
     }
   ],
   "composicao": "",
-  "categoria": "bordados",
+  "categoria": "bebe",
   "publicado": true,
-  "ordem": 80
+  "ordem": 30
 }

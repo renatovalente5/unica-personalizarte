@@ -1,0 +1,51 @@
+{
+  "nome": "Outras peças",
+  "fotos": [
+    "toalha-marlene",
+    "manta-avo",
+    "emblema",
+    "toalha-eira",
+    "clube-porto",
+    "toalha-faisca",
+    "toalha-casa-eira",
+    "clube-sporting"
+  ],
+  "resumo": "Toalhas, roupões, mantas, emblemas e peças para empresas, bordados por encomenda.",
+  "preco": null,
+  "desde": false,
+  "orcamento": true,
+  "opcoes": [
+    {
+      "nome": "Peça",
+      "valores": [
+        {
+          "nome": "Toalha"
+        },
+        {
+          "nome": "Roupão"
+        },
+        {
+          "nome": "Manta"
+        },
+        {
+          "nome": "Emblema ou clube"
+        },
+        {
+          "nome": "Para empresas e alojamentos"
+        },
+        {
+          "nome": "Outra"
+        }
+      ]
+    },
+    {
+      "nome": "Nome, frase ou ideia",
+      "tipo": "texto",
+      "exemplo": "Marlene"
+    }
+  ],
+  "composicao": "",
+  "categoria": "bordados",
+  "publicado": true,
+  "ordem": 90
+}

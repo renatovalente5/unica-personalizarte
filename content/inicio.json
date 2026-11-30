@@ -1,21 +1,41 @@
 {
   "capa": {
-    "etiqueta": "Ateliê em Vila do Conde",
-    "titulo": "A tua fotografia, numa peça única",
-    "sublinhado": "única",
-    "texto": "Retratos dos teus patudos e da tua família, bordados ou estampados no ateliê."
+    "etiqueta": "ÚNICA Personalizarte",
+    "titulo": "Fotografias que ganham vida. Ideias que ganham forma.",
+    "sublinhado": "vida",
+    "texto": "Transformamos fotografias, memórias, sentimentos e ideias em peças personalizadas que contam histórias. Da roupa aos objetos do quotidiano, damos forma àquilo que é único para ti.",
+    "botao": "Descobre as nossas criações",
+    "fotos": [
+      "sweat-tote-cao",
+      "caneca-jack",
+      "bebe-ines",
+      "tote-jack",
+      "tshirt-misfits",
+      "hoodie-cao",
+      "garrafa",
+      "sweat-bulldog"
+    ]
+  },
+  "processo": {
+    "titulo": "Do desenho ao último ponto",
+    "texto": "Cada peça começa num desenho feito a partir da tua fotografia. Só depois de o aprovares é que ganha forma, com atenção a cada detalhe."
   },
   "destaques": {
     "pecas": [
       "sweatshirt-bordada",
-      "conjuntos-bebe",
-      "hoodie-bordado",
-      "tshirt-estampada"
+      "babetes",
+      "tote-bordada",
+      "caneca"
     ]
   },
   "quem": {
-    "foto": "joana",
-    "frase": "Artesã, apaixonada por bordados e viciada em comprar linhas e desenhar.",
-    "assinatura": "Joana"
+    "foto": "joana"
+  },
+  "ideia": {
+    "titulo": "A tua ideia pode tornar-se realidade.",
+    "frase": "Nem todas as histórias cabem num catálogo.",
+    "texto": "Tens uma fotografia especial, uma ideia diferente ou gostavas de transformar uma memória numa peça personalizada?\n\nNa ÚNICA gosto de dar vida a projetos diferentes. Trabalho com várias técnicas e materiais para encontrar a melhor forma de concretizar aquilo que imaginas.\n\nConta-me a tua ideia e eu ajudo-te a encontrar a melhor forma de a transformar numa criação com identidade.",
+    "botao": "Envia-nos a tua ideia",
+    "nota": "Conta-nos o que imaginas e nós tratamos de encontrar a melhor forma de lhe dar vida."
   }
 }

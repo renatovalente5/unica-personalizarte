@@ -9,7 +9,7 @@
  * nenhum import, nada de node:*, fs, process ou require. Corre tal e qual no browser, num Worker e
  * no Node.
  * (A forma é a das regras dos outros sites do Renato — BE!Creative, Dream Art, Mimices —; o modelo é
- * o da ÚNICA, 29 nov 2026: peças feitas a partir das fotografias dos clientes, em quatro tipos, com
+ * o da ÚNICA, 29 nov 2026: peças feitas a partir das fotografias dos clientes, em seis tipos, com
  * as escolhas de cada peça (listas e campos para escrever); o pedido junta-se no site e segue pelo
  * WhatsApp, e o preço e o desenho combinam-se na conversa.)
  *
@@ -128,8 +128,8 @@ export const TAMANHOS = Object.freeze({
   marca: 60, descricaoSite: 300, assinatura: 100, email: 160, rede: 60, facebookNome: 60, exposicao: 300,
   empresaNome: 160, nif: 20, morada: 200,
   envio: 300, portes: 300, maos: 300, prazo: 400, pagamento: 300,
-  catNome: 30, catResumo: 300,
-  inicioCurto: 60, inicioTitulo: 90, inicioTexto: 300,
+  catNome: 30, catLema: 40, catResumo: 300,
+  inicioCurto: 60, inicioTitulo: 90, inicioTexto: 300, inicioBotao: 40, inicioLongo: 700,
 });
 /* O que o Worker do painel aceita gravar (recusa acima); aqui só se lembra, a partir de 80 %. */
 export const TECTOS = Object.freeze({ artigoBytes: 64 * 1024, siteBytes: 64 * 1024, aviso: 0.8 });
@@ -532,8 +532,10 @@ export function problemasDoSite(d, { producao = false } = {}) {
 /* content/categorias.json                                             */
 /* ------------------------------------------------------------------ */
 
-/* Os quatro tipos de peça (quantos e a ordem são do Renato; o nome, a frase e a fotografia são da
-   Joana). */
+/* Os tipos de peça (quantos e a ordem são do Renato; o nome, o lema, a frase e a fotografia são da
+   Joana). Desde 30 nov 2026 são seis — Bordados, Estampados, Tote bags, Bebé, Utilidades e Retratos
+   3D —, e cada um pode ter um LEMA curto (opcional), por baixo do nome: «Bordados | Vestir memórias»,
+   como a Joana os pediu (o nome identifica a peça, o lema é a parte emocional). */
 export function problemasDasCategorias(valor, { fotos = null } = {}) {
   const ficheiro = FICHEIROS.categorias;
   const out = [];
@@ -555,6 +557,17 @@ export function problemasDasCategorias(valor, { fotos = null } = {}) {
       const m = v.match(RE_ALEGACOES);
       if (m) bloqueia(`${c.slug}.${k}:alegacao`, `${i}.${k}`, `«${rotulo}» do tipo ${c.nome || c.slug}: «${m[0]}» é uma palavra que a lei só deixa usar com prova. Tire-a.`);
     }
+    /* O lema: opcional; quando existe, uma linha curta. */
+    const lema = c.lema;
+    if (!vazio(lema)) {
+      if (typeof lema !== 'string') bloqueia(`${c.slug}.lema:tipo`, `${i}.lema`, `«Lema» do tipo ${c.slug} tem de ser texto.`);
+      else {
+        if (lema.length > TAMANHOS.catLema) avisa(`${c.slug}.lema:tamanho`, `${i}.lema`, `«Lema» do tipo ${c.nome || c.slug} tem mais de ${TAMANHOS.catLema} caracteres.`);
+        if (RE_CONTROLO_LINHA.test(lema) || RE_PARTE_A_PAGINA.test(lema)) bloqueia(`${c.slug}.lema:controlo`, `${i}.lema`, `«Lema» do tipo ${c.nome || c.slug} tem caracteres que não podem ir para o site.`);
+        const m = lema.match(RE_ALEGACOES);
+        if (m) bloqueia(`${c.slug}.lema:alegacao`, `${i}.lema`, `«Lema» do tipo ${c.nome || c.slug}: «${m[0]}» é uma palavra que a lei só deixa usar com prova. Tire-a.`);
+      }
+    }
     if (!nomeDeFotoValido(c.foto) || (fotos && !fotos.has(c.foto))) bloqueia(`${c.slug}.foto`, `${i}.foto`, `A fotografia do tipo ${c.nome || c.slug} não existe na biblioteca: escolha outra.`);
   });
   return out;
@@ -564,18 +577,26 @@ export function problemasDasCategorias(valor, { fotos = null } = {}) {
 /* content/inicio.json                                                 */
 /* ------------------------------------------------------------------ */
 
-/* As secções da página inicial, pela ordem da página (a proposta B «Ateliê», escolhida pelo Renato a
-   29 nov 2026): a CAPA (a etiqueta, o título — o h1 — com a palavra sublinhada pelo traço laranja do
-   logótipo, a frase e o vídeo da máquina, que é fixo), os tipos de peça (de content/categorias.json),
-   AS MAIS PEDIDAS (até quatro peças, escolhidas aqui) e QUEM FAZ (a fotografia da Joana, a frase e a
-   assinatura). Sem passos nem chamada de fecho: o Renato não os quer em site nenhum. */
-export const SECCOES_INICIO = Object.freeze(['capa', 'destaques', 'quem']);
-export const LIMITES_INICIO = Object.freeze({ destaques: [1, 4] });
+/* As secções da página inicial, pela ordem da página — a que a Joana pediu a 30 nov 2026 (e o Renato:
+   «faz tudo o que ela pedir»):
+   · a CAPA: a etiqueta, o título — o h1 — com a palavra sublinhada pelo traço laranja do logótipo, a
+     frase, o texto do botão e as FOTOGRAFIAS que passam umas a seguir às outras (até 12);
+   · os tipos de peça (de content/categorias.json: o nome e o lema);
+   · O PROCESSO: o título e a frase ao lado do vídeo da máquina a bordar (o vídeo é fixo);
+   · AS MAIS PEDIDAS: até quatro peças, escolhidas aqui;
+   · QUEM FAZ: a fotografia da Joana; o título e o texto são o começo da página «Sobre»;
+   · A TUA IDEIA: o título, a frase, o texto, o botão (vai para o WhatsApp) e a nota por baixo;
+   · os contactos (de content/site.json).
+   Sem passos: o Renato não os quer em site nenhum. A «ideia» é a secção que a Joana pediu para quem
+   traz uma ideia que não está no catálogo. */
+export const SECCOES_INICIO = Object.freeze(['capa', 'processo', 'destaques', 'quem', 'ideia']);
+export const LIMITES_INICIO = Object.freeze({ destaques: [1, 4], fotosCapa: [1, 12] });
 
 /* As fotografias que a página inicial usa (para saber se uma se pode apagar). */
 export function fotosDoInicio(h) {
-  if (!eObjecto(h) || !eObjecto(h.quem)) return [];
-  return [h.quem.foto].filter((x) => typeof x === 'string' && x);
+  if (!eObjecto(h)) return [];
+  const capa = eObjecto(h.capa) && Array.isArray(h.capa.fotos) ? h.capa.fotos : [];
+  return [eObjecto(h.quem) ? h.quem.foto : null, ...capa].filter((x) => typeof x === 'string' && x);
 }
 
 /* ctx = { fotos?: Set | null, artigos?: [slug] | null (as peças publicadas) } */
@@ -603,10 +624,25 @@ export function problemasDoInicio(valor, { fotos = null, artigos = null } = {}) 
     if (m) bloqueia(`${caminho}:alegacao`, caminho, `«${m[0]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tire-a.`);
   };
   const textos = [
-    ['capa.etiqueta', TAMANHOS.inicioCurto, false], ['capa.titulo', TAMANHOS.inicioTitulo, true], ['capa.sublinhado', TAMANHOS.inicioCurto, false], ['capa.texto', TAMANHOS.inicioTexto, false],
-    ['quem.frase', TAMANHOS.inicioTexto, true], ['quem.assinatura', TAMANHOS.inicioCurto, false],
+    ['capa.etiqueta', TAMANHOS.inicioCurto, false], ['capa.titulo', TAMANHOS.inicioTitulo, true], ['capa.sublinhado', TAMANHOS.inicioCurto, false], ['capa.texto', TAMANHOS.inicioTexto, false], ['capa.botao', TAMANHOS.inicioBotao, false],
+    ['processo.titulo', TAMANHOS.inicioTitulo, true], ['processo.texto', TAMANHOS.inicioTexto, false],
+    ['ideia.titulo', TAMANHOS.inicioTitulo, true], ['ideia.frase', TAMANHOS.inicioTitulo, false], ['ideia.texto', TAMANHOS.inicioLongo, false], ['ideia.botao', TAMANHOS.inicioBotao, false], ['ideia.nota', TAMANHOS.inicioTexto, false],
   ];
   for (const [c, max, ob] of textos) umTexto(c, max, ob);
+  /* As fotografias da capa: de uma a doze, da biblioteca, sem repetidas (sem nenhuma, a capa fica só
+     com o texto). */
+  const fc = h.capa.fotos;
+  const [minF, maxF] = LIMITES_INICIO.fotosCapa;
+  if (!Array.isArray(fc) || fc.length < minF) avisa('capa.fotos:vazia', 'capa.fotos', 'Escolha pelo menos uma fotografia para a capa: sem nenhuma, a capa fica só com o texto.', { lembrete: true });
+  else {
+    if (fc.length > maxF) avisa('capa.fotos:muitas', 'capa.fotos', `A capa tem ${fc.length} fotografias; o máximo é ${maxF}.`);
+    const vistas = new Set();
+    fc.forEach((f, i) => {
+      if (vistas.has(f)) avisa(`capa.fotos.${i}:repetida`, 'capa.fotos', 'Há uma fotografia duas vezes na capa.');
+      vistas.add(f);
+      if (!nomeDeFotoValido(f) || (fotos && !fotos.has(f))) bloqueia(`capa.fotos.${i}`, 'capa.fotos', 'Uma das fotografias da capa já não está na biblioteca: tire-a ou escolha outra.');
+    });
+  }
   /* A palavra sublinhada (o traço laranja) tem de estar no título, tal e qual. */
   const tit = h.capa.titulo; const sub = h.capa.sublinhado;
   if (temTexto(sub) && temTexto(tit) && !tit.includes(sub.trim())) avisa('capa.sublinhado:fora', 'capa.sublinhado', 'A palavra sublinhada tem de estar no título, escrita da mesma maneira (ex.: única).');
@@ -623,7 +659,7 @@ export function problemasDoInicio(valor, { fotos = null, artigos = null } = {}) 
       if (typeof s !== 'string' || (Array.isArray(artigos) && !artigos.includes(s))) avisa(`destaques.pecas.${i}`, 'destaques.pecas', 'Uma das peças de «As mais pedidas» não existe ou está escondida do site: não aparece. Escolha outra.', { lembrete: true });
     });
   }
-  /* Quem faz: a fotografia da Joana (sem ela, a secção fica só com a frase). */
+  /* Quem faz: a fotografia da Joana (sem ela, a secção fica só com o texto). */
   const qf = h.quem.foto;
   if (!vazio(qf) && (!nomeDeFotoValido(qf) || (fotos && !fotos.has(qf)))) bloqueia('quem.foto', 'quem.foto', 'A fotografia de «Quem faz» já não está na biblioteca: escolha outra.');
   return out;

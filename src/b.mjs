@@ -1,11 +1,12 @@
 // Proposta B «Ateliê»: o linho como fundo, o castanho do logótipo nas letras, o laranja só no acento. Mona Sans
 // (larga nos títulos, normal no texto). Logótipo ao centro com o menu dos dois lados (o cabeçalho encolhe um pouco
-// ao descer); capa com o texto e, ao lado, o vídeo verdadeiro da máquina a bordar, inteiro, num quadro (30 nov
-// 2026; antes ocupava a metade direita do ecrã, cortado); tipos de peça em quatro quadros largos; loja com a coluna dos tipos;
-// ficha com as fotografias umas por baixo das outras e as escolhas em listas; botões rectos.
-import { MARCA, INICIO, ANO, esc, url, asset, foto, logotipo, icone, curva, preco, categorias, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, instagramUrl } from './util.mjs';
+// ao descer); capa com o texto e, ao lado, as fotografias das peças a passar num quadro (30 nov 2026, a pedido da
+// Joana; o vídeo da máquina passou para a secção do processo); tipos de peça numa fila, com o nome e o lema; loja
+// com a coluna dos tipos; ficha com as fotografias umas por baixo das outras e as escolhas em listas; botões rectos.
+import { MARCA, INICIO, ANO, esc, url, asset, foto, logotipo, icone, curva, preco, categorias, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, WA_IDEIA, instagramUrl } from './util.mjs';
 import { ENCOMENDAR, SOBRE, CONTACTOS, ERRO, canalHtml, livro, identificacao } from './conteudo.mjs';
 import { formPeca, cartao, fotosTodas, migalhas, pedidoCorpo, passosHtml, entregasCurto } from './partes.mjs';
+import { paragrafos } from './paginas-texto.mjs';
 
 const ESQ = [
   { id: 'pecas', t: 'Peças', href: '/pecas/' },
@@ -68,31 +69,49 @@ function rodape() {
 }
 
 // ——— páginas ———
+/* A página inicial, pela ordem que a Joana pediu (30 nov 2026): a capa com as fotografias das peças a passar e a
+   apresentação da marca; os tipos de peça (nome e lema); o vídeo do processo; as mais pedidas; «Sobre mim e a
+   ÚNICA» com a fotografia dela em destaque; a secção para quem traz uma ideia que não está no catálogo; os
+   contactos. */
 function inicio() {
   const d = destaques(4);
   const C = INICIO.capa;
-  const Q = INICIO.quem;
+  const P = INICIO.processo || {};
+  const Q = INICIO.quem || {};
+  const I = INICIO.ideia || {};
+  const fotosCapa = Array.isArray(C.fotos) ? C.fotos : [];
+  const tamCapa = '(min-width: 861px) 512px, 100vw';
   return `<section class="capa">
   <div class="capa__texto">
     ${C.etiqueta ? `<p class="rotulo">${esc(C.etiqueta)}</p>` : ''}
     <h1>${tituloSublinhado(C.titulo, C.sublinhado)}</h1>
     ${C.texto ? `<p class="capa__frase">${esc(C.texto)}</p>` : ''}
     <div class="capa__botoes">
-      <a class="botao botao--principal" href="${url('/pecas/')}"><span>Ver as peças</span>${icone('seta')}</a>
-      <a class="botao botao--texto" href="${url('/como-encomendar/')}"><span>Como encomendar</span></a>
+      <a class="botao botao--principal" href="${url('/pecas/')}"><span>${esc(C.botao || 'Ver as peças')}</span>${icone('seta')}</a>
     </div>
   </div>
-  <div class="capa__video" data-capa-video>
-    <video autoplay muted loop playsinline preload="metadata" poster="${asset('/assets/video/maquina.webp')}" aria-label="A máquina da Única a bordar o retrato de um dálmata"><source src="${asset('/assets/video/maquina.mp4')}" type="video/mp4"></video>
-  </div>
+  ${fotosCapa.length ? `<div class="capa__fotos" data-capa-fotos>
+    ${fotosCapa.map((f, i) => `<figure class="capa__foto${i === 0 ? ' esta' : ''}">${i === 0 ? foto(f, { sizes: tamCapa, prioridade: true }) : diferida(foto(f, { sizes: tamCapa }))}</figure>`).join('\n    ')}
+  </div>` : ''}
 </section>
 
 <section class="secao tipos" aria-labelledby="t-tipos">
   <div class="secao__topo"><h2 id="t-tipos">O que fazemos</h2></div>
-  <ul class="tipos__grelha">${categorias.map((c) => `<li><a class="tipo" href="${urlCategoria(c)}">
-    ${foto(c.foto, { sizes: '(min-width: 1000px) 23vw, 50vw' })}
-    <span class="tipo__rotulo"><strong>${esc(c.nome)}</strong></span>
+  <ul class="tipos__fila">${categorias.map((c) => `<li><a class="tipo" href="${urlCategoria(c)}">
+    <span class="tipo__foto">${foto(c.foto, { sizes: '(min-width: 1001px) 200px, 42vw' })}</span>
+    <span class="tipo__nome">${esc(c.nome)}</span>${c.lema ? `<span class="tipo__lema">${esc(c.lema)}</span>` : ''}
   </a></li>`).join('')}</ul>
+</section>
+
+<section class="secao processo" aria-labelledby="t-processo">
+  <div class="processo__video" data-video>
+    <video muted loop playsinline preload="none" poster="${asset('/assets/video/maquina.webp')}" aria-label="A máquina da Única a bordar o retrato de um dálmata"><source src="${asset('/assets/video/maquina.mp4')}" type="video/mp4"></video>
+  </div>
+  <div class="processo__texto">
+    <p class="rotulo">O processo</p>
+    <h2 id="t-processo">${esc(P.titulo || 'O processo')}</h2>
+    ${P.texto ? `<p class="processo__frase">${esc(P.texto)}</p>` : ''}
+  </div>
 </section>
 ${d.length ? `
 <section class="secao pecas-inicio" aria-labelledby="t-pecas">
@@ -100,16 +119,37 @@ ${d.length ? `
   <div class="grelha grelha--4">${d.map((p) => cartao(p, { sizes: '(min-width: 1000px) 23vw, 50vw', segunda: true, categoriaVisivel: true })).join('')}</div>
 </section>` : ''}
 
-<section class="secao quem" aria-label="Quem faz">
-  ${Q.foto ? `<div class="quem__foto">${foto(Q.foto, { sizes: '(min-width: 900px) 400px, 120px' })}</div>` : ''}
+<section class="secao quem" aria-labelledby="t-quem">
   <div class="quem__texto">
-    <p class="rotulo">Quem faz</p>
-    <p class="quem__frase">${esc(Q.frase)}</p>
-    ${Q.assinatura ? `<p class="quem__assina">${esc(Q.assinatura)}</p>` : ''}
-    <a class="ligacao" href="${url('/sobre/')}">A história da Única${icone('seta')}</a>
+    <h2 id="t-quem">${esc(SOBRE.titulo)}</h2>
+    ${SOBRE.comecoHtml}
+    <a class="ligacao" href="${url('/sobre/')}">Continuar a ler${icone('seta')}</a>
   </div>
+  ${Q.foto ? `<div class="quem__foto">${foto(Q.foto, { sizes: '(min-width: 861px) 480px, 100vw' })}</div>` : ''}
+</section>
+
+<section class="ideia" aria-labelledby="t-ideia">
+  <div class="ideia__dentro">
+    <div class="ideia__cabeca">
+      <h2 id="t-ideia">${esc(I.titulo || '')}</h2>
+      ${I.frase ? `<p class="ideia__frase">${esc(I.frase)}</p>` : ''}
+    </div>
+    <div class="ideia__corpo">
+      ${I.texto ? paragrafos(I.texto, { url }) : ''}
+      <a class="botao botao--claro" href="${waUrl(WA_IDEIA)}" rel="noopener" target="_blank">${icone('whatsapp')}<span>${esc(I.botao || 'Falar no WhatsApp')}</span></a>
+      ${I.nota ? `<p class="ideia__nota">${esc(I.nota)}</p>` : ''}
+    </div>
+  </div>
+</section>
+
+<section class="secao contactos-inicio" aria-labelledby="t-contactos">
+  <div class="secao__topo"><h2 id="t-contactos">${esc(CONTACTOS.titulo)}</h2><p>${esc(CONTACTOS.frase)}</p></div>
+  <div class="canais canais--fila">${CONTACTOS.canais.map((c) => canalHtml(c, 'canal')).join('')}</div>
 </section>`;
 }
+
+/** Uma fotografia da capa que só carrega quando chega a vez dela (o site.js troca data-src por src). */
+const diferida = (img) => img.replace(' src="', ' data-src="').replace(' srcset="', ' data-srcset="').replace(' loading="lazy"', '');
 
 /** O título da capa com a palavra sublinhada pelo traço laranja do logótipo (a primeira vez que aparece). */
 function tituloSublinhado(titulo, palavra) {
@@ -124,6 +164,7 @@ function pecasPagina(c) {
   return `<section class="loja">
   <header class="pagina__topo">
     <h1>${c ? esc(c.nome) : 'Todas as peças'}</h1>
+    ${c && c.lema ? `<p class="pagina__lema">${esc(c.lema)}</p>` : ''}
     <p>${c ? esc(c.frase) : 'Escolhe a peça e diz-nos o que queres. O pedido segue pelo WhatsApp e recebes o desenho para aprovar.'}</p>
   </header>
   <div class="loja__corpo">
@@ -153,7 +194,7 @@ function peca(p) {
   </div>
 </article>
 ${outras.length ? `<section class="secao mais" aria-labelledby="t-mais">
-  <div class="secao__topo"><h2 id="t-mais">Mais ${esc(c.nome.toLowerCase())}</h2><a class="ligacao" href="${urlCategoria(c)}">Ver todas${icone('seta')}</a></div>
+  <div class="secao__topo"><h2 id="t-mais">Mais em ${esc(c.nome)}</h2><a class="ligacao" href="${urlCategoria(c)}">Ver todas${icone('seta')}</a></div>
   <div class="grelha grelha--3">${outras.map((x) => cartao(x, { sizes: '(min-width: 1000px) 31vw, 50vw' })).join('')}</div>
 </section>` : ''}`;
 }
@@ -166,7 +207,7 @@ function sobre() {
   const tam = ['(min-width: 900px) 50vw, 100vw', '(min-width: 900px) 25vw, 50vw', '(min-width: 900px) 25vw, 50vw'];
   return `<section class="sobre">
   <div class="sobre__corpo">
-    ${SOBRE.foto ? `<figure class="sobre__foto">${foto(SOBRE.foto, { sizes: '(min-width: 900px) 300px, 220px', prioridade: true })}</figure>` : ''}
+    ${SOBRE.foto ? `<figure class="sobre__foto">${foto(SOBRE.foto, { sizes: '(min-width: 761px) 460px, 100vw', prioridade: true })}</figure>` : ''}
     <div class="sobre__texto">
       <p class="rotulo">Ateliê em ${esc(MARCA.local)}</p>
       <h1>${esc(SOBRE.titulo)}</h1>

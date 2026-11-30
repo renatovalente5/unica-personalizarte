@@ -47,7 +47,7 @@ export const porConfirmar = (o) => `<span class="por-confirmar">[por confirmar: 
 
 // ——— catálogo ———
 /** Os tipos de peça, pela ordem de content/categorias.json. */
-export const categorias = C.categorias.map((c) => ({ id: c.slug, nome: c.nome, frase: c.resumo, foto: c.foto }));
+export const categorias = C.categorias.map((c) => ({ id: c.slug, nome: c.nome, lema: typeof c.lema === 'string' ? c.lema.trim() : '', frase: c.resumo, foto: c.foto }));
 const ordemDoTipo = Object.fromEntries(categorias.map((c, i) => [c.id, i]));
 /** As peças publicadas (as que as regras esconderam já vêm com publicado: false), por tipo e pela posição. */
 export const pecas = Object.entries(C.artigos)
@@ -90,6 +90,8 @@ export function preco(p, { curto = false } = {}) {
 // ——— WhatsApp: só a ligação, sem mostrar o número (regra do Renato) ———
 export const waUrl = (texto) => `https://wa.me/${MARCA.whatsapp}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
 export const WA_GERAL = 'Olá! Vi o site da Única e queria fazer um pedido.';
+/** O botão da secção «A tua ideia pode tornar-se realidade» (página inicial). */
+export const WA_IDEIA = 'Olá! Tenho uma ideia para uma peça personalizada.';
 export const instagramUrl = () => `https://www.instagram.com/${MARCA.instagram}/`;
 
 // ——— imagens (scripts/imagens.py → .cache/imagens/, copiadas para assets/img/) ———

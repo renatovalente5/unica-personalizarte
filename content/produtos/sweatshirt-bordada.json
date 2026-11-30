@@ -1,17 +1,45 @@
 {
-  "nome": "Sweatshirt bordada",
+  "nome": "Sweatshirt / Hoodie com retrato bordado",
   "fotos": [
+    "sweat-bulldog",
+    "sweat-tote-cao",
     "sweat-eternity",
+    "hoodie-cao",
     "sweat-mae",
     "sweat-bailarina",
     "sweat-rosas",
-    "sweat-amigas"
+    "sweat-amigas",
+    "hoodie-frase",
+    "hoodie-ironman",
+    "hoodie-sporting"
   ],
-  "resumo": "O retrato do teu patudo, da tua família ou uma frase tua, bordado no peito.",
+  "resumo": "O retrato do teu patudo, da tua família ou uma frase tua, bordado numa sweatshirt ou num hoodie.",
   "preco": 40,
   "desde": true,
   "orcamento": false,
   "opcoes": [
+    {
+      "nome": "Peça",
+      "valores": [
+        {
+          "nome": "Sweatshirt"
+        },
+        {
+          "nome": "Hoodie"
+        }
+      ]
+    },
+    {
+      "nome": "Retrato bordado",
+      "valores": [
+        {
+          "nome": "Pequeno, no peito (desde 40 €)"
+        },
+        {
+          "nome": "Grande (desde 70 €)"
+        }
+      ]
+    },
     {
       "nome": "O que queres",
       "valores": [
@@ -43,17 +71,6 @@
         }
       ],
       "ajuda": "Se não souberes, mostramos-te as duas versões para escolheres."
-    },
-    {
-      "nome": "Tamanho do bordado",
-      "valores": [
-        {
-          "nome": "Pequeno (40 €)"
-        },
-        {
-          "nome": "Grande (desde 50 €)"
-        }
-      ]
     },
     {
       "nome": "Tamanho",

@@ -1,9 +1,10 @@
 {
   "nome": "Tote bag estampada",
   "fotos": [
+    "tote-jack",
     "tote-bandana"
   ],
-  "resumo": "Com estampados ilustrativos ou realistas dos teus patudos.",
+  "resumo": "Com o teu patudo, ilustrado ou realista, uma frase ou a tua ideia.",
   "preco": 10,
   "desde": false,
   "orcamento": false,
@@ -16,17 +17,20 @@
         },
         {
           "nome": "Realista"
+        },
+        {
+          "nome": "Uma frase ou ideia tua"
         }
       ]
     },
     {
-      "nome": "Nome",
+      "nome": "Nome ou frase",
       "tipo": "texto",
-      "exemplo": "Dori"
+      "exemplo": "Jack"
     }
   ],
   "composicao": "",
-  "categoria": "estampados",
+  "categoria": "tote-bags",
   "publicado": true,
-  "ordem": 30
+  "ordem": 10
 }

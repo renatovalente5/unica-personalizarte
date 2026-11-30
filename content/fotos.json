@@ -252,11 +252,67 @@
     "foco": "50% 50%"
   },
   "bebe-ines": {
-    "alt": "Conjunto de bebé cor-de-rosa com «Inês» bordado: manta, fralda, babete e mola da chupeta",
+    "alt": "Conjunto de bebé cor-de-rosa com «Inês» bordado: manta, fralda, babete e prende-chucha",
     "foco": "50% 50%"
   },
   "sweat-riqueza": {
     "alt": "Hoodie creme com a frase estampada «Riqueza é ter saúde mental. Pronto, agora sou pobre 2 vezes.»",
     "foco": "50% 40%"
+  },
+  "caneca-jack": {
+    "alt": "Caneca com base de cortiça e o retrato do gato «Jack» em aguarela",
+    "foco": "50% 50%"
+  },
+  "sweat-bulldog": {
+    "alt": "Sweatshirt cinzenta com o retrato de um bulldog francês bordado em traço no peito",
+    "foco": "50% 50%"
+  },
+  "sweat-tote-cao": {
+    "alt": "Sweatshirt azul e tote bag com o retrato bordado de um cão, ao lado da fotografia que lhe deu origem",
+    "foco": "85% 50%"
+  },
+  "tshirt-misfits": {
+    "alt": "T-shirt preta estampada com a caveira dos Misfits",
+    "foco": "50% 50%"
+  },
+  "tote-jack": {
+    "alt": "Tote bag estampada com o retrato realista do gato «Jack»",
+    "foco": "50% 50%"
+  },
+  "tote-deslarguem": {
+    "alt": "Tote bag com um fantasma zangado e a frase «Deslarguem-me» bordados em castanho",
+    "foco": "50% 50%"
+  },
+  "tote-jack-bordada": {
+    "alt": "Tote bag com a cara do gato «Jack» bordada a cores",
+    "foco": "50% 50%"
+  },
+  "tote-verde": {
+    "alt": "Tote bag verde ao ombro, com o retrato de mãe e filha bordado em traço e uma dedicatória",
+    "foco": "50% 50%"
+  },
+  "bebe-mantas-macias": {
+    "alt": "Mantas de bebé macias, em bege, rosa e azul, dobradas umas sobre as outras",
+    "foco": "50% 50%"
+  },
+  "bebe-primeira-roupinha": {
+    "alt": "Conjunto da primeira roupinha em branco e rosa: babygrow, body, babete, gorro e fralda",
+    "foco": "50% 50%"
+  },
+  "bebe-bodies": {
+    "alt": "Bodies de bebé brancos com laços de várias cores",
+    "foco": "50% 50%"
+  },
+  "bebe-fralda-babete": {
+    "alt": "Fralda e babete brancos com fita de pregas cor-de-rosa",
+    "foco": "50% 50%"
+  },
+  "bebe-kit-caixa": {
+    "alt": "Caixa de oferta com uma manta de bebé cor-de-rosa e um laço",
+    "foco": "50% 50%"
+  },
+  "bebe-prende-chucha": {
+    "alt": "Prende-chucha cor-de-rosa com mola de madeira",
+    "foco": "50% 50%"
   }
 }
