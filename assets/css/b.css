@@ -108,14 +108,6 @@ p { margin: 0; }
 .capa__botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 6px; }
 .capa__video { position: relative; height: clamp(360px, calc(min(100svh - 84px, 760px) - 2 * var(--capa-pad)), 640px); aspect-ratio: 720 / 972; overflow: hidden; border-radius: 4px; background: #d9cfc3; }
 .capa__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* parar o vídeo (site.js mostra o botão; quem pediu menos movimento recebe-o parado) */
-.capa__pausa { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; display: grid; place-items: center; background: rgba(34, 21, 12, .5); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s; }
-.capa__pausa[hidden] { display: none; }
-.capa__pausa::after { content: ''; position: absolute; inset: -2px; }
-.capa__pausa:hover { background: rgba(34, 21, 12, .72); }
-.capa__pausa:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--castanho); }
-.capa__pausa .icone { width: 16px; height: 16px; }
-.capa__pausa[data-parado] .icone--pausa, .capa__pausa:not([data-parado]) .icone--tocar { display: none; }
 @media (max-width: 860px) {
   .capa { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 26px var(--lado) 0; gap: 24px; }
   .capa__texto { gap: 14px; max-width: none; }

@@ -84,7 +84,6 @@ function inicio() {
   </div>
   <div class="capa__video" data-capa-video>
     <video autoplay muted loop playsinline preload="metadata" poster="${asset('/assets/video/maquina.webp')}" aria-label="A máquina da Única a bordar o retrato de um dálmata"><source src="${asset('/assets/video/maquina.mp4')}" type="video/mp4"></video>
-    <button class="capa__pausa" type="button" data-capa-pausa aria-label="Pausar o vídeo" hidden>${icone('pausa', 'icone icone--pausa')}${icone('tocar', 'icone icone--tocar')}</button>
   </div>
 </section>
 

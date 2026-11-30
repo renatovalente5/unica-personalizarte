@@ -290,28 +290,14 @@
     });
   }
 
-  // ——— o vídeo da capa: um botão para o parar (quem pediu menos movimento recebe-o parado); fora do ecrã pára
-  // sozinho e volta ao regressar, a não ser que alguém o tenha parado ———
-  const capa = $('[data-capa-video]');
-  if (capa) {
-    const v = $('video', capa);
-    const b = $('[data-capa-pausa]', capa);
-    let parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let aVista = true;
-    const marcar = () => {
-      b.toggleAttribute('data-parado', parado);
-      b.setAttribute('aria-label', parado ? 'Reproduzir o vídeo' : 'Pausar o vídeo');
-    };
-    const aplicar = () => {
-      if (parado || !aVista) v.pause();
-      // o iPhone em poupança de bateria recusa o arranque: fica parado, e o botão passa a «Reproduzir»
-      else v.play()?.catch((e) => { if (e?.name === 'NotAllowedError') { parado = true; marcar(); } });
-      marcar();
-    };
-    b.hidden = false;
-    b.addEventListener('click', () => { parado = !parado; aplicar(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { aVista = e.isIntersecting; aplicar(); }).observe(capa);
-    aplicar();
+  // ——— o vídeo da capa (sem botão: o Renato não o quis, 30 nov 2026): quem pediu menos movimento fica com o 1.º
+  // fotograma (o pause() cancela o autoplay); fora do ecrã pára sozinho e volta ao regressar ———
+  const video = $('[data-capa-video] video');
+  if (video) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) video.pause();
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play()?.catch(() => {}); else video.pause(); }).observe(video);
+    }
   }
 
   contar();
