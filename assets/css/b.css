@@ -103,6 +103,7 @@ p { margin: 0; }
 .capa h1 { max-width: none; font-size: clamp(2.1rem, 4vw, 3.3rem); text-wrap: balance; }
 /* o risco laranja do logótipo por baixo de «única» */
 .sublinhado { position: relative; display: inline-block; }
+.sem-quebra { white-space: nowrap; }
 .sublinhado .curva { position: absolute; left: -3%; bottom: -.14em; width: 106%; height: .3em; color: var(--laranja); }
 .capa__frase { font-size: 1.12rem; color: var(--suave); max-width: 42ch; }
 .capa__botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 6px; }

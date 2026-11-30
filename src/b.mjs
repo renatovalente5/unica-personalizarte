@@ -156,7 +156,12 @@ function tituloSublinhado(titulo, palavra) {
   const i = palavra ? titulo.indexOf(palavra.trim()) : -1;
   if (i < 0) return esc(titulo);
   const p = palavra.trim();
-  return `${esc(titulo.slice(0, i))}<span class="sublinhado">${esc(p)}${curva()}</span>${esc(titulo.slice(i + p.length))}`;
+  const sub = `<span class="sublinhado">${esc(p)}${curva()}</span>`;
+  // a pontuação colada à palavra («vida.») vai com ela: o sublinhado é um inline-block, e sem isto o ponto podia cair
+  // sozinho no começo da linha de baixo (a Joana viu-o no telemóvel, 30 nov 2026)
+  const depois = titulo.slice(i + p.length);
+  const cola = (depois.match(/^[^\s]+/) || [''])[0];
+  return `${esc(titulo.slice(0, i))}${cola ? `<span class="sem-quebra">${sub}${esc(cola)}</span>` : sub}${esc(depois.slice(cola.length))}`;
 }
 
 function pecasPagina(c) {

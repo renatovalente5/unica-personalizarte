@@ -3,13 +3,12 @@
   "fotos": [
     "tote-jack-bordada",
     "tote-verde",
-    "tote-deslarguem",
     "sweat-tote-cao"
   ],
   "resumo": "O retrato de quem mais gostas, um nome ou uma frase, bordado numa tote bag para todos os dias.",
-  "preco": null,
-  "desde": false,
-  "orcamento": true,
+  "preco": 18,
+  "desde": true,
+  "orcamento": false,
   "opcoes": [
     {
       "nome": "O que queres",

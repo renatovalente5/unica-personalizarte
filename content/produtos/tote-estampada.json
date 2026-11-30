@@ -2,11 +2,12 @@
   "nome": "Tote bag estampada",
   "fotos": [
     "tote-jack",
+    "tote-deslarguem",
     "tote-bandana"
   ],
   "resumo": "Com o teu patudo, ilustrado ou realista, uma frase ou a tua ideia.",
   "preco": 10,
-  "desde": false,
+  "desde": true,
   "orcamento": false,
   "opcoes": [
     {
