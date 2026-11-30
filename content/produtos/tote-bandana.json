@@ -1,27 +1,13 @@
 {
-  "nome": "Tote bag e bandana",
+  "nome": "Tote bag estampada",
   "fotos": [
     "tote-bandana"
   ],
   "resumo": "Com estampados ilustrativos ou realistas dos teus patudos.",
   "preco": 10,
-  "desde": true,
+  "desde": false,
   "orcamento": false,
   "opcoes": [
-    {
-      "nome": "Peça",
-      "valores": [
-        {
-          "nome": "Tote bag"
-        },
-        {
-          "nome": "Bandana"
-        },
-        {
-          "nome": "As duas"
-        }
-      ]
-    },
     {
       "nome": "Estampado",
       "valores": [

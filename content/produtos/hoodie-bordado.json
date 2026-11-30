@@ -7,8 +7,8 @@
     "hoodie-ironman"
   ],
   "resumo": "Com capuz, para o bordado que quiseres: um retrato, um emblema ou uma frase.",
-  "preco": null,
-  "desde": false,
+  "preco": 40,
+  "desde": true,
   "orcamento": false,
   "opcoes": [
     {
@@ -42,6 +42,17 @@
         }
       ],
       "ajuda": "Se não souberes, mostramos-te as duas versões para escolheres."
+    },
+    {
+      "nome": "Tamanho do bordado",
+      "valores": [
+        {
+          "nome": "Pequeno (40 €)"
+        },
+        {
+          "nome": "Grande (desde 50 €)"
+        }
+      ]
     },
     {
       "nome": "Tamanho",

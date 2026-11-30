@@ -132,7 +132,7 @@
     "foco": "50% 50%"
   },
   "bandana-charlie": {
-    "alt": "Bandana azul para cão estampada com o nome «Charlie»",
+    "alt": "Bandana azul para cão com o nome «Charlie» bordado",
     "foco": "50% 50%"
   },
   "natal-familias": {
@@ -152,7 +152,7 @@
     "foco": "50% 50%"
   },
   "tote-bandana": {
-    "alt": "Tote bag e bandana estampadas com cães",
+    "alt": "Tote bag estampada com cães e uma bandana vermelha",
     "foco": "50% 50%"
   },
   "caneca-nico": {
@@ -254,5 +254,9 @@
   "bebe-ines": {
     "alt": "Conjunto de bebé cor-de-rosa com «Inês» bordado: manta, fralda, babete e mola da chupeta",
     "foco": "50% 50%"
+  },
+  "sweat-riqueza": {
+    "alt": "Hoodie creme com a frase estampada «Riqueza é ter saúde mental. Pronto, agora sou pobre 2 vezes.»",
+    "foco": "50% 40%"
   }
 }

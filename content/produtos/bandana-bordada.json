@@ -1,0 +1,21 @@
+{
+  "nome": "Bandana bordada",
+  "fotos": [
+    "bandana-charlie"
+  ],
+  "resumo": "Feita à mão, com o nome do teu patudo bordado.",
+  "preco": 15,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Nome",
+      "tipo": "texto",
+      "exemplo": "Charlie"
+    }
+  ],
+  "composicao": "",
+  "categoria": "bordados",
+  "publicado": true,
+  "ordem": 95
+}
