@@ -29,7 +29,7 @@ export const livro = () => livroReclamacoes({ variante: 'discreto' });
 
 /** As linhas da ficha de uma peça (por baixo do botão). */
 export const LINHAS_DA_FICHA = [
-  { icone: 'camera', html: 'A fotografia envias depois, na conversa do WhatsApp.' },
+  { icone: 'camera', html: 'Se a peça levar fotografia, envias depois na conversa do WhatsApp.' },
   { icone: 'lapis', html: 'Antes de fazermos a peça, recebes o desenho para aprovar.' },
 ];
 
@@ -91,7 +91,7 @@ export const canalHtml = (c, classe) => `<a class="${classe}" href="${esc(c.href
 // ——— Páginas legais (noindex e fora do mapa do site) ———
 export const TERMOS = {
   titulo: 'Termos e condições',
-  frase: 'As condições dos pedidos à Única.',
+  frase: 'As condições dos pedidos à ÚNICA.',
   html: () => `
 <h2>1. Quem vende</h2>
 ${identificacao()}

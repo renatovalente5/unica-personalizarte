@@ -105,11 +105,13 @@
     lista.innerHTML = l.map((x, i) => {
       const p = porId[x.id];
       const precoTxt = typeof p.preco === 'number' ? `${p.desde ? 'desde ' : ''}${euros(p.preco)}` : 'preço no orçamento';
+      // uma escolha que já diz o preço («Grande (desde 50 €)») não fica ao lado do preço da peça («desde 40 €»)
+      const escolhaComPreco = x.ops.some(([, v]) => /\d\s*€/.test(v));
       return `<li class="linha-pedido">
   <a class="linha-pedido__foto" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.foto)}" alt="" width="84" height="105" loading="lazy"></a>
   <div class="linha-pedido__texto">
     <a class="linha-pedido__nome" href="${esc(p.url)}">${esc(p.nome)}</a>
-    <ul class="linha-pedido__ops">${x.ops.map(([r, v]) => `<li>${r ? `${esc(r)}: ` : ''}${esc(v)}</li>`).join('')}<li>${esc(precoTxt)}</li></ul>
+    <ul class="linha-pedido__ops">${x.ops.map(([r, v]) => `<li>${r ? `${esc(r)}: ` : ''}${esc(v)}</li>`).join('')}${escolhaComPreco ? '' : `<li>${esc(precoTxt)}</li>`}</ul>
   </div>
   <div class="linha-pedido__acoes">
     <div class="linha-pedido__qtd" role="group" aria-label="Quantidade de ${esc(p.nome)}">
@@ -145,12 +147,12 @@
       entrega ? `Entrega: ${entrega}` : '',
       nome ? `Nome: ${nome}` : '',
       '',
-      'Vou enviar a fotografia aqui na conversa. Podem dizer-me o preço e o prazo?',
+      'Se for preciso fotografia, envio-a aqui na conversa. Podem dizer-me o preço e o prazo?',
     ].filter((x, i, arr) => !(x === '' && (i === 0 || arr[i - 1] === ''))).join('\n');
     a.href = `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
   }
   if (caixa) {
-    caixa.addEventListener('click', (e) => {
+    caixa.addEventListener('click', async (e) => {
       const b = e.target.closest('button');
       if (!b) return;
       const l = ler();
@@ -158,8 +160,16 @@
       else if (b.dataset.menos != null) { const i = +b.dataset.menos; if (l[i]) { l[i].n -= 1; if (l[i].n <= 0) l.splice(i, 1); } }
       else if (b.dataset.tirar != null) l.splice(+b.dataset.tirar, 1);
       else return;
+      // a lista redesenha-se: o foco volta ao mesmo botão da mesma linha; se a linha saiu, ao da seguinte (ou da
+      // última); sem linhas, ao «Ver as peças» (antes ia para o início da página e quem usa o teclado perdia o sítio)
+      const tipo = b.dataset.mais != null ? 'mais' : b.dataset.menos != null ? 'menos' : 'tirar';
+      const i = Number(b.dataset[tipo]);
+      const tinhaFoco = document.activeElement === b;
       gravar(l);
-      desenharPedido();
+      await desenharPedido();
+      if (!tinhaFoco) return;
+      const iguais = $$(`[data-${tipo}]`, caixa);
+      (iguais[Math.min(i, iguais.length - 1)] || $('[data-pedido-vazio] a', caixa))?.focus();
     });
     caixa.addEventListener('change', (e) => { if (e.target.name === 'entrega' || e.target.id === 'p-nome') atualizarEnvio(); });
     caixa.addEventListener('input', (e) => { if (e.target.id === 'p-nome') atualizarEnvio(); });
@@ -242,6 +252,12 @@
         }
         document.title = doc.title;
         if (empurrar) history.pushState({ painel: true }, '', href);
+        // escolhido a meio da lista (a lista encolhe e a página ficava no fim, às vezes só com o rodapé à vista):
+        // sobe até ao título do tipo escolhido; perto do topo não mexe (é para isso que troca no sítio)
+        const topo = $('.pagina__topo') || $('.loja__topo') || painel;
+        const cabecalho = $('.topo')?.offsetHeight || 0;
+        const y = topo.getBoundingClientRect().top;
+        if (y < cabecalho) window.scrollTo({ top: Math.max(0, y + scrollY - cabecalho - 12), behavior: 'instant' });
       } catch { location.href = href; }
     };
     sep.addEventListener('click', (e) => {
@@ -338,6 +354,14 @@
   const video = $('[data-video] video');
   if (video && !menosMovimento && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play()?.catch(() => {}); else video.pause(); }, { rootMargin: '200px 0px' }).observe(video);
+  }
+
+  // ——— os painéis presos ao lado (a ficha, o «Como encomendar», a fotografia da «Sobre»): o CSS prende-os pelo fundo
+  // quando são mais altos do que o ecrã, e para isso precisa da altura deles (--alto) ———
+  for (const el of $$('.ficha__info, .encomendar__info, .sobre__foto')) {
+    const medir = () => el.style.setProperty('--alto', `${el.offsetHeight}px`);
+    medir();
+    if (window.ResizeObserver) new ResizeObserver(medir).observe(el);
   }
 
   contar();

@@ -105,7 +105,7 @@ function inicio() {
 
 <section class="secao processo" aria-labelledby="t-processo">
   <div class="processo__video" data-video>
-    <video muted loop playsinline preload="none" poster="${asset('/assets/video/maquina.webp')}" aria-label="A máquina da Única a bordar o retrato de um dálmata"><source src="${asset('/assets/video/maquina.mp4')}" type="video/mp4"></video>
+    <video muted loop playsinline preload="none" poster="${asset('/assets/video/maquina.webp')}" aria-label="A máquina da ÚNICA a bordar o retrato de um dálmata"><source src="${asset('/assets/video/maquina.mp4')}" type="video/mp4"></video>
   </div>
   <div class="processo__texto">
     <p class="rotulo">O processo</p>
@@ -178,7 +178,7 @@ function pecasPagina(c) {
       ${categorias.map((x) => `<a href="${urlCategoria(x)}"${c && c.id === x.id ? ' aria-current="page"' : ''}>${esc(x.nome)}</a>`).join('')}
     </div></nav>
     <div class="loja__painel" data-painel>
-      <div class="grelha grelha--3">${lista.map((p) => cartao(p, { sizes: '(min-width: 1000px) 25vw, 50vw', segunda: true })).join('')}</div>
+      <div class="grelha grelha--3">${lista.map((p) => cartao(p, { sizes: '(min-width: 1000px) 25vw, 50vw', segunda: true, categoriaVisivel: !c })).join('')}</div>
     </div>
   </div>
 </section>`;

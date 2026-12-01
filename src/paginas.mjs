@@ -19,7 +19,7 @@ export function listaDePaginas(v) {
   for (const c of categorias) {
     L.push({
       id: 'pecas', sub: c.id, caminho: `/pecas/${c.id}/`, titulo: c.nome, corpo: v.pecas(c), classe: 'pg-categoria',
-      descricao: `${c.nome} da Única: ${c.frase.charAt(0).toLowerCase()}${c.frase.slice(1)}`,
+      descricao: `${c.nome} da ÚNICA: ${c.frase.charAt(0).toLowerCase()}${c.frase.slice(1)}`,
       ld: [migalhasLd([['Início', '/'], ['Peças', '/pecas/'], [c.nome, `/pecas/${c.id}/`]])],
     });
   }
@@ -40,7 +40,7 @@ export function listaDePaginas(v) {
   L.push({ id: 'pedido', caminho: '/pedido/', titulo: 'O teu pedido', corpo: v.pedido(), indexar: false, descricao: 'As peças que escolheste. O pedido segue pelo WhatsApp.' });
   L.push({ id: 'unica', caminho: '/sobre/', titulo: 'Sobre', corpo: v.sobre(), descricao: SOBRE.descricao || `${SOBRE.titulo} ${SOBRE.linha} ${SOBRE.textoSimples}`.trim() });
   L.push({ id: 'encomendar', caminho: '/como-encomendar/', titulo: ENCOMENDAR.titulo, corpo: v.encomendar(), descricao: ENCOMENDAR.descricao || ENCOMENDAR.frase });
-  L.push({ id: 'contactos', caminho: '/contactos/', titulo: CONTACTOS.titulo, corpo: v.contactos(), descricao: `Fala com a Única ${CONTACTOS.canais.map((c) => (c.t === 'Email' ? 'por email' : `pelo ${c.t}`)).join(', ').replace(/, ([^,]*)$/, ' ou $1')}. Ateliê em ${MARCA.local}.` });
+  L.push({ id: 'contactos', caminho: '/contactos/', titulo: CONTACTOS.titulo, corpo: v.contactos(), descricao: `Fala com a ÚNICA ${CONTACTOS.canais.map((c) => (c.t === 'Email' ? 'por email' : `pelo ${c.t}`)).join(', ').replace(/, ([^,]*)$/, ' ou $1')}. Ateliê em ${MARCA.local}.` });
   L.push({ id: 'termos', caminho: '/termos/', titulo: TERMOS.titulo, corpo: v.legal(TERMOS), indexar: false, classe: 'pg-legal' });
   L.push({ id: 'privacidade', caminho: '/privacidade/', titulo: PRIVACIDADE.titulo, corpo: v.legal(PRIVACIDADE), indexar: false, classe: 'pg-legal' });
   L.push({ id: 'erro', caminho: '/404.html', titulo: 'Página não encontrada', corpo: v.erro(), indexar: false });

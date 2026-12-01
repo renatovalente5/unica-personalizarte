@@ -64,7 +64,7 @@
     "foco": "50% 50%"
   },
   "bebe-aura": {
-    "alt": "Conjunto de bebé rosa com o nome «Aura» bordado, numa caixa de oferta da Única",
+    "alt": "Conjunto de bebé rosa com o nome «Aura» bordado, numa caixa de oferta da ÚNICA",
     "foco": "50% 50%"
   },
   "bebe-lazaro": {
@@ -209,14 +209,14 @@
   },
   "estatueta-patudo": {
     "alt": "Mini estatueta de um cão pintada à mão",
-    "foco": "50% 50%"
+    "foco": "50% 0%"
   },
   "estatueta-pessoas": {
-    "alt": "Mini estatuetas de uma mulher e de um homem numa mota",
+    "alt": "Mini estatueta de uma mulher com casaco de ganga, pintada à mão",
     "foco": "50% 50%"
   },
   "joana": {
-    "alt": "A Joana, a artesã da Única, com cones de linha de bordar nos braços",
+    "alt": "A Joana, a artesã da ÚNICA, com cones de linha de bordar nos braços",
     "foco": "50% 26%"
   },
   "joana-3d": {
@@ -224,7 +224,7 @@
     "foco": "50% 50%"
   },
   "atelie": {
-    "alt": "O ateliê da Única, com a máquina de bordar e a mesa de trabalho",
+    "alt": "O ateliê da ÚNICA, com a máquina de bordar e a mesa de trabalho",
     "foco": "50% 50%"
   },
   "mesa": {
@@ -232,7 +232,7 @@
     "foco": "50% 50%"
   },
   "embrulho": {
-    "alt": "Uma encomenda embrulhada com o cartão da Única",
+    "alt": "Uma encomenda embrulhada com o cartão da ÚNICA",
     "foco": "50% 50%"
   },
   "natal-familias-q": {
@@ -248,7 +248,7 @@
     "foco": "50% 50%"
   },
   "joana-rosto": {
-    "alt": "A Joana, a artesã da Única",
+    "alt": "A Joana, a artesã da ÚNICA",
     "foco": "50% 50%"
   },
   "bebe-ines": {

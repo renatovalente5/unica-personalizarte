@@ -9,7 +9,7 @@ E dizes-nos o que queres: o retrato, o nome, a frase ou a tua ideia.
 
 ## 2. Envias o pedido pelo WhatsApp
 
-Com a fotografia, na mesma conversa.
+E a fotografia, se a peça a levar, na mesma conversa.
 
 ## 3. Aprovas o desenho
 

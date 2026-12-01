@@ -70,6 +70,13 @@ for (const f of paginas) {
   if (/sem (dar )?justifica/i.test(texto)) falha(`${rel}: «sem justificação» (nunca incentivar a desistência)`);
   if (final && /\[por confirmar/.test(html)) falha(`${rel}: ainda tem «[por confirmar»`);
   if (/\bnós\b.*\btestámos\b/i.test(texto)) falha(`${rel}: texto meu no plural`);
+  // a revisão de 1 dez 2026: a marca escreve-se ÚNICA, os textos (e as descrições das fotografias) na grafia nova, e a
+  // fotografia só se pede quando a peça a leva (as linhas da ficha e o passo 2 valem para todas as peças)
+  const visivel = `${texto} ${[...html.matchAll(/\s(?:alt|aria-label|content)="([^"]*)"/g)].map((m) => m[1]).join(' ')} ${[...html.matchAll(/href="https:\/\/wa\.me\/[^"?]*\?text=([^"]*)"/g)].map((m) => decodeURIComponent(m[1])).join(' ')}`;
+  if (/(?<![A-Za-zÀ-ÿ])Única(?![A-Za-zÀ-ÿ])/.test(visivel)) falha(`${rel}: «Única» (a marca escreve-se ÚNICA)`);
+  const antigas = visivel.match(/(?<![A-Za-zÀ-ÿ])(?:recep[cç]|correc[cç]|excep[cç]|protec[cç]|direc[cç]|selec[cç]|colec[cç]|ac[cç]ão|actua|electr|eléctr|efectu|factur|óptim|objectiv|respectiv|adop[cç])[A-Za-zÀ-ÿ]*/gi);
+  if (antigas) falha(`${rel}: grafia antiga: ${[...new Set(antigas)].join(', ')}`);
+  if (/A fotografia envias depois|envia a fotografia na mesma conversa|Com a fotografia, na mesma conversa/.test(texto)) falha(`${rel}: a fotografia pedida como se todas as peças a levassem`);
 }
 
 // o CSS do site existe e a barrinha das propostas já não

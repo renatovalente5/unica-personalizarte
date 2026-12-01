@@ -120,7 +120,7 @@ export function pedidoCorpo({ classe = 'pedido', titulo = 'O teu pedido' } = {})
         <input id="p-nome" name="p-nome" type="text" maxlength="60" autocomplete="name">
       </div>
       <a class="botao botao--whatsapp ${classe}__enviar" data-enviar href="#" rel="noopener" target="_blank">${icone('whatsapp')}<span>Enviar o pedido pelo WhatsApp</span></a>
-      <p class="${classe}__nota">Abre o WhatsApp com o pedido já escrito. A seguir, envia a fotografia na mesma conversa.</p>
+      <p class="${classe}__nota">Abre o WhatsApp com o pedido já escrito. Se a peça levar fotografia, envia-a a seguir, na mesma conversa.</p>
     </div>
   </div>
   <noscript><p>Para fazer o pedido, <a href="https://wa.me/${MARCA.whatsapp}">escreve-nos no WhatsApp</a>.</p></noscript>

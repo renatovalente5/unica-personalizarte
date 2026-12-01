@@ -89,7 +89,7 @@ export function preco(p, { curto = false } = {}) {
 
 // ——— WhatsApp: só a ligação, sem mostrar o número (regra do Renato) ———
 export const waUrl = (texto) => `https://wa.me/${MARCA.whatsapp}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
-export const WA_GERAL = 'Olá! Vi o site da Única e queria fazer um pedido.';
+export const WA_GERAL = 'Olá! Vi o site da ÚNICA e queria fazer um pedido.';
 /** O botão da secção «A tua ideia pode tornar-se realidade» (página inicial). */
 export const WA_IDEIA = 'Olá! Tenho uma ideia para uma peça personalizada.';
 export const instagramUrl = () => `https://www.instagram.com/${MARCA.instagram}/`;
