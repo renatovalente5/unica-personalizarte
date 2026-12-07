@@ -26,6 +26,8 @@
 }
 /* No computador em modo escuro, o «light dark» punha a barra de deslocamento escura: fica com as cores da do modo claro. */
 @media (prefers-color-scheme: dark) { :root { scrollbar-color: #c1c1c1 #fafafa; } }
+/* E a lista que um <select> abre (o browser desenha-a no esquema do campo) também vinha escura: o campo fica no claro. Com «only»: só «light» deixava as apps da Meta no Android escurecer o campo. */
+@media (prefers-color-scheme: dark) { select { color-scheme: only light; } }
 body { background: var(--fundo); color: var(--texto); font: 400 1.03rem/1.62 var(--letra); }
 h1, h2, h3 { font-family: var(--letra); font-stretch: 118%; font-weight: 700; line-height: 1.04; letter-spacing: -.025em; color: var(--castanho); margin: 0; }
 h1 { font-size: clamp(2.2rem, 4.8vw, 4rem); }
