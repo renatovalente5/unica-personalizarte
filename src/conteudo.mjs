@@ -128,7 +128,7 @@ ${identificacao()}
   <li><strong>Este site</strong> não usa cookies nem estatísticas e não tem formulários que nos enviem dados. O pedido fica guardado só no seu browser (armazenamento local), para não se perder de página para página; não nos chega nada até o enviar pelo WhatsApp.</li>
 </ul>
 <h2>A quem os damos</h2>
-${destinatariosHtml({ alojamento: 'github', whatsapp: true, instagram: true }, { formato: 'lista' })}
+${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', whatsapp: true, instagram: true }, { formato: 'lista' })}
 <h2>Os seus direitos</h2>
 ${direitos()}`,
 };
