@@ -32,6 +32,8 @@ export const LINHAS_DA_FICHA = [
   { icone: 'camera', html: 'Se a peça levar fotografia, envias depois na conversa do WhatsApp.' },
   { icone: 'lapis', html: 'Antes de fazermos a peça, recebes o desenho para aprovar.' },
 ];
+/** As peças com o desenho já feito (as canecas do mês): não levam fotografia nem desenho para aprovar. */
+export const DESENHO_FEITO = new Set(['caneca-do-mes']);
 
 // ——— Como encomendar (content/paginas/como-encomendar.md + as entregas, o pagamento e o prazo do site.json) ———
 const como = lerPagina(PAGINAS['como-encomendar']);

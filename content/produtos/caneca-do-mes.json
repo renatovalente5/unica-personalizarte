@@ -1,0 +1,28 @@
+{
+  "nome": "Canecas de janeiro",
+  "fotos": [
+    "caneca-2027",
+    "caneca-moods"
+  ],
+  "resumo": "Dois desenhos para começar o ano.",
+  "preco": 8,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Desenho",
+      "valores": [
+        {
+          "nome": "Expectativas para 2027"
+        },
+        {
+          "nome": "Moods"
+        }
+      ]
+    }
+  ],
+  "composicao": "",
+  "categoria": "utilidades",
+  "publicado": true,
+  "ordem": 15
+}

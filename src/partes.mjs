@@ -1,7 +1,7 @@
 // Pedaços de HTML que as três propostas usam com a mesma estrutura (o aspeto de cada uma vem do CSS dela):
 // a escolha da personalização na ficha, o cartão de uma peça, a página do pedido e as migalhas.
 import { MARCA, esc, url, foto, preco, opcoesDe, urlPeca, categoria, icone, fotoUrl, srcsetDe, tamanhoDe } from './util.mjs';
-import { LINHAS_DA_FICHA, ENCOMENDAR } from './conteudo.mjs';
+import { LINHAS_DA_FICHA, DESENHO_FEITO, ENCOMENDAR } from './conteudo.mjs';
 
 /**
  * O formulário da ficha: as escolhas da peça (pastilhas ou listas), as notas, a quantidade e o botão.
@@ -37,7 +37,7 @@ export function formPeca(p, { modo = 'pastilhas', classe = 'escolhas', botao = '
   ${grupos}
   <div class="campo">
     <label for="o-notas">Mais alguma coisa? <span class="campo__op">(opcional)</span></label>
-    <textarea id="o-notas" name="o-notas" rows="2" maxlength="400" placeholder="ex.: a cor da linha, para quando precisas" data-rotulo="Notas"></textarea>
+    <textarea id="o-notas" name="o-notas" rows="2" maxlength="400" placeholder="ex.: ${DESENHO_FEITO.has(p.id) ? '' : 'a cor da linha, '}para quando precisas" data-rotulo="Notas"></textarea>
   </div>
   <div class="comprar">
     <div class="quantidade" role="group" aria-label="Quantidade">
@@ -47,9 +47,9 @@ export function formPeca(p, { modo = 'pastilhas', classe = 'escolhas', botao = '
     </div>
     <button class="botao botao--principal comprar__botao" type="submit">${icone('saco')}<span>${esc(botao)}</span></button>
   </div>
-  <ul class="linhas-ficha">
+  ${DESENHO_FEITO.has(p.id) ? '' : `<ul class="linhas-ficha">
     ${LINHAS_DA_FICHA.map((l) => `<li>${icone(l.icone)}<span>${l.html}</span></li>`).join('\n    ')}
-  </ul>
+  </ul>`}
 </form>`;
 }
 
