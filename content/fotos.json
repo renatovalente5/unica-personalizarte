@@ -309,5 +309,25 @@
   },
   "tote-estampada-13c0054a": {
     "alt": "Tote bag estampada"
+  },
+  "porta-chaves-gatos": {
+    "alt": "Porta-chaves redondo com a fotografia de dois gatos abraçados",
+    "foco": "50% 50%"
+  },
+  "porta-chaves-caes": {
+    "alt": "Porta-chaves redondo com a fotografia de dois cães e as palavras «Minha Vida»",
+    "foco": "50% 50%"
+  },
+  "estatueta-casal": {
+    "alt": "Duas mini estatuetas: uma mulher de cabelo vermelho e vestido comprido e um homem de barba e óculos",
+    "foco": "50% 50%"
+  },
+  "sweat-olhar": {
+    "alt": "Hoodie cinzento com a frase estampada «O meu olhar já constitui prova suficiente»",
+    "foco": "50% 50%"
+  },
+  "tote-unica": {
+    "alt": "Tote bag de cor natural, estampada com o logótipo da ÚNICA Personalizarte",
+    "foco": "50% 50%"
   }
 }

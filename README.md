@@ -7,7 +7,8 @@ segue pelo WhatsApp da marca, já escrito; a marca responde com o preço, o praz
 
 - No ar em https://unicapersonalizarte.pt/ desde 30 nov 2026 (desde 14 dez 2026 num Worker da Cloudflare só de
   ficheiros, `unica-personalizarte-site`, na rota `unicapersonalizarte.pt/*`; antes o GitHub Pages), ainda
-  com noindex: só vai para o Google com a identificação de quem vende (`.github/workflows/publicar.yml`). É a proposta
+  com noindex: a identificação de quem vende já cá está (22 dez 2026), vai para o Google em janeiro de 2027, quando
+  abrirem atividade (`--final=sim` no `.github/workflows/publicar.yml` e `SITE_PRODUCAO = "1"` no painel). É a proposta
   B «Ateliê» (linho, logótipo ao centro, as fotografias das peças na capa; Mona Sans), a que o Renato escolheu a 29 nov 2026.
   A A «Ponto» e a C «Retalho» saíram do site (estão no histórico do git até ao commit 5cc1dd5); os endereços antigos
   (/propostas/b/… e /propostas/c/…) reencaminham para as páginas da raiz.

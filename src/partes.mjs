@@ -1,6 +1,6 @@
 // Pedaços de HTML que as três propostas usam com a mesma estrutura (o aspeto de cada uma vem do CSS dela):
 // a escolha da personalização na ficha, o cartão de uma peça, a página do pedido e as migalhas.
-import { MARCA, esc, url, foto, preco, opcoesDe, urlPeca, categoria, icone, fotoUrl, srcsetDe } from './util.mjs';
+import { MARCA, esc, url, foto, preco, opcoesDe, urlPeca, categoria, icone, fotoUrl, srcsetDe, tamanhoDe } from './util.mjs';
 import { LINHAS_DA_FICHA, ENCOMENDAR } from './conteudo.mjs';
 
 /**
@@ -77,10 +77,13 @@ export function galeria(p, { classe = 'galeria', sizes = '(min-width: 900px) 50v
 </div>`;
 }
 
+/** Uma fotografia quadrada mostra-se quadrada: a 4:5 perdia os lados (as pegas das canecas, uma das estatuetas). */
+const quadrada = (f) => { const { w, h } = tamanhoDe(f); return Math.abs(w / h - 1) < 0.04; };
+
 /** As fotografias todas, umas por baixo das outras (proposta B) ou numa grelha (proposta C). */
 export function fotosTodas(p, { classe = 'fotos', sizes = '(min-width: 900px) 55vw, 100vw' } = {}) {
   return `<div class="${classe}" data-carrossel-caixa>
-  <div class="${classe}__lista" data-carrossel>${p.fotos.map((f, i) => `<div class="${classe}__item">${foto(f, { sizes, prioridade: i === 0 })}</div>`).join('')}</div>
+  <div class="${classe}__lista" data-carrossel>${p.fotos.map((f, i) => `<div class="${classe}__item${quadrada(f) ? ` ${classe}__item--quadrada` : ''}">${foto(f, { sizes, prioridade: i === 0 })}</div>`).join('')}</div>
   ${p.fotos.length > 1 ? `<div class="${classe}__pontos" aria-hidden="true">${p.fotos.map((_, i) => `<span data-ponto aria-current="${i === 0}"></span>`).join('')}</div>` : ''}
 </div>`;
 }

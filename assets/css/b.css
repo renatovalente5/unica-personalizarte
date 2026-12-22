@@ -242,6 +242,7 @@ p { margin: 0; }
 .ficha { max-width: var(--max); margin: 0 auto; padding: 0 var(--lado); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .fotos__lista { display: grid; gap: 14px; padding-top: 28px; }
 .fotos__item { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: #E3D7C8; }
+.fotos__item--quadrada { aspect-ratio: 1 / 1; }
 .fotos__item img { width: 100%; height: 100%; object-fit: cover; }
 .fotos__pontos { display: none; }
 .ficha__info { position: sticky; top: min(108px, var(--preso-fundo)); display: grid; gap: 14px; padding: 28px 0 8px; }
