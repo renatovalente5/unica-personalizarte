@@ -5,10 +5,8 @@
     "manta-avo",
     "emblema",
     "toalha-eira",
-    "clube-porto",
     "toalha-faisca",
-    "toalha-casa-eira",
-    "clube-sporting"
+    "toalha-casa-eira"
   ],
   "resumo": "Toalhas, roupões, mantas, emblemas e peças para empresas, bordados por encomenda.",
   "preco": null,
@@ -28,7 +26,7 @@
           "nome": "Manta"
         },
         {
-          "nome": "Emblema ou clube"
+          "nome": "Emblema"
         },
         {
           "nome": "Para empresas e alojamentos"

@@ -1,13 +1,9 @@
 {
   "nome": "T-shirt estampada",
   "fotos": [
-    "tshirt-estampada-299eea54",
-    "tshirt-estampada-db58ae6a",
-    "tshirt-misfits",
-    "tshirt-burtons",
     "noiva"
   ],
-  "resumo": "A tua banda, série, filme ou ideia, estampada a cores. Também para grupos e despedidas.",
+  "resumo": "A tua ideia, frase ou fotografia, estampada a cores. Também para grupos e despedidas.",
   "preco": 12.5,
   "desde": true,
   "orcamento": false,
@@ -54,7 +50,7 @@
     {
       "nome": "A tua ideia",
       "tipo": "texto",
-      "exemplo": "a minha banda preferida"
+      "exemplo": "uma frase só nossa"
     }
   ],
   "composicao": "",

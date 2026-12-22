@@ -19,14 +19,6 @@
     "alt": "Sweatshirt cinzenta com duas amigas bordadas em traço, ao lado do desenho que deu origem ao bordado",
     "foco": "50% 50%"
   },
-  "hoodie-ironman": {
-    "alt": "Hoodie preto com o Homem de Ferro bordado a vermelho e dourado",
-    "foco": "50% 50%"
-  },
-  "hoodie-sporting": {
-    "alt": "Hoodie azul-escuro com o emblema do Sporting e «És o meu herói» bordados",
-    "foco": "50% 50%"
-  },
   "hoodie-frase": {
     "alt": "Hoodie cinzento com a frase «Pai, o primeiro herói, o amor para sempre» bordada",
     "foco": "50% 50%"
@@ -41,10 +33,6 @@
   },
   "tshirt-maquina": {
     "alt": "T-shirt azul-turquesa com um bordado em traço, acabada de sair da máquina",
-    "foco": "50% 50%"
-  },
-  "bebe-manta-leonor": {
-    "alt": "Manta de bebé branca e rosa com o nome «Leonor» bordado",
     "foco": "50% 50%"
   },
   "bebe-manta-gabriel": {
@@ -95,10 +83,6 @@
     "alt": "Toalha branca com uma inicial bordada e flores",
     "foco": "50% 50%"
   },
-  "toalha-sporting": {
-    "alt": "Toalha branca com o emblema do Sporting e «Alma de leão» bordados",
-    "foco": "50% 50%"
-  },
   "toalha-eira": {
     "alt": "Toalhas brancas bordadas para a Casa da Eira, uma casa de turismo rural",
     "foco": "50% 50%"
@@ -115,20 +99,8 @@
     "alt": "Emblema redondo bordado a azul com uma impressão digital e uma frase",
     "foco": "50% 50%"
   },
-  "clube-porto": {
-    "alt": "Sweatshirt branca com o emblema do FC Porto bordado",
-    "foco": "50% 50%"
-  },
-  "clube-sporting": {
-    "alt": "Hoodies com o emblema do Sporting bordado, sobre flores",
-    "foco": "50% 50%"
-  },
   "bastidor-cao": {
     "alt": "Retrato de um cão bordado preenchido, ainda no bastidor da máquina",
-    "foco": "50% 50%"
-  },
-  "tshirt-burtons": {
-    "alt": "T-shirt preta estampada com «The Burtons»",
     "foco": "50% 50%"
   },
   "bandana-charlie": {
@@ -271,10 +243,6 @@
     "alt": "Sweatshirt azul e tote bag com o retrato bordado de um cão, ao lado da fotografia que lhe deu origem",
     "foco": "85% 50%"
   },
-  "tshirt-misfits": {
-    "alt": "T-shirt preta estampada com a caveira dos Misfits",
-    "foco": "50% 50%"
-  },
   "tote-jack": {
     "alt": "Tote bag estampada com o retrato realista do gato «Jack»",
     "foco": "50% 50%"
@@ -326,12 +294,6 @@
   },
   "sweatshirt-bordada-9f3c24f3": {
     "alt": "Sweatshirt / Hoodie com retrato bordado"
-  },
-  "tshirt-estampada-299eea54": {
-    "alt": "T-shirt estampada"
-  },
-  "tshirt-estampada-db58ae6a": {
-    "alt": "T-shirt estampada"
   },
   "sweatshirt-estampada-3fc37bdf": {
     "alt": "Sweatshirt estampada"
