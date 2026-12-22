@@ -1,6 +1,9 @@
 // O site da ÚNICA (as três propostas usam este ficheiro): o pedido guardado no browser e o envio pelo WhatsApp,
 // as escolhas da ficha, a galeria, o menu, as filas que deslizam, os separadores que trocam no sítio e a barrinha
 // das propostas a sair no fim da página. Sem dependências.
+/* As visitas do site: a página e de onde se veio, sem cookies nem nada guardado no browser. Recarregar ou voltar atrás não é outra visita. */
+try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({ c: location.pathname, o: /^(reload|back_forward)$/.test((performance.getEntriesByType('navigation')[0] || {}).type) ? location.hostname : document.referrer ? new URL(document.referrer).hostname : '' })); } catch (e) { /* contar nunca estraga a página */ }
+
 (() => {
   const H = document.documentElement;
   const BASE = H.dataset.base || '';
