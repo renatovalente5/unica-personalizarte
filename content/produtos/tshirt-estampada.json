@@ -4,21 +4,10 @@
     "noiva"
   ],
   "resumo": "A tua ideia, frase ou fotografia, estampada a cores. Também para grupos e despedidas.",
-  "preco": 12.5,
-  "desde": true,
+  "preco": 15,
+  "desde": false,
   "orcamento": false,
   "opcoes": [
-    {
-      "nome": "Estampado",
-      "valores": [
-        {
-          "nome": "Só à frente (12,50 €)"
-        },
-        {
-          "nome": "Frente e costas (15 €)"
-        }
-      ]
-    },
     {
       "nome": "Tamanho",
       "valores": [
