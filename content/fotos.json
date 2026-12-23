@@ -337,5 +337,41 @@
   "caneca-moods": {
     "alt": "Caneca branca com a palavra «Moods» e bonecos com várias expressões",
     "foco": "50% 50%"
+  },
+  "sweat-patudo-aguarela": {
+    "alt": "Sweatshirt bege com um cão teckel pintado em aguarela e uma pata estampados à frente",
+    "foco": "50% 50%"
+  },
+  "tshirt-favourite-problem": {
+    "alt": "T-shirt branca com a frase estampada «My wife is my favourite problem»",
+    "foco": "50% 50%"
+  },
+  "sweat-ew-people": {
+    "alt": "Sweatshirt branca com um gato preto a espreitar e a frase estampada «Ew, people»",
+    "foco": "50% 50%"
+  },
+  "hoodie-parafuso": {
+    "alt": "Hoodie preto com a frase estampada «Se alguém encontrar um parafuso é meu»",
+    "foco": "50% 50%"
+  },
+  "tshirt-overthinker": {
+    "alt": "T-shirt cor-de-rosa com um cérebro a sorrir e a frase estampada «Professional overthinker»",
+    "foco": "50% 50%"
+  },
+  "hoodie-projeto": {
+    "alt": "Hoodie azul-escuro com a frase estampada «Você é o projeto mais importante da sua vida»",
+    "foco": "50% 50%"
+  },
+  "caneca-morning": {
+    "alt": "Caneca branca com a frase «A fun thing to do in the morning is not talk to me»",
+    "foco": "50% 50%"
+  },
+  "sweat-dog-mom": {
+    "alt": "Sweatshirt bordeaux com uma pata de cão e as palavras estampadas «Dog mom»",
+    "foco": "50% 50%"
+  },
+  "sweat-love-gatos": {
+    "alt": "Sweatshirt cinzenta com a palavra estampada «Love», desenhada com gatos pretos",
+    "foco": "50% 50%"
   }
 }

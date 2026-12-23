@@ -1,0 +1,55 @@
+{
+  "nome": "Sweatshirt O Projeto Mais Importante",
+  "fotos": [
+    "hoodie-projeto"
+  ],
+  "resumo": "Com a frase «Você é o projeto mais importante da sua vida».",
+  "preco": 25,
+  "desde": false,
+  "orcamento": false,
+  "opcoes": [
+    {
+      "nome": "Modelo",
+      "valores": [
+        {
+          "nome": "Sem capuz"
+        },
+        {
+          "nome": "Com capuz"
+        }
+      ]
+    },
+    {
+      "nome": "Tamanho",
+      "valores": [
+        {
+          "nome": "XS"
+        },
+        {
+          "nome": "S"
+        },
+        {
+          "nome": "M"
+        },
+        {
+          "nome": "L"
+        },
+        {
+          "nome": "XL"
+        },
+        {
+          "nome": "XXL"
+        }
+      ]
+    },
+    {
+      "nome": "Cor da peça",
+      "tipo": "texto",
+      "exemplo": "azul-escuro, como na fotografia"
+    }
+  ],
+  "composicao": "",
+  "categoria": "estampados",
+  "publicado": true,
+  "ordem": 90
+}

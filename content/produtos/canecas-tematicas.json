@@ -1,10 +1,11 @@
 {
-  "nome": "Canecas de janeiro",
+  "nome": "Canecas temáticas",
   "fotos": [
     "caneca-2027",
-    "caneca-moods"
+    "caneca-moods",
+    "caneca-morning"
   ],
-  "resumo": "Dois desenhos para começar o ano.",
+  "resumo": "Com frases e desenhos já prontos. Escolhe a tua.",
   "preco": 8,
   "desde": false,
   "orcamento": false,
@@ -17,6 +18,9 @@
         },
         {
           "nome": "Moods"
+        },
+        {
+          "nome": "A fun thing to do in the morning"
         }
       ]
     }

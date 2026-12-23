@@ -109,6 +109,7 @@ const JUNTAS = {
   'hoodie-bordado': 'sweatshirt-bordada',
   'toalhas-bordadas': 'outras-pecas', 'manta-bordada': 'outras-pecas', 'clubes-emblemas': 'outras-pecas', empresas: 'outras-pecas',
   'tote-bandana': 'tote-estampada',
+  'caneca-do-mes': 'canecas-tematicas',   // mudou de nome a 23 dez 2026
 };
 for (const [antiga, nova] of Object.entries(JUNTAS)) {
   const p = pecas.find((x) => x.id === nova);
