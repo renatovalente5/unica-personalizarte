@@ -3,33 +3,13 @@
   "fotos": [
     "sweat-riqueza",
     "sweat-olhar",
-    "natal-familias-q",
-    "sweatshirt-estampada-3fc37bdf",
-    "natal-engracados-q",
-    "natal-gravidas-q"
+    "sweatshirt-estampada-3fc37bdf"
   ],
-  "resumo": "A sweatshirt que imaginaste, exatamente ao teu gosto. Ou uma da coleção de Natal.",
+  "resumo": "A sweatshirt que imaginaste, exatamente ao teu gosto.",
   "preco": 25,
   "desde": false,
   "orcamento": false,
   "opcoes": [
-    {
-      "nome": "Estampado",
-      "valores": [
-        {
-          "nome": "A minha ideia"
-        },
-        {
-          "nome": "Natal — Famílias"
-        },
-        {
-          "nome": "Natal — Engraçados"
-        },
-        {
-          "nome": "Natal — Grávidas"
-        }
-      ]
-    },
     {
       "nome": "Modelo",
       "valores": [
