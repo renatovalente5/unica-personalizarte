@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
+import { conferirAssinatura } from '../src/assinatura-r-digital.mjs';
 import { whatsappDe, noSite, nomeDoArtigo } from '../src/lib/regras.mjs';
 import { anotar } from '../src/dados.mjs';
 
@@ -83,6 +84,7 @@ for (const f of paginas) {
   const rodape = html.slice(html.lastIndexOf('<footer'));
   const noRodape = (rodape.match(/livroreclamacoes\.pt/g) || []).length;
   if (noRodape !== 1) falha(`${rel}: o Livro de Reclamações tem de estar no rodapé (uma vez)`);
+  for (const e of conferirAssinatura(html)) falha(`${rel}: ${e}`);
   if (livros - noRodape > 0 && !/\/termos\//.test(rel) && !dela('livroreclamacoes.pt')) falha(`${rel}: o Livro de Reclamações fora do rodapé`);
   const texto = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   const proibidas = procurarFrasesProibidas(texto).filter((p) => !jaDitas.has(p.frase));

@@ -7,6 +7,7 @@ import { MARCA, INICIO, ANO, esc, url, asset, foto, logotipo, icone, curva, prec
 import { ENCOMENDAR, SOBRE, CONTACTOS, ERRO, canalHtml, livro, identificacao } from './conteudo.mjs';
 import { formPeca, cartao, fotosTodas, migalhas, pedidoCorpo, passosHtml, entregasCurto } from './partes.mjs';
 import { paragrafos } from './paginas-texto.mjs';
+import { assinatura } from './assinatura-r-digital.mjs';
 
 const ESQ = [
   { id: 'pecas', t: 'Peças', href: '/pecas/' },
@@ -65,6 +66,7 @@ function rodape() {
     <span class="rodape__copy">© ${ANO} ${esc(MARCA.nomeLongo)}</span>
     <span class="rodape__legais"><a href="${url('/termos/')}">Termos</a><a href="${url('/privacidade/')}">Privacidade</a>${livro()}</span>
   </div>
+  ${assinatura()}
 </footer>`;
 }
 
