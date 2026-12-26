@@ -17,7 +17,10 @@ export function documento(v, pg) {
   const nome = MARCA.nomeLongo;
   // a página inicial diz o que é e onde (quem procura «bordados em Vila do Conde» no Google); o conceito vai na descrição
   const titulo = pg.inicio ? `${nome} — bordados e estampados em ${MARCA.local}` : `${pg.titulo} · ${MARCA.nome}`;
-  const descricao = pg.descricao || MARCA.descricao;
+  // Curta de mais, a descrição não diz nada no Google: a frase de uma peça («Com o teu nome.») leva o nome dela à frente, e uma vazia (ou que
+  // nem assim chega) dá lugar à da marca.
+  const NOSSA = `Bordados e estampados personalizados, feitos em ${MARCA.local}.`;
+  const descricao = [pg.descricao, pg.descricao && `${pg.titulo}: ${pg.descricao}`, MARCA.descricao, NOSSA].find((t) => typeof t === 'string' && t.trim().length >= 20);
   const imagem = pg.imagem || absolutoAsset(`/assets/marca/partilha-${CFG.variante}.jpg`);
   const indexar = !CFG.previa && pg.indexar !== false;
   const ld = (pg.ld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n');
@@ -75,8 +78,8 @@ export function ldInicio() {
     { '@context': 'https://schema.org', '@type': 'WebSite', name: MARCA.nomeLongo, alternateName: NOMES_ANTIGOS, url: absoluto('/') },
     {
       '@context': 'https://schema.org', '@type': 'Organization', name: MARCA.nomeLongo, alternateName: NOMES_ANTIGOS, url: absoluto('/'),
-      logo: absolutoAsset('/assets/marca/icone-512.png'), slogan: MARCA.lema,
-      sameAs: [instagramUrl(), MARCA.facebook],
+      logo: absolutoAsset('/assets/marca/icone-512.png'), slogan: MARCA.lema || undefined,
+      sameAs: [MARCA.instagram && instagramUrl(), MARCA.facebook].filter(Boolean),
       address: { '@type': 'PostalAddress', addressLocality: MARCA.local, addressCountry: 'PT' },
     },
   ];

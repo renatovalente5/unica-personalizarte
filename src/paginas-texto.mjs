@@ -34,13 +34,16 @@ export function lerPagina(texto) {
   return { cabeca, intro, seccoes };
 }
 
-/** Uma linha de Markdown em HTML (escapado): **negrito**, *itálico* e [ligações](…). */
-export function emLinha(t, { url = (u) => u, marcadores = {} } = {}) {
+/** Uma linha de Markdown em HTML (escapado): **negrito**, *itálico* e [ligações](…). Uma ligação para uma página que o site não tem
+ *  (`existe`) fica só com o texto. */
+export function emLinha(t, { url = (u) => u, marcadores = {}, existe = () => true } = {}) {
   let h = esc(String(t ?? '').replace(/\{\{(\w+)\}\}/g, (m, k) => (k in marcadores ? marcadores[k] : m)));
   h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
   h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, u) => {
     const externo = /^https?:/.test(u);
-    const destino = externo || /^(mailto|tel):/.test(u) ? u : url(u);
+    const deFora = externo || /^(mailto|tel):/.test(u);
+    if (!deFora && !existe(u)) return txt;
+    const destino = deFora ? u : url(u);
     return `<a href="${destino}"${externo ? ' rel="noopener" target="_blank"' : ''}>${txt}</a>`;
   });
   return h;

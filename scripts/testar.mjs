@@ -2,11 +2,14 @@
 // Confere em todas as páginas: um <h1>, título e descrição, noindex na pré-visualização, as ligações internas e as
 // imagens a existirem, o WhatsApp de content/site.json, o Livro de Reclamações só no rodapé, as frases que a lei
 // proíbe (legal-comum) e, com --final, que já não há «[por confirmar». Não depende das peças de agora: a Joana muda-as
-// no painel.
+// no painel. O QUE ELA LÁ ESCREVE não pára a publicação por uma regra dos nossos textos (a marca em maiúsculas, a grafia
+// nova, como se pede a fotografia): essas só contam no que não vem do conteúdo. O que a lei não deixa dizer pára na mesma,
+// e a anotação diz-lhe em que ecrã está.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
-import { whatsappDe } from '../src/lib/regras.mjs';
+import { whatsappDe, noSite, nomeDoArtigo } from '../src/lib/regras.mjs';
+import { anotar } from '../src/dados.mjs';
 
 const args = process.argv.slice(2);
 const final = args.includes('--final');
@@ -15,9 +18,26 @@ const raiz = new URL('..', import.meta.url).pathname;
 const site = join(raiz, pasta);
 let falhas = 0;
 let n = 0;
-const falha = (m) => { falhas += 1; if (falhas <= 60) console.log('FALHA', m); };
+// (o que não é do conteúdo só o Renato o corrige: o painel lê as anotações)
+const falha = (m, { dela = false } = {}) => { falhas += 1; if (falhas <= 60) console.log('FALHA', m); if (falhas <= 5) anotar('error', dela ? m : `Conferir o site: ${m} (Só o Renato pode corrigir.)`); };
 // o WhatsApp é o de content/site.json (o painel muda-o): todas as ligações wa.me têm de ir para ele
 const WA = whatsappDe(JSON.parse(readFileSync(join(raiz, 'content', 'site.json'), 'utf8')).contactos?.whatsapp);
+
+// ——— o que a Joana escreve no painel: [ecrã, texto] ———
+const lerJson = (c) => JSON.parse(readFileSync(join(raiz, 'content', c), 'utf8'));
+const textosDe = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(textosDe) : []);
+const produtos = readdirSync(join(raiz, 'content', 'produtos')).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), lerJson(`produtos/${f}`)]).filter(([, a]) => noSite(a));
+const conteudo = [
+  ...produtos.map(([slug, a]) => [`Peças › ${nomeDoArtigo(a, slug)}`, a]),
+  ['Dados da marca', lerJson('site.json')], ['Página inicial', lerJson('inicio.json')], ['Tipos de peça', lerJson('categorias.json')], ['Fotografias', lerJson('fotos.json')],
+  ['Sobre', readFileSync(join(raiz, 'content', 'paginas', 'sobre.md'), 'utf8')], ['Como encomendar', readFileSync(join(raiz, 'content', 'paginas', 'como-encomendar.md'), 'utf8')],
+].flatMap(([ecra, v]) => textosDe(v).map((t) => [ecra, t]));
+const escrito = conteudo.map(([, t]) => t).join('\n').toLowerCase();
+/** Isto vem do que ela escreveu? */
+const dela = (t) => escrito.includes(String(t).toLowerCase());
+const proibidasDela = new Map(conteudo.flatMap(([ecra, t]) => procurarFrasesProibidas(t).map((p) => [`${ecra}: «${p.frase}» é uma frase que a lei não deixa usar. Tira-a.`, p.frase])));
+for (const m of proibidasDela.keys()) falha(m, { dela: true });
+const jaDitas = new Set(proibidasDela.values());
 
 const paginas = [];
 (function andar(d) {
@@ -58,32 +78,34 @@ for (const f of paginas) {
       if (u && !resolve(u, f)) falha(`${rel}: imagem que não existe ${u}`);
     }
   }
-  for (const m of html.matchAll(/href="https:\/\/wa\.me\/([^"?]+)/g)) if (m[1] !== WA) falha(`${rel}: WhatsApp ${m[1]}`);
+  for (const m of html.matchAll(/href="https:\/\/wa\.me\/([^"?]+)/g)) if (m[1] !== WA && !dela(`wa.me/${m[1]}`)) falha(`${rel}: WhatsApp ${m[1]}`);
   const livros = (html.match(/livroreclamacoes\.pt/g) || []).length;
   const rodape = html.slice(html.lastIndexOf('<footer'));
   const noRodape = (rodape.match(/livroreclamacoes\.pt/g) || []).length;
   if (noRodape !== 1) falha(`${rel}: o Livro de Reclamações tem de estar no rodapé (uma vez)`);
-  if (livros - noRodape > 0 && !/\/termos\//.test(rel)) falha(`${rel}: o Livro de Reclamações fora do rodapé`);
+  if (livros - noRodape > 0 && !/\/termos\//.test(rel) && !dela('livroreclamacoes.pt')) falha(`${rel}: o Livro de Reclamações fora do rodapé`);
   const texto = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
-  const proibidas = procurarFrasesProibidas(texto);
-  if (proibidas.length) falha(`${rel}: frases proibidas: ${proibidas.map((p) => p.frase || p).join(', ')}`);
-  if (/sem (dar )?justifica/i.test(texto)) falha(`${rel}: «sem justificação» (nunca incentivar a desistência)`);
+  const proibidas = procurarFrasesProibidas(texto).filter((p) => !jaDitas.has(p.frase));
+  if (proibidas.length) falha(`${rel}: frases proibidas: ${proibidas.map((p) => p.frase).join(', ')}`);
+  const incentiva = texto.match(/sem (?:dar )?justifica/i);
+  if (incentiva && !dela(incentiva[0])) falha(`${rel}: «sem justificação» (nunca incentivar a desistência)`);
   if (final && /\[por confirmar/.test(html)) falha(`${rel}: ainda tem «[por confirmar»`);
-  if (/\bnós\b.*\btestámos\b/i.test(texto)) falha(`${rel}: texto meu no plural`);
+  if (/\bnós\b.*\btestámos\b/i.test(texto) && !dela('testámos')) falha(`${rel}: texto meu no plural`);
   // a revisão de 1 dez 2026: a marca escreve-se ÚNICA, os textos (e as descrições das fotografias) na grafia nova, e a
   // fotografia só se pede quando a peça a leva (as linhas da ficha e o passo 2 valem para todas as peças)
   const visivel = `${texto} ${[...html.matchAll(/\s(?:alt|aria-label|content)="([^"]*)"/g)].map((m) => m[1]).join(' ')} ${[...html.matchAll(/href="https:\/\/wa\.me\/[^"?]*\?text=([^"]*)"/g)].map((m) => decodeURIComponent(m[1])).join(' ')}`;
-  if (/(?<![A-Za-zÀ-ÿ])Única(?![A-Za-zÀ-ÿ])/.test(visivel)) falha(`${rel}: «Única» (a marca escreve-se ÚNICA)`);
-  const antigas = visivel.match(/(?<![A-Za-zÀ-ÿ])(?:recep[cç]|correc[cç]|excep[cç]|protec[cç]|direc[cç]|selec[cç]|colec[cç]|ac[cç]ão|actua|electr|eléctr|efectu|factur|óptim|objectiv|respectiv|adop[cç])[A-Za-zÀ-ÿ]*/gi);
-  if (antigas) falha(`${rel}: grafia antiga: ${[...new Set(antigas)].join(', ')}`);
-  if (/A fotografia envias depois|envia a fotografia na mesma conversa|Com a fotografia, na mesma conversa/.test(texto)) falha(`${rel}: a fotografia pedida como se todas as peças a levassem`);
+  if (/(?<![A-Za-zÀ-ÿ])Única(?![A-Za-zÀ-ÿ])/.test(visivel) && !conteudo.some(([, t]) => /(?<![A-Za-zÀ-ÿ])Única(?![A-Za-zÀ-ÿ])/.test(t))) falha(`${rel}: «Única» (a marca escreve-se ÚNICA)`);
+  const antigas = (visivel.match(/(?<![A-Za-zÀ-ÿ])(?:recep[cç]|correc[cç]|excep[cç]|protec[cç]|direc[cç]|selec[cç]|colec[cç]|ac[cç]ão|actua|electr|eléctr|efectu|factur|óptim|objectiv|respectiv|adop[cç])[A-Za-zÀ-ÿ]*/gi) || []).filter((p) => !dela(p));
+  if (antigas.length) falha(`${rel}: grafia antiga: ${[...new Set(antigas)].join(', ')}`);
+  const pedida = texto.match(/A fotografia envias depois|envia a fotografia na mesma conversa|Com a fotografia, na mesma conversa/);
+  if (pedida && !dela(pedida[0])) falha(`${rel}: a fotografia pedida como se todas as peças a levassem`);
 }
 
 // o CSS do site existe e a barrinha das propostas já não
 if (!existsSync(join(site, 'assets', 'css', 'b.css'))) falha('falta o CSS do site (b.css)');
 for (const f of paginas) if (/class="propostas"/.test(readFileSync(f, 'utf8'))) falha(`${f.replace(site, '')}: ainda tem a barrinha das propostas`);
 const pj = JSON.parse(readFileSync(join(site, 'pecas.json'), 'utf8'));
-if (pj.length < 1) falha('pecas.json sem peças');
+if (pj.length < 1 && produtos.length) falha('pecas.json sem peças');
 
 // o mapa do site: só no domínio a sério. Cada endereço é uma página que existe, com o canonical igual a ele e sem
 // noindex; e todas as páginas com canonical estão lá. O robots.txt aponta para ele.

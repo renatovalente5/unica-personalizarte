@@ -3,7 +3,7 @@
 // ao descer); capa com o texto e, ao lado, as fotografias das peças a passar num quadro (30 nov 2026, a pedido da
 // Joana; o vídeo da máquina passou para a secção do processo); tipos de peça numa fila, com o nome e o lema; loja
 // com a coluna dos tipos; ficha com as fotografias umas por baixo das outras e as escolhas em listas; botões rectos.
-import { MARCA, INICIO, ANO, esc, url, asset, foto, logotipo, icone, curva, preco, categorias, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, WA_IDEIA, instagramUrl } from './util.mjs';
+import { MARCA, INICIO, ANO, esc, url, asset, foto, logotipo, icone, curva, preco, comPecas, existePagina, pecasDe, destaques, urlCategoria, pecas, categoria, waUrl, WA_GERAL, WA_IDEIA, instagramUrl } from './util.mjs';
 import { ENCOMENDAR, SOBRE, CONTACTOS, ERRO, canalHtml, livro, identificacao } from './conteudo.mjs';
 import { formPeca, cartao, fotosTodas, migalhas, pedidoCorpo, passosHtml, entregasCurto } from './partes.mjs';
 import { paragrafos } from './paginas-texto.mjs';
@@ -33,7 +33,7 @@ function cabecalho(pg) {
   <div class="gaveta__topo"><button type="button" class="gaveta__fechar" data-menu-fechar>${icone('fechar')}<span>Fechar</span></button></div>
   <nav aria-label="Menu"><ul class="gaveta__lista">${ligacoes(pg, [...ESQ, ...DIR])}</ul>
   <p class="gaveta__rotulo">Tipos de peça</p>
-  <ul class="gaveta__cats">${categorias.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul></nav>
+  <ul class="gaveta__cats">${comPecas().map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul></nav>
   <a class="botao botao--linha gaveta__wa" href="${waUrl(WA_GERAL)}" rel="noopener" target="_blank">${icone('whatsapp')}<span>Falar no WhatsApp</span></a>
 </dialog>`;
 }
@@ -43,11 +43,11 @@ function rodape() {
   <div class="rodape__dentro">
     <div class="rodape__marca">
       ${logotipo('logo', { classe: 'rodape__logo' })}
-      <p>${esc(MARCA.lema)}</p>
+      ${MARCA.lema ? `<p>${esc(MARCA.lema)}</p>` : ''}
       <div class="rodape__redes">${MARCA.instagram ? `<a href="${instagramUrl()}" rel="noopener" target="_blank" aria-label="Instagram">${icone('instagram')}</a>` : ''}${MARCA.facebook ? `<a href="${esc(MARCA.facebook)}" rel="noopener" target="_blank" aria-label="Facebook">${icone('facebook')}</a>` : ''}</div>
     </div>
     <nav class="rodape__cols" aria-label="Rodapé">
-      <div><h2>Peças</h2><ul>${categorias.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul></div>
+      <div><h2>Peças</h2><ul>${comPecas().map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul></div>
       <div><h2>Ajuda</h2><ul>
         <li><a href="${url('/como-encomendar/')}">Como encomendar</a></li>
         <li><a href="${url('/pedido/')}">O teu pedido</a></li>
@@ -97,7 +97,7 @@ function inicio() {
 
 <section class="secao tipos" aria-labelledby="t-tipos">
   <div class="secao__topo"><h2 id="t-tipos">O que fazemos</h2></div>
-  <ul class="tipos__fila">${categorias.map((c) => `<li><a class="tipo" href="${urlCategoria(c)}">
+  <ul class="tipos__fila">${comPecas().map((c) => `<li><a class="tipo" href="${urlCategoria(c)}">
     <span class="tipo__foto">${foto(c.foto, { sizes: '(min-width: 1001px) 200px, 42vw' })}</span>
     <span class="tipo__nome">${esc(c.nome)}</span>${c.lema ? `<span class="tipo__lema">${esc(c.lema)}</span>` : ''}
   </a></li>`).join('')}</ul>
@@ -135,7 +135,7 @@ ${d.length ? `
       ${I.frase ? `<p class="ideia__frase">${esc(I.frase)}</p>` : ''}
     </div>
     <div class="ideia__corpo">
-      ${I.texto ? paragrafos(I.texto, { url }) : ''}
+      ${I.texto ? paragrafos(I.texto, { url, existe: existePagina }) : ''}
       <a class="botao botao--claro" href="${waUrl(WA_IDEIA)}" rel="noopener" target="_blank">${icone('whatsapp')}<span>${esc(I.botao || 'Falar no WhatsApp')}</span></a>
       ${I.nota ? `<p class="ideia__nota">${esc(I.nota)}</p>` : ''}
     </div>
@@ -175,7 +175,7 @@ function pecasPagina(c) {
   <div class="loja__corpo">
     <nav class="loja__tipos separadores" aria-label="Tipos de peça" data-separadores><div class="separadores__fila">
       <a href="${url('/pecas/')}"${!c ? ' aria-current="page"' : ''}>Todas</a>
-      ${categorias.map((x) => `<a href="${urlCategoria(x)}"${c && c.id === x.id ? ' aria-current="page"' : ''}>${esc(x.nome)}</a>`).join('')}
+      ${comPecas(c?.id).map((x) => `<a href="${urlCategoria(x)}"${c && c.id === x.id ? ' aria-current="page"' : ''}>${esc(x.nome)}</a>`).join('')}
     </div></nav>
     <div class="loja__painel" data-painel>
       <div class="grelha grelha--3">${lista.map((p) => cartao(p, { sizes: '(min-width: 1000px) 25vw, 50vw', segunda: true, categoriaVisivel: !c })).join('')}</div>
@@ -228,10 +228,10 @@ function sobre() {
 
 function encomendar() {
   return `<section class="pagina">
-  <header class="pagina__topo"><h1>${esc(ENCOMENDAR.titulo)}</h1><p>${esc(ENCOMENDAR.frase)}</p></header>
+  <header class="pagina__topo"><h1>${esc(ENCOMENDAR.titulo)}</h1>${ENCOMENDAR.frase ? `<p>${esc(ENCOMENDAR.frase)}</p>` : ''}</header>
   ${ENCOMENDAR.introHtml ? `<div class="encomendar__intro">${ENCOMENDAR.introHtml}</div>` : ''}
   <div class="encomendar">
-    ${passosHtml('passos')}
+    ${ENCOMENDAR.passos.length ? passosHtml('passos') : ''}
     <aside class="encomendar__info">
       ${ENCOMENDAR.entregas.map((x) => `<div><h2>${esc(x.t)}</h2><p>${x.d}</p></div>`).join('')}
       <div><h2>Pagamento</h2><p>${ENCOMENDAR.pagamento}</p></div>

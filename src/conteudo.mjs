@@ -6,13 +6,13 @@ import {
   COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO,
   textoGarantia, ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, livroReclamacoes,
 } from '../legal-comum/index.mjs';
-import { MARCA, PAGINAS, esc, url, porConfirmar, waUrl, WA_GERAL, instagramUrl, icone } from './util.mjs';
+import { MARCA, PAGINAS, esc, url, existePagina, porConfirmar, waUrl, WA_GERAL, instagramUrl, icone } from './util.mjs';
 import { lerPagina, paragrafos, emLinha, semNumero, listaDeFotos } from './paginas-texto.mjs';
 
 const e = MARCA.empresa;
 const P = MARCA.pedido;
 const MARCADORES = { marca: MARCA.nome, localidade: MARCA.local };
-const md = { url, marcadores: MARCADORES };
+const md = { url, marcadores: MARCADORES, existe: existePagina };
 const valor = (v, falta) => (typeof v === 'string' && v.trim() ? esc(v.trim()) : porConfirmar(falta));
 const emailHtml = MARCA.email ? `<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>` : porConfirmar('email');
 const paragrafosLegais = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join('');

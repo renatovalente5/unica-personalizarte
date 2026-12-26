@@ -71,6 +71,9 @@ export const categoria = (id) => categorias.find((c) => c.id === id);
 export const pecasDe = (cat) => pecas.filter((p) => p.categoria === cat);
 /** As mais pedidas: as que a Joana escolheu na página inicial (as escondidas não aparecem). */
 export const destaques = (n = 4) => (INICIO.destaques.pecas || []).map(peca).filter(Boolean).slice(0, n);
+/** Os tipos que se mostram nos menus e na página inicial: os que têm alguma peça no site (a Joana pode tirar todas as de um) e o da página
+ *  aberta («aqui»). A página de cada um continua no endereço dela. */
+export const comPecas = (aqui = null) => (pecas.length ? categorias.filter((c) => c.id === aqui || pecasDe(c.id).length) : categorias);
 export const urlPeca = (p) => url(`/pecas/${p.categoria}/${p.id}/`);
 export const urlCategoria = (c) => url(`/pecas/${c.id}/`);
 
@@ -85,6 +88,16 @@ export function preco(p, { curto = false } = {}) {
   }
   if (p.orcamento || PRODUCAO) return '<span class="preco preco--orcamento">Sob orçamento</span>';
   return `<span class="preco preco--falta">${curto ? '<span class="por-confirmar">[preço por confirmar]</span>' : porConfirmar('preço')}</span>`;
+}
+
+/** Um endereço de dentro do site é de uma página que existe? O que a Joana escreve numa ligação («[a sweatshirt](/pecas/bordados/…/)») pode ser de
+ *  uma peça que ela entretanto tirou do site: fica só o texto (paginas-texto.mjs), e a publicação não pára por isso. */
+const FIXAS = ['/', '/pecas/', '/pedido/', '/sobre/', '/como-encomendar/', '/contactos/', '/termos/', '/privacidade/'];
+export function existePagina(u) {
+  const c = `${String(u).split(/[?#]/)[0].replace(/\/$/, '')}/`;
+  const [, tipo, id] = /^\/pecas\/([^/]+)\/(?:([^/]+)\/)?$/.exec(c) || [];
+  // uma peça que mudou de tipo: o endereço dela nos outros tipos reencaminha (build.mjs)
+  return FIXAS.includes(c) || (Boolean(categoria(tipo)) && (id === undefined || Boolean(peca(id))));
 }
 
 // ——— WhatsApp: só a ligação, sem mostrar o número (regra do Renato) ———
