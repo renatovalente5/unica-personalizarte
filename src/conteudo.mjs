@@ -124,7 +124,7 @@ export const PRIVACIDADE = {
 ${identificacao()}
 <h2>Que dados e para quê</h2>
 <ul>
-  <li><strong>Mensagens:</strong> o nome, o número e o que nos escreve no WhatsApp, no Instagram ou no Facebook, para responder e tratar do pedido (12 meses).</li>
+  <li><strong>Mensagens:</strong> o nome, o número e o que nos escreve no WhatsApp, no Instagram ou no Facebook, para responder e tratar do pedido. Guardamos estas mensagens enquanto fizerem falta para isso.</li>
   <li><strong>Fotografias:</strong> as que nos envia para fazermos a peça. Usamo-las só para isso e apagamo-las depois de a peça estar entregue, salvo se nos autorizar a mostrar o trabalho.</li>
   <li><strong>Encomendas:</strong> nome, morada de entrega, contacto e NIF (se o der), para enviar e faturar a encomenda (execução do contrato e obrigações fiscais). Guardamos as encomendas 10 anos, como a lei fiscal obriga.</li>
   <li><strong>Este site</strong> não usa cookies e não tem formulários que nos enviem dados. O pedido fica guardado só no seu browser (armazenamento local), para não se perder de página para página; não nos chega nada até o enviar pelo WhatsApp.</li>
