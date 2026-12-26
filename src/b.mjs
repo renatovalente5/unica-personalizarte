@@ -178,7 +178,7 @@ function pecasPagina(c) {
       ${comPecas(c?.id).map((x) => `<a href="${urlCategoria(x)}"${c && c.id === x.id ? ' aria-current="page"' : ''}>${esc(x.nome)}</a>`).join('')}
     </div></nav>
     <div class="loja__painel" data-painel>
-      <div class="grelha grelha--3">${lista.map((p) => cartao(p, { sizes: '(min-width: 1000px) 25vw, 50vw', segunda: true, categoriaVisivel: !c })).join('')}</div>
+      ${lista.length ? `<div class="grelha grelha--3">${lista.map((p) => cartao(p, { sizes: '(min-width: 1000px) 25vw, 50vw', segunda: true, categoriaVisivel: !c })).join('')}</div>` : '<p>De momento não há peças aqui.</p>'}
     </div>
   </div>
 </section>`;
