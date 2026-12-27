@@ -103,6 +103,24 @@ for (const f of paginas) {
   if (pedida && !dela(pedida[0])) falha(`${rel}: a fotografia pedida como se todas as peças a levassem`);
 }
 
+// 27 dez 2026: antes do pedido, cada ficha diz quem faz a peça e se há 14 dias para desistir; a página do pedido também; as
+// condições seguem na mensagem do WhatsApp; e os Termos não prometem emails que ninguém manda.
+{
+  const simples = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '');
+  const fichas = paginas.filter((f) => /\/pecas\/[^/]+\/[^/]+\/index\.html$/.test(f)).map((f) => [f, readFileSync(f, 'utf8')]).filter(([, h]) => !/http-equiv="refresh"/.test(h));
+  for (const [f, h] of fichas) {
+    const t = simples(h);
+    if (!/Feito por: .+@/.test(t)) falha(`${f.replace(site, '')}: não diz quem faz a peça, com o contacto`);
+    if (!/14 dias para desistir/.test(t)) falha(`${f.replace(site, '')}: não diz se há 14 dias para desistir`);
+    if (/(prende|porta)[- ]chu(cha|peta)s?/i.test(t.slice(0, t.indexOf('Mais alguma coisa'))) && !/primeiro sinal de dano/.test(t)) falha(`${f.replace(site, '')}: um prende-chuchas sem o aviso de segurança`);
+  }
+  const ler2 = (c) => readFileSync(join(site, c), 'utf8');
+  if (!/não têm os 14 dias para desistir/.test(simples(ler2('pedido/index.html')))) falha('/pedido/: não diz que as peças personalizadas não têm os 14 dias');
+  if (/em anexo|aviso de receção por email/.test(simples(ler2('termos/index.html')))) falha('/termos/: promete um email que ninguém manda');
+  if (!/Condições: \$\{new URL\(/.test(ler2('assets/js/site.js'))) falha('site.js: a mensagem do WhatsApp não leva a ligação para as condições');
+  for (const n of ['CTT – Correios de Portugal, S.A.', 'R-Digital']) if (!ler2('privacidade/index.html').includes(`<strong>${n}</strong>`)) falha(`/privacidade/: falta ${n}`);
+}
+
 // o CSS do site existe e a barrinha das propostas já não
 if (!existsSync(join(site, 'assets', 'css', 'b.css'))) falha('falta o CSS do site (b.css)');
 for (const f of paginas) if (/class="propostas"/.test(readFileSync(f, 'utf8'))) falha(`${f.replace(site, '')}: ainda tem a barrinha das propostas`);

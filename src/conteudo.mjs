@@ -3,8 +3,8 @@
 // (só na pré-visualização). A identificação NÃO vai no rodapé: Contactos, Termos e Privacidade. O Livro de
 // Reclamações só no rodapé, discreto.
 import {
-  COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO,
-  textoGarantia, ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, livroReclamacoes,
+  COMO_SE_FAZ_A_ENCOMENDA, LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, formularioLivreResolucao,
+  avisoDe, avisosPeloNome, correioDe, textoGarantia, ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, livroReclamacoes,
 } from '../legal-comum/index.mjs';
 import { MARCA, PAGINAS, esc, url, existePagina, porConfirmar, waUrl, WA_GERAL, instagramUrl, icone } from './util.mjs';
 import { lerPagina, paragrafos, emLinha, semNumero, listaDeFotos } from './paginas-texto.mjs';
@@ -34,6 +34,27 @@ export const LINHAS_DA_FICHA = [
 ];
 /** As peças com o desenho já feito: não levam fotografia nem desenho para aprovar. */
 export const DESENHO_FEITO = new Set(['canecas-tematicas', 'sweatshirt-ew-people', 'sweatshirt-dog-mom', 'sweatshirt-love', 'sweatshirt-parafuso', 'sweatshirt-projeto', 'tshirt-overthinker', 'tshirt-favourite-problem']);
+
+/* O que a lei quer junto da peça, antes do pedido: se há 14 dias para desistir (DL 24/2014, art. 4.º, n.º 1, m) e p)), quem a faz,
+   com a morada e o email, e o aviso de segurança que ela pede (Reg. (UE) 2023/988, art. 19.º). O aviso das peças de bebé sai do
+   nome (legal-comum), e serve também para as que a Joana juntar no painel. */
+const AVISO_DE = Object.freeze({ vela: 'vela', 'estatueta-patudo': 'decoracao-infantil', 'estatueta-pessoas': 'decoracao-infantil', 'bola-natal': 'decoracao-infantil' });
+export function avisoDaPeca(p) {
+  const chaves = [...new Set([...avisosPeloNome(p.nome), AVISO_DE[p.id]].filter(Boolean))];
+  if (!chaves.length) return null;
+  // numa ficha com várias peças («Babetes, fraldas e prende-chuchas»), diz-se de qual é
+  const varias = chaves.includes('prende-chupeta') && /,| e /.test(p.nome);
+  return { rotulo: varias ? 'Atenção, prende-chuchas:' : 'Atenção:', texto: avisoDe(chaves) };
+}
+export function linhasDaLei(p) {
+  const aviso = avisoDaPeca(p);
+  const mais = `<a href="${url('/termos/')}#livre-resolucao">Saber mais</a>`;
+  return [
+    { icone: 'certo', html: `${DESENHO_FEITO.has(p.id) ? 'Tens 14 dias para desistir, a contar do dia em que a recebes.' : 'Feita com a tua fotografia, nome ou texto, não tem os 14 dias para desistir.'} ${mais}` },
+    { icone: 'maos', html: `Feito por: ${[MARCA.nomeLongo || MARCA.nome, e.morada, MARCA.email].filter(temTexto).map((x) => esc(x.trim())).join(' · ')}` },
+    ...(aviso ? [{ icone: 'olho', html: `<strong>${aviso.rotulo}</strong> ${esc(aviso.texto)}` }] : []),
+  ];
+}
 
 // ——— Como encomendar (content/paginas/como-encomendar.md + as entregas, o pagamento e o prazo do site.json) ———
 const como = lerPagina(PAGINAS['como-encomendar']);
@@ -101,14 +122,14 @@ ${identificacao()}
 <p>O site serve para escolher a peça e escrever o pedido; o pedido segue pelo WhatsApp e a encomenda fica feita na conversa.</p>
 ${ENCOMENDAR.passosLegais()}
 <h2>3. Preços e pagamento</h2>
-<p>Os preços incluem IVA. Muitas peças dependem do tamanho e do tipo de bordado: o preço certo vem no resumo que lhe enviamos antes de confirmar, com os portes. Formas de pagamento: ${ENCOMENDAR.pagamento}.</p>
+<p>Os preços são finais, com os impostos incluídos. Muitas peças dependem do tamanho e do tipo de bordado: o preço certo vem no resumo que lhe enviamos antes de confirmar, com os portes. Formas de pagamento: ${ENCOMENDAR.pagamento}.</p>
 <h2>4. Entregas</h2>
-<p>${ENCOMENDAR.envio ? `${ENCOMENDAR.envio} Portes: ${ENCOMENDAR.portes}. ` : ''}${ENCOMENDAR.maos ? `${ENCOMENDAR.maos} ` : ''}Prazo: ${ENCOMENDAR.prazo}.</p>
+<p>${ENCOMENDAR.envio ? `${ENCOMENDAR.envio} Portes: ${ENCOMENDAR.portes}. ` : ''}${ENCOMENDAR.maos ? `${ENCOMENDAR.maos} ` : ''}Prazo: ${ENCOMENDAR.prazo}. Sem outra data combinada, entregamos no máximo em 30 dias.</p>
 <h2 id="livre-resolucao">5. Direito de livre resolução</h2>
 <p>${esc(SEM_LIVRE_RESOLUCAO_PERSONALIZADO)}</p>
 <p>${esc(LIVRE_RESOLUCAO)}</p>
 <p>Pode dizer-nos por mensagem, por email para ${emailHtml} ou usar este formulário:</p>
-<pre>${esc(FORMULARIO_LIVRE_RESOLUCAO)}</pre>
+<pre>${esc([e.nome, e.morada, MARCA.email].every(temTexto) ? formularioLivreResolucao({ nome: e.nome.trim(), morada: e.morada.trim(), email: MARCA.email }) : FORMULARIO_LIVRE_RESOLUCAO)}</pre>
 <h2>6. Garantia</h2>
 ${paragrafosLegais(textoGarantia())}
 <h2>7. Litígios e reclamações</h2>
@@ -131,7 +152,7 @@ ${identificacao()}
   <li><strong>Visitas:</strong> para saber quantas são, contamos as páginas vistas no próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país (interesse legítimo).</li>
 </ul>
 <h2>A quem os damos</h2>
-${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', whatsapp: true, instagram: true }, { formato: 'lista' })}
+${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: correioDe(MARCA.email), whatsapp: true, instagram: true, pagamentos: ['mbway-manual'], entregas: 'ctt', faturas: true, manutencao: { nome: 'R-Digital' } }, { formato: 'lista' })}
 <h2>Os seus direitos</h2>
 ${direitos()}`,
 };

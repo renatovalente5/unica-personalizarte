@@ -1,7 +1,7 @@
 // Pedaços de HTML que as três propostas usam com a mesma estrutura (o aspeto de cada uma vem do CSS dela):
 // a escolha da personalização na ficha, o cartão de uma peça, a página do pedido e as migalhas.
 import { MARCA, esc, url, foto, preco, opcoesDe, urlPeca, categoria, icone, fotoUrl, srcsetDe, tamanhoDe } from './util.mjs';
-import { LINHAS_DA_FICHA, DESENHO_FEITO, ENCOMENDAR } from './conteudo.mjs';
+import { LINHAS_DA_FICHA, DESENHO_FEITO, ENCOMENDAR, linhasDaLei } from './conteudo.mjs';
 
 /**
  * O formulário da ficha: as escolhas da peça (pastilhas ou listas), as notas, a quantidade e o botão.
@@ -47,9 +47,9 @@ export function formPeca(p, { modo = 'pastilhas', classe = 'escolhas', botao = '
     </div>
     <button class="botao botao--principal comprar__botao" type="submit">${icone('saco')}<span>${esc(botao)}</span></button>
   </div>
-  ${DESENHO_FEITO.has(p.id) ? '' : `<ul class="linhas-ficha">
-    ${LINHAS_DA_FICHA.map((l) => `<li>${icone(l.icone)}<span>${l.html}</span></li>`).join('\n    ')}
-  </ul>`}
+  <ul class="linhas-ficha">
+    ${[...(DESENHO_FEITO.has(p.id) ? [] : LINHAS_DA_FICHA), ...linhasDaLei(p)].map((l) => `<li>${icone(l.icone)}<span>${l.html}</span></li>`).join('\n    ')}
+  </ul>
 </form>`;
 }
 
@@ -124,6 +124,7 @@ export function pedidoCorpo({ classe = 'pedido', titulo = 'O teu pedido' } = {})
       </div>
       <a class="botao botao--whatsapp ${classe}__enviar" data-enviar href="#" rel="noopener" target="_blank">${icone('whatsapp')}<span>Enviar o pedido pelo WhatsApp</span></a>
       <p class="${classe}__nota">Abre o WhatsApp com o pedido já escrito. Se a peça levar fotografia, envia-a a seguir, na mesma conversa.</p>
+      <p class="${classe}__nota">As peças feitas com a tua fotografia, nome ou texto não têm os 14 dias para desistir; as outras têm. <a href="${url('/termos/')}">Termos e condições</a></p>
     </div>
   </div>
   <noscript><p>Para fazer o pedido, <a href="https://wa.me/${MARCA.whatsapp}">escreve-nos no WhatsApp</a>.</p></noscript>

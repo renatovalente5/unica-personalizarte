@@ -151,6 +151,9 @@ try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({
       nome ? `Nome: ${nome}` : '',
       '',
       'Se for preciso fotografia, envio-a aqui na conversa. Podem dizer-me o preço e o prazo?',
+      '',
+      // as condições vão na conversa, que é o que fica com quem compra (DL 24/2014, art. 6.º)
+      `Condições: ${new URL(`${BASE}/termos/`, location.href).href}`,
     ].filter((x, i, arr) => !(x === '' && (i === 0 || arr[i - 1] === ''))).join('\n');
     a.href = `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
   }
