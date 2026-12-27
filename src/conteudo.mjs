@@ -75,7 +75,7 @@ export const ENCOMENDAR = {
   envio: temTexto(P.envio) ? esc(P.envio.trim()) : '',
   portes,
   maos: temTexto(P.maos) ? esc(P.maos.trim()) : '',
-  passosLegais: () => COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', pagamentos: [], urlTermos: url('/termos/'), classe: 'passos-legais' }),
+  passosLegais: () => COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', pagamentos: [], urlTermos: url('/termos/'), arquivo: 'o tempo que a lei obriga', classe: 'passos-legais' }),
 };
 
 // ——— Sobre (content/paginas/sobre.md) ———
@@ -147,7 +147,7 @@ ${identificacao()}
 <ul>
   <li><strong>Mensagens:</strong> o nome, o número e o que nos escreve no WhatsApp, no Instagram ou no Facebook, para responder e tratar do pedido. Guardamos estas mensagens enquanto fizerem falta para isso.</li>
   <li><strong>Fotografias:</strong> as que nos envia para fazermos a peça. Usamo-las só para isso e apagamo-las depois de a peça estar entregue, salvo se nos autorizar a mostrar o trabalho.</li>
-  <li><strong>Encomendas:</strong> nome, morada de entrega, contacto e NIF (se o der), para enviar e faturar a encomenda (execução do contrato e obrigações fiscais). Guardamos as encomendas 10 anos, como a lei fiscal obriga.</li>
+  <li><strong>Encomendas:</strong> nome, morada de entrega, contacto e NIF (se o der), para enviar e faturar a encomenda (execução do contrato e obrigações fiscais). Guardamos as encomendas o tempo que a lei obriga; as faturas, 10 anos.</li>
   <li><strong>Este site</strong> não usa cookies e não tem formulários que nos enviem dados. O pedido fica guardado só no seu browser (armazenamento local), para não se perder de página para página; não nos chega nada até o enviar pelo WhatsApp.</li>
   <li><strong>Visitas:</strong> para saber quantas são, contamos as páginas vistas no próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país (interesse legítimo).</li>
 </ul>
