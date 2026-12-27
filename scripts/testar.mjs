@@ -11,6 +11,8 @@ import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
 import { conferirAssinatura } from '../src/assinatura-r-digital.mjs';
 import { whatsappDe, noSite, nomeDoArtigo } from '../src/lib/regras.mjs';
 import { anotar } from '../src/dados.mjs';
+import { pecas } from '../src/util.mjs';
+import { linhasDaLei } from '../src/conteudo.mjs';
 
 const args = process.argv.slice(2);
 const final = args.includes('--final');
@@ -106,14 +108,15 @@ for (const f of paginas) {
 // 27 dez 2026: antes do pedido, cada ficha diz quem faz a peça e se há 14 dias para desistir; a página do pedido também; as
 // condições seguem na mensagem do WhatsApp; e os Termos não prometem emails que ninguém manda.
 {
-  const simples = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '');
-  const fichas = paginas.filter((f) => /\/pecas\/[^/]+\/[^/]+\/index\.html$/.test(f)).map((f) => [f, readFileSync(f, 'utf8')]).filter(([, h]) => !/http-equiv="refresh"/.test(h));
-  for (const [f, h] of fichas) {
-    const t = simples(h);
-    if (!/Feito por: .+@/.test(t)) falha(`${f.replace(site, '')}: não diz quem faz a peça, com o contacto`);
-    if (!/14 dias para desistir/.test(t)) falha(`${f.replace(site, '')}: não diz se há 14 dias para desistir`);
-    if (/(prende|porta)[- ]chu(cha|peta)s?/i.test(t.slice(0, t.indexOf('Mais alguma coisa'))) && !/primeiro sinal de dano/.test(t)) falha(`${f.replace(site, '')}: um prende-chuchas sem o aviso de segurança`);
+  const simples = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  // o que a ficha tem de dizer sai da função que a escreve: nada do que se grave no painel pára aqui a publicação
+  for (const p of pecas) {
+    const f = join(site, 'pecas', p.categoria, p.id, 'index.html'), t = existsSync(f) ? simples(readFileSync(f, 'utf8')) : '';
+    if (!linhasDaLei(p).every((l) => t.includes(simples(l.html)))) falha(`/pecas/${p.categoria}/${p.id}/: não diz quem faz a peça, se há 14 dias para desistir ou o aviso que ela pede (linhasDaLei)`);
   }
+  const lei = (nome, id = 'peca-de-ensaio') => linhasDaLei({ id, nome }).map((l) => simples(l.html)).join(' ');
+  if (!/Feito por: \S/.test(lei('Caneca')) || !/não tem os 14 dias para desistir/.test(lei('Caneca')) || !/Tens 14 dias para desistir/.test(lei('Caneca', 'canecas-tematicas'))) falha('linhasDaLei: quem faz a peça e os 14 dias');
+  if (!/primeiro sinal de dano/.test(lei('Prende-chuchas')) || /Atenção/.test(lei('Caneca'))) falha('linhasDaLei: o aviso do prende-chuchas, e só nele');
   const ler2 = (c) => readFileSync(join(site, c), 'utf8');
   if (!/não têm os 14 dias para desistir/.test(simples(ler2('pedido/index.html')))) falha('/pedido/: não diz que as peças personalizadas não têm os 14 dias');
   if (/em anexo|aviso de receção por email/.test(simples(ler2('termos/index.html')))) falha('/termos/: promete um email que ninguém manda');
